@@ -416,6 +416,13 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                         ),
                         const Divider(height: 1),
                         AppInfoRow(
+                          icon: Icons.tune_rounded,
+                          label: l10n.editProfile,
+                          value: '${user.household}',
+                          onTap: () => context.push('/setup'),
+                        ),
+                        const Divider(height: 1),
+                        AppInfoRow(
                           icon: Icons.cloud_outlined,
                           label: l10n.dataSourceLabel,
                           value: source == DataSource.api

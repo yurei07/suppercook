@@ -22,23 +22,35 @@ class SetupScreen extends ConsumerStatefulWidget {
 
 class _SetupScreenState extends ConsumerState<SetupScreen> {
   late final TextEditingController _nameController;
+  late final TextEditingController _dislikesController;
   String _diet = 'omnivore';
   final Set<String> _allergies = {};
   String _goal = 'maintain';
   double _calories = 2000;
+  String _skill = 'intermediate';
+  int _household = 2;
+  final Set<String> _cuisines = {};
 
   @override
   void initState() {
     super.initState();
+    final prefs = ref.read(sharedPreferencesProvider);
     // Поле пустое — не заставляем стирать чужое имя.
     _nameController = TextEditingController(
-      text: readUserName(ref.read(sharedPreferencesProvider)) ?? '',
+      text: readUserName(prefs) ?? '',
     );
+    _dislikesController = TextEditingController(
+      text: readDislikes(prefs).join(', '),
+    );
+    _skill = readSkill(prefs);
+    _household = readHousehold(prefs);
+    _cuisines.addAll(readCuisines(prefs));
   }
 
   @override
   void dispose() {
     _nameController.dispose();
+    _dislikesController.dispose();
     super.dispose();
   }
 
@@ -46,11 +58,20 @@ class _SetupScreenState extends ConsumerState<SetupScreen> {
     final prefs = ref.read(sharedPreferencesProvider);
     // Имя необязательно: пусто → обращаемся «шеф».
     final name = _nameController.text.trim();
+    final dislikes = _dislikesController.text
+        .split(',')
+        .map((value) => value.trim())
+        .where((value) => value.isNotEmpty)
+        .toList();
     await prefs.setString(userNameKey, name);
     await prefs.setString(dietKey, _diet);
     await prefs.setStringList(allergiesKey, _allergies.toList());
     await prefs.setString(goalKey, _goal);
     await prefs.setInt(calorieTargetKey, _calories.round());
+    await prefs.setString(skillKey, _skill);
+    await prefs.setInt(householdKey, _household);
+    await prefs.setStringList(dislikesKey, dislikes);
+    await prefs.setStringList(cuisinesKey, _cuisines.toList());
     await markOnboardingComplete(prefs);
     ref.invalidate(userProfileProvider);
     if (mounted) context.go('/home');
@@ -80,6 +101,19 @@ class _SetupScreenState extends ConsumerState<SetupScreen> {
       ('lose', l10n.goalLose, Icons.trending_down_rounded),
       ('maintain', l10n.goalMaintain, Icons.horizontal_rule_rounded),
       ('gain', l10n.goalGain, Icons.fitness_center_rounded),
+    ];
+    final skills = [
+      ('beginner', l10n.skillBeginner),
+      ('intermediate', l10n.skillIntermediate),
+      ('advanced', l10n.skillAdvanced),
+    ];
+    final cuisines = [
+      ('italian', l10n.cuisineItalian),
+      ('asian', l10n.cuisineAsian),
+      ('german', l10n.cuisineGerman),
+      ('russian', l10n.cuisineRussian),
+      ('mediterranean', l10n.cuisineMediterranean),
+      ('mexican', l10n.cuisineMexican),
     ];
 
     return Scaffold(
@@ -169,6 +203,82 @@ class _SetupScreenState extends ConsumerState<SetupScreen> {
                                     },
                                   ),
                               ],
+                            ),
+                          ),
+                          _Section(
+                            title: l10n.skillTitle,
+                            child: Wrap(
+                              spacing: AppSpacing.sm,
+                              runSpacing: AppSpacing.sm,
+                              children: [
+                                for (final skill in skills)
+                                  AppChoiceChip(
+                                    label: skill.$2,
+                                    selected: _skill == skill.$1,
+                                    onTap: () =>
+                                        setState(() => _skill = skill.$1),
+                                  ),
+                              ],
+                            ),
+                          ),
+                          _Section(
+                            title: l10n.householdTitle,
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  l10n.householdValue(_household),
+                                  style: Theme.of(context)
+                                      .textTheme
+                                      .headlineMedium
+                                      ?.copyWith(color: AppColors.accent),
+                                ),
+                                Slider(
+                                  value: _household.toDouble(),
+                                  min: 1,
+                                  max: 6,
+                                  divisions: 5,
+                                  label: l10n.householdValue(_household),
+                                  onChanged: (value) => setState(
+                                    () => _household = value.round(),
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                          _Section(
+                            title: l10n.cuisinesTitle,
+                            child: Wrap(
+                              spacing: AppSpacing.sm,
+                              runSpacing: AppSpacing.sm,
+                              children: [
+                                for (final cuisine in cuisines)
+                                  AppChoiceChip(
+                                    label: cuisine.$2,
+                                    selected: _cuisines.contains(cuisine.$1),
+                                    onTap: () => setState(() {
+                                      if (_cuisines.contains(cuisine.$1)) {
+                                        _cuisines.remove(cuisine.$1);
+                                      } else {
+                                        _cuisines.add(cuisine.$1);
+                                      }
+                                    }),
+                                  ),
+                              ],
+                            ),
+                          ),
+                          _Section(
+                            title: l10n.dislikesTitle,
+                            child: TextField(
+                              controller: _dislikesController,
+                              textCapitalization: TextCapitalization.sentences,
+                              decoration: InputDecoration(
+                                hintText: l10n.dislikesHint,
+                                prefixIcon: const Icon(
+                                  Icons.thumb_down_outlined,
+                                  size: 20,
+                                ),
+                              ),
                             ),
                           ),
                           _Section(

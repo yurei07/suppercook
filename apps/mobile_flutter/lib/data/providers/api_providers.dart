@@ -67,6 +67,7 @@ final suggestionsFeedProvider = FutureProvider<List<Recipe>>((ref) async {
     locale: locale,
     goal: profile.goal,
     allergies: profile.allergies,
+    preferences: profile.preferenceHints(),
   );
   ref.read(remoteRecipesProvider.notifier).putAll(recipes);
   return recipes;

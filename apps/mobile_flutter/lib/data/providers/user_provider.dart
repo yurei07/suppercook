@@ -9,6 +9,14 @@ class UserProfile {
   final List<String> allergies;
   final String goal;
   final int calorieTarget;
+  /// Опыт на кухне: beginner | intermediate | advanced
+  final String skill;
+  /// На скольких человек готовим (порции)
+  final int household;
+  /// Нелюбимые продукты (не предлагать)
+  final List<String> dislikes;
+  /// Любимые кухни
+  final List<String> cuisines;
 
   const UserProfile({
     required this.name,
@@ -16,7 +24,19 @@ class UserProfile {
     required this.allergies,
     required this.goal,
     required this.calorieTarget,
+    this.skill = 'intermediate',
+    this.household = 2,
+    this.dislikes = const [],
+    this.cuisines = const [],
   });
+
+  /// Дополнительные предпочтения для AI-подбора (человекочитаемо).
+  List<String> preferenceHints() => [
+    if (skill != 'intermediate') 'Cooking skill: $skill',
+    'Cooks for $household people',
+    if (dislikes.isNotEmpty) 'Dislikes: ${dislikes.join(', ')}',
+    if (cuisines.isNotEmpty) 'Favorite cuisines: ${cuisines.join(', ')}',
+  ];
 }
 
 final userProfileProvider = Provider<UserProfile>((ref) {
@@ -27,5 +47,9 @@ final userProfileProvider = Provider<UserProfile>((ref) {
     allergies: readAllergies(prefs),
     goal: readGoal(prefs),
     calorieTarget: readCalorieTarget(prefs),
+    skill: readSkill(prefs),
+    household: readHousehold(prefs),
+    dislikes: readDislikes(prefs),
+    cuisines: readCuisines(prefs),
   );
 });

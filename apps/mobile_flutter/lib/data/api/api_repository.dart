@@ -93,12 +93,14 @@ class ApiRepository {
     required Locale locale,
     required String goal,
     required List<String> allergies,
+    List<String> preferences = const [],
   }) async {
     try {
       final recipes = await _api.suggestRecipes(
         locale: serverLocale(locale.languageCode),
         diet: _diet(goal),
         allergens: allergies,
+        preferences: preferences,
       );
       return [for (final recipe in recipes) ApiMappers.recipe(recipe)];
     } catch (error) {

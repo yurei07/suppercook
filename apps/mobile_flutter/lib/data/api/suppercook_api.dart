@@ -59,6 +59,7 @@ class SuppercookApi {
     required String locale,
     required String diet,
     required List<String> allergens,
+    List<String> preferences = const [],
   }) async {
     final response = await _dio.post<List<dynamic>>(
       '/recipes/suggest',
@@ -66,6 +67,7 @@ class SuppercookApi {
         'locale': locale,
         'diet': diet,
         if (allergens.isNotEmpty) 'allergens': allergens,
+        if (preferences.isNotEmpty) 'preferences': preferences,
       },
     );
     final data = response.data ?? const <dynamic>[];
