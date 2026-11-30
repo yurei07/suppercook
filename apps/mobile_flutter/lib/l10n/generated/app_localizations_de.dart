@@ -144,6 +144,18 @@ class AppLocalizationsDe extends AppLocalizations {
   String get languageGerman => 'Deutsch';
 
   @override
+  String get languageRussian => 'Русский';
+
+  @override
+  String get languageSpanish => 'Español';
+
+  @override
+  String get languageFrench => 'Français';
+
+  @override
+  String get chefName => 'Chef';
+
+  @override
   String get onboardingTitle1 => 'Koche mit dem, was du hast';
 
   @override
@@ -827,4 +839,110 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get signedOutMessage =>
       'Abgemeldet. Deine Daten bleiben auf diesem Gerät.';
+
+  @override
+  String get confirmPasswordLabel => 'Confirm password';
+
+  @override
+  String get passwordsDontMatch => 'Passwords don\'t match';
+
+  @override
+  String get verifyTitle => 'Check your inbox';
+
+  @override
+  String verifySubtitle(String email) {
+    return 'We sent a 6-digit code to $email';
+  }
+
+  @override
+  String get verifyCodeHint => 'Enter the code';
+
+  @override
+  String get verifyButton => 'Confirm email';
+
+  @override
+  String get resendCode => 'Resend code';
+
+  @override
+  String get codeResent => 'A new code is on its way';
+
+  @override
+  String get verifyFailed => 'Wrong or expired code. Try again.';
+
+  @override
+  String get emailVerifiedDone => 'Email confirmed — welcome!';
+
+  @override
+  String get accountNotVerified =>
+      'Please confirm your email first. Enter the code we sent you.';
+
+  @override
+  String get skillTitle => 'How confident are you in the kitchen?';
+
+  @override
+  String get skillBeginner => 'Just starting';
+
+  @override
+  String get skillIntermediate => 'Cook sometimes';
+
+  @override
+  String get skillAdvanced => 'Confident cook';
+
+  @override
+  String get householdTitle => 'How many people do you cook for?';
+
+  @override
+  String householdValue(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count people',
+      one: '1 person',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get dislikesTitle => 'Ingredients you dislike';
+
+  @override
+  String get dislikesHint => 'Comma separated, e.g. olives, cilantro';
+
+  @override
+  String get cuisinesTitle => 'Favorite cuisines';
+
+  @override
+  String get cuisineItalian => 'Italian';
+
+  @override
+  String get cuisineAsian => 'Asian';
+
+  @override
+  String get cuisineGerman => 'German';
+
+  @override
+  String get cuisineRussian => 'Russian';
+
+  @override
+  String get cuisineMediterranean => 'Mediterranean';
+
+  @override
+  String get cuisineMexican => 'Mexican';
+
+  @override
+  String get homeAiCardTitle => 'Ask the AI chef';
+
+  @override
+  String get homeAiCardSubtitle => 'Recipes from what you already have';
+
+  @override
+  String get aiCardCta => 'Ask now';
+
+  @override
+  String get editProfile => 'Edit preferences';
+
+  @override
+  String cookingStepProgress(int current, int total) {
+    return 'Step $current of $total';
+  }
 }

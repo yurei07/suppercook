@@ -67,6 +67,36 @@ class LanguageScreen extends ConsumerWidget {
                           .read(localeProvider.notifier)
                           .setLocale(const Locale('de')),
                     ),
+                    const SizedBox(height: AppSpacing.md),
+                    _LanguageCard(
+                      monogram: 'RU',
+                      name: l10n.languageRussian,
+                      sample: 'Привет, шеф!',
+                      selected: locale.languageCode == 'ru',
+                      onTap: () => ref
+                          .read(localeProvider.notifier)
+                          .setLocale(const Locale('ru')),
+                    ),
+                    const SizedBox(height: AppSpacing.md),
+                    _LanguageCard(
+                      monogram: 'ES',
+                      name: l10n.languageSpanish,
+                      sample: '¡Hola, chef!',
+                      selected: locale.languageCode == 'es',
+                      onTap: () => ref
+                          .read(localeProvider.notifier)
+                          .setLocale(const Locale('es')),
+                    ),
+                    const SizedBox(height: AppSpacing.md),
+                    _LanguageCard(
+                      monogram: 'FR',
+                      name: l10n.languageFrench,
+                      sample: 'Bonjour, chef !',
+                      selected: locale.languageCode == 'fr',
+                      onTap: () => ref
+                          .read(localeProvider.notifier)
+                          .setLocale(const Locale('fr')),
+                    ),
                     const SizedBox(height: AppSpacing.xl),
                     Container(
                       padding: const EdgeInsets.all(AppSpacing.lg),

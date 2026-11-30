@@ -30,9 +30,9 @@ class _SetupScreenState extends ConsumerState<SetupScreen> {
   @override
   void initState() {
     super.initState();
-    final prefs = ref.read(sharedPreferencesProvider);
+    // Поле пустое — не заставляем стирать чужое имя.
     _nameController = TextEditingController(
-      text: readUserName(prefs) ?? 'Alex',
+      text: readUserName(ref.read(sharedPreferencesProvider)) ?? '',
     );
   }
 
@@ -44,9 +44,8 @@ class _SetupScreenState extends ConsumerState<SetupScreen> {
 
   Future<void> _finish() async {
     final prefs = ref.read(sharedPreferencesProvider);
-    final name = _nameController.text.trim().isEmpty
-        ? 'Alex'
-        : _nameController.text.trim();
+    // Имя необязательно: пусто → обращаемся «шеф».
+    final name = _nameController.text.trim();
     await prefs.setString(userNameKey, name);
     await prefs.setString(dietKey, _diet);
     await prefs.setStringList(allergiesKey, _allergies.toList());

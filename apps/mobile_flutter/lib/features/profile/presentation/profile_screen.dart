@@ -55,9 +55,10 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
     final locale = ref.read(localeProvider);
     showModalBottomSheet<void>(
       context: context,
+      isScrollControlled: true,
       builder: (sheetContext) {
         final l10n = sheetContext.l10n;
-        return Padding(
+        return SingleChildScrollView(
           padding: const EdgeInsets.fromLTRB(
             AppSpacing.xl,
             AppSpacing.sm,
@@ -93,6 +94,42 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                   ref
                       .read(localeProvider.notifier)
                       .setLocale(const Locale('de'));
+                  Navigator.of(sheetContext).pop();
+                },
+              ),
+              const SizedBox(height: AppSpacing.sm),
+              _LanguageOption(
+                code: 'RU',
+                name: l10n.languageRussian,
+                selected: locale.languageCode == 'ru',
+                onTap: () {
+                  ref
+                      .read(localeProvider.notifier)
+                      .setLocale(const Locale('ru'));
+                  Navigator.of(sheetContext).pop();
+                },
+              ),
+              const SizedBox(height: AppSpacing.sm),
+              _LanguageOption(
+                code: 'ES',
+                name: l10n.languageSpanish,
+                selected: locale.languageCode == 'es',
+                onTap: () {
+                  ref
+                      .read(localeProvider.notifier)
+                      .setLocale(const Locale('es'));
+                  Navigator.of(sheetContext).pop();
+                },
+              ),
+              const SizedBox(height: AppSpacing.sm),
+              _LanguageOption(
+                code: 'FR',
+                name: l10n.languageFrench,
+                selected: locale.languageCode == 'fr',
+                onTap: () {
+                  ref
+                      .read(localeProvider.notifier)
+                      .setLocale(const Locale('fr'));
                   Navigator.of(sheetContext).pop();
                 },
               ),
@@ -322,13 +359,15 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              Text(
-                                user.name,
-                                style: Theme.of(context)
-                                    .textTheme
-                                    .headlineSmall
-                                    ?.copyWith(fontSize: 24),
-                              ),
+                               Text(
+                                 user.name.trim().isEmpty
+                                     ? context.l10n.chefName
+                                     : user.name,
+                                 style: Theme.of(context)
+                                     .textTheme
+                                     .headlineSmall
+                                     ?.copyWith(fontSize: 24),
+                               ),
                               const SizedBox(height: 3),
                               Text(
                                 '${_dietLabel(context, user.diet)} · ${l10n.caloriesValue(user.calorieTarget)}',

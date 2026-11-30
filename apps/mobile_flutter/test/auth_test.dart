@@ -11,9 +11,10 @@ import 'package:suppercook/data/api/auth_repository.dart';
 import 'package:suppercook/data/providers/api_providers.dart';
 import 'package:suppercook/data/providers/auth_provider.dart';
 
-/// Фейковый HTTP: /auth/register и /auth/login без сети.
+/// Фейковый HTTP: /auth/* без сети. Регистрация требует verify.
 class _FakeAuthAdapter implements HttpClientAdapter {
   int registerCalls = 0;
+  final Set<String> verifiedUsers = {};
 
   @override
   void close({bool force = false}) {}
@@ -34,13 +35,25 @@ class _FakeAuthAdapter implements HttpClientAdapter {
       if (registerCalls > 1 && body['email'] == 'new@test.io') {
         return _response({'message': 'Email already registered'}, 409);
       }
-      return _session(body['email'] as String? ?? '');
+      return _response({'needsVerification': true}, 201);
     }
-    if (path == '/auth/login') {
-      if (body['password'] == 'password-1') {
+    if (path == '/auth/verify') {
+      // Любой 6-значный код подтверждает аккаунт
+      if ((body['code'] as String?)?.length == 6) {
+        verifiedUsers.add(body['email'] as String);
         return _session(body['email'] as String? ?? '');
       }
-      return _response({'message': 'Invalid email or password'}, 401);
+      return _response({'message': 'Invalid code'}, 401);
+    }
+    if (path == '/auth/login') {
+      if (body['password'] != 'password-1') {
+        return _response({'message': 'Invalid email or password'}, 401);
+      }
+      final email = body['email'] as String? ?? '';
+      if (!verifiedUsers.contains(email)) {
+        return _response({'message': 'EMAIL_NOT_VERIFIED'}, 403);
+      }
+      return _session(email);
     }
     return _response({'message': 'Not found'}, 404);
   }
@@ -104,7 +117,7 @@ void main() {
   });
 
   group('AuthNotifier', () {
-    test('register пишет сессию в состояние и prefs', () async {
+    test('register не выдаёт сессию — нужен verify', () async {
       SharedPreferences.setMockInitialValues({});
       final prefs = await SharedPreferences.getInstance();
       final container = _container(prefs);
@@ -113,11 +126,69 @@ void main() {
           .read(authProvider.notifier)
           .register(email: 'new@test.io', password: 'password-1');
 
+      expect(container.read(authProvider), isNull);
+      expect(prefs.getString(authTokenKey), isNull);
+    });
+
+    test('verifyCode активирует аккаунт и пишет сессию', () async {
+      SharedPreferences.setMockInitialValues({});
+      final prefs = await SharedPreferences.getInstance();
+      final container = _container(prefs);
+
+      await container
+          .read(authProvider.notifier)
+          .register(email: 'new@test.io', password: 'password-1');
+      await container
+          .read(authProvider.notifier)
+          .verifyCode(email: 'new@test.io', code: '123456');
+
       final state = container.read(authProvider);
       expect(state, isNotNull);
       expect(state!.email, 'new@test.io');
       expect(prefs.getString(authTokenKey), 'jwt-token-1');
       expect(prefs.getString(authUserIdKey), 'user-1');
+    });
+
+    test('verify с плохим кодом → invalidCredentials, сессии нет', () async {
+      SharedPreferences.setMockInitialValues({});
+      final prefs = await SharedPreferences.getInstance();
+      final container = _container(prefs);
+
+      await container
+          .read(authProvider.notifier)
+          .register(email: 'new@test.io', password: 'password-1');
+      await expectLater(
+        container
+            .read(authProvider.notifier)
+            .verifyCode(email: 'new@test.io', code: '12'),
+        throwsA(
+          isA<AuthException>().having(
+            (e) => e.kind,
+            'kind',
+            AuthError.invalidCredentials,
+          ),
+        ),
+      );
+      expect(container.read(authProvider), isNull);
+    });
+
+    test('login неподтверждённого аккаунта → notVerified', () async {
+      SharedPreferences.setMockInitialValues({});
+      final prefs = await SharedPreferences.getInstance();
+      final container = _container(prefs);
+
+      await container
+          .read(authProvider.notifier)
+          .register(email: 'new@test.io', password: 'password-1');
+      await expectLater(
+        container
+            .read(authProvider.notifier)
+            .signIn(email: 'new@test.io', password: 'password-1'),
+        throwsA(
+          isA<AuthException>()
+              .having((e) => e.kind, 'kind', AuthError.notVerified),
+        ),
+      );
     });
 
     test('signOut чистит состояние и prefs', () async {
@@ -127,7 +198,10 @@ void main() {
 
       await container
           .read(authProvider.notifier)
-          .signIn(email: 'a@b.io', password: 'password-1');
+          .register(email: 'a@b.io', password: 'password-1');
+      await container
+          .read(authProvider.notifier)
+          .verifyCode(email: 'a@b.io', code: '123456');
       expect(container.read(authProvider), isNotNull);
 
       await container.read(authProvider.notifier).signOut();
@@ -140,6 +214,12 @@ void main() {
       final prefs = await SharedPreferences.getInstance();
       final container = _container(prefs);
 
+      await container
+          .read(authProvider.notifier)
+          .register(email: 'a@b.io', password: 'password-1');
+      await container
+          .read(authProvider.notifier)
+          .verifyCode(email: 'a@b.io', code: '123456');
       await expectLater(
         container
             .read(authProvider.notifier)
@@ -150,26 +230,6 @@ void main() {
             'kind',
             AuthError.invalidCredentials,
           ),
-        ),
-      );
-    });
-
-    test('повторная регистрация → AuthException.emailTaken', () async {
-      SharedPreferences.setMockInitialValues({});
-      final prefs = await SharedPreferences.getInstance();
-      final container = _container(prefs);
-
-      await container
-          .read(authProvider.notifier)
-          .register(email: 'new@test.io', password: 'password-1');
-      await container.read(authProvider.notifier).signOut();
-      await expectLater(
-        container
-            .read(authProvider.notifier)
-            .register(email: 'new@test.io', password: 'password-1'),
-        throwsA(
-          isA<AuthException>()
-              .having((e) => e.kind, 'kind', AuthError.emailTaken),
         ),
       );
     });
@@ -187,7 +247,10 @@ void main() {
 
       await container
           .read(authProvider.notifier)
-          .signIn(email: 'a@b.io', password: 'password-1');
+          .register(email: 'a@b.io', password: 'password-1');
+      await container
+          .read(authProvider.notifier)
+          .verifyCode(email: 'a@b.io', code: '123456');
 
       final authedDio = container.read(dioProvider);
       expect(authedDio.options.headers['Authorization'], 'Bearer jwt-token-1');

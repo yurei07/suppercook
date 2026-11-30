@@ -27,9 +27,11 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
   String _greeting(BuildContext context, UserProfile user) {
     final hour = DateTime.now().hour;
     final l10n = context.l10n;
-    if (hour < 12) return l10n.greetingMorning(user.name);
-    if (hour < 18) return l10n.greetingAfternoon(user.name);
-    return l10n.greetingEvening(user.name);
+    // Имя может быть пустым — просто обращаемся «шеф».
+    final name = user.name.trim().isEmpty ? l10n.chefName : user.name.trim();
+    if (hour < 12) return l10n.greetingMorning(name);
+    if (hour < 18) return l10n.greetingAfternoon(name);
+    return l10n.greetingEvening(name);
   }
 
   @override
@@ -42,7 +44,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
     final pantry = ref.watch(pantryProvider);
     final desktop = context.isDesktopLayout;
     final initial = user.name.trim().isEmpty
-        ? 'A'
+        ? 'S'
         : user.name.trim().characters.first.toUpperCase();
 
     return Scaffold(

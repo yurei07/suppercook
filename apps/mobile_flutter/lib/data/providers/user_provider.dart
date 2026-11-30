@@ -22,7 +22,7 @@ class UserProfile {
 final userProfileProvider = Provider<UserProfile>((ref) {
   final prefs = ref.watch(sharedPreferencesProvider);
   return UserProfile(
-    name: readUserName(prefs) ?? 'Alex',
+    name: readUserName(prefs) ?? '',
     diet: readDiet(prefs),
     allergies: readAllergies(prefs),
     goal: readGoal(prefs),

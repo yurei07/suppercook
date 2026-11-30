@@ -130,6 +130,7 @@ class _EmailAuthSheet extends StatefulWidget {
 class _EmailAuthSheetState extends State<_EmailAuthSheet> {
   final _emailController = TextEditingController();
   final _passwordController = TextEditingController();
+  final _confirmController = TextEditingController();
   bool _busy = false;
   String? _error;
 
@@ -137,6 +138,7 @@ class _EmailAuthSheetState extends State<_EmailAuthSheet> {
   void dispose() {
     _emailController.dispose();
     _passwordController.dispose();
+    _confirmController.dispose();
     super.dispose();
   }
 
@@ -147,15 +149,18 @@ class _EmailAuthSheetState extends State<_EmailAuthSheet> {
 
   bool get _passwordValid => _passwordController.text.length >= 8;
 
-  String? _validate(BuildContext context) {
+  String? _validate({required bool createAccount}) {
     final l10n = context.l10n;
     if (!_emailValid) return l10n.authInvalidEmail;
     if (!_passwordValid) return l10n.authShortPassword;
+    if (createAccount && _passwordController.text != _confirmController.text) {
+      return l10n.passwordsDontMatch;
+    }
     return null;
   }
 
   Future<void> _submit({required bool createAccount}) async {
-    final validationError = _validate(context);
+    final validationError = _validate(createAccount: createAccount);
     if (validationError != null) {
       setState(() => _error = validationError);
       return;
@@ -173,18 +178,29 @@ class _EmailAuthSheetState extends State<_EmailAuthSheet> {
     try {
       if (createAccount) {
         await notifier.register(email: email, password: password);
+        if (!mounted) return;
+        // Почта зарегистрирована — теперь код из письма.
+        Navigator.of(context).pop();
+        _showVerifySheet(context, email);
       } else {
         await notifier.signIn(email: email, password: password);
+        if (!mounted) return;
+        widget.onAuthenticated();
       }
-      if (!mounted) return;
-      widget.onAuthenticated();
     } on AuthException catch (e) {
       if (!mounted) return;
       setState(() {
         _busy = false;
+        if (e.kind == AuthError.notVerified) {
+          // Зарегистрирован, но почта не подтверждена → код из письма.
+          Navigator.of(context).pop();
+          _showVerifySheet(context, email);
+          return;
+        }
         _error = switch (e.kind) {
           AuthError.emailTaken => context.l10n.emailTaken,
           AuthError.invalidCredentials => context.l10n.authFailed,
+          AuthError.notVerified => context.l10n.accountNotVerified,
           AuthError.network => context.l10n.authNetworkError,
           AuthError.other => context.l10n.authFailed,
         };
@@ -196,6 +212,17 @@ class _EmailAuthSheetState extends State<_EmailAuthSheet> {
         _error = context.l10n.authNetworkError;
       });
     }
+  }
+
+  void _showVerifySheet(BuildContext context, String email) {
+    showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      builder: (_) => _VerifySheet(
+        email: email,
+        onVerified: widget.onAuthenticated,
+      ),
+    );
   }
 
   @override
@@ -229,9 +256,17 @@ class _EmailAuthSheetState extends State<_EmailAuthSheet> {
           TextField(
             controller: _passwordController,
             obscureText: true,
-            autofillHints: const [AutofillHints.password],
+            autofillHints: const [AutofillHints.newPassword],
             decoration: InputDecoration(labelText: l10n.passwordLabel),
-            onSubmitted: (_) => _submit(createAccount: false),
+            onChanged: (_) => setState(() => _error = null),
+          ),
+          const SizedBox(height: AppSpacing.md),
+          TextField(
+            controller: _confirmController,
+            obscureText: true,
+            autofillHints: const [AutofillHints.newPassword],
+            decoration:
+                InputDecoration(labelText: l10n.confirmPasswordLabel),
             onChanged: (_) => setState(() => _error = null),
           ),
           if (_error != null) ...[
@@ -253,10 +288,151 @@ class _EmailAuthSheetState extends State<_EmailAuthSheet> {
           ),
           const SizedBox(height: AppSpacing.sm),
           TextButton(
-            onPressed: _busy
-                ? null
-                : () => _submit(createAccount: true),
+            onPressed:
+                _busy ? null : () => _submit(createAccount: true),
             child: Text(l10n.createAccount),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Код из письма: 6 цифр → /auth/verify → готово.
+class _VerifySheet extends StatefulWidget {
+  final String email;
+  final VoidCallback onVerified;
+
+  const _VerifySheet({required this.email, required this.onVerified});
+
+  @override
+  State<_VerifySheet> createState() => _VerifySheetState();
+}
+
+class _VerifySheetState extends State<_VerifySheet> {
+  final _codeController = TextEditingController();
+  bool _busy = false;
+  String? _error;
+
+  @override
+  void dispose() {
+    _codeController.dispose();
+    super.dispose();
+  }
+
+  Future<void> _submit() async {
+    final code = _codeController.text.trim();
+    if (code.length != 6) {
+      setState(() => _error = context.l10n.verifyFailed);
+      return;
+    }
+    setState(() {
+      _busy = true;
+      _error = null;
+    });
+
+    final ref = ProviderScope.containerOf(context, listen: false);
+    try {
+      await ref.read(authProvider.notifier).verifyCode(
+            email: widget.email,
+            code: code,
+          );
+      if (!mounted) return;
+      widget.onVerified();
+    } on AuthException {
+      if (!mounted) return;
+      setState(() {
+        _busy = false;
+        _error = context.l10n.verifyFailed;
+      });
+    } catch (_) {
+      if (!mounted) return;
+      setState(() {
+        _busy = false;
+        _error = context.l10n.authNetworkError;
+      });
+    }
+  }
+
+  Future<void> _resend() async {
+    final ref = ProviderScope.containerOf(context, listen: false);
+    try {
+      await ref.read(authProvider.notifier).resendCode(email: widget.email);
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(context.l10n.codeResent)),
+      );
+    } catch (_) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(context.l10n.authNetworkError)),
+      );
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+
+    return Padding(
+      padding: EdgeInsets.fromLTRB(
+        AppSpacing.xl,
+        AppSpacing.sm,
+        AppSpacing.xl,
+        MediaQuery.viewInsetsOf(context).bottom + AppSpacing.xl,
+      ),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Text(
+            l10n.verifyTitle,
+            style: Theme.of(context).textTheme.headlineSmall,
+          ),
+          const SizedBox(height: AppSpacing.sm),
+          Text(
+            l10n.verifySubtitle(widget.email),
+            style: Theme.of(context).textTheme.bodyMedium,
+          ),
+          const SizedBox(height: AppSpacing.lg),
+          TextField(
+            controller: _codeController,
+            keyboardType: TextInputType.number,
+            maxLength: 6,
+            textAlign: TextAlign.center,
+            style: const TextStyle(
+              fontSize: 24,
+              letterSpacing: 12,
+              fontWeight: FontWeight.w700,
+            ),
+            decoration: InputDecoration(
+              labelText: l10n.verifyCodeHint,
+              counterText: '',
+            ),
+            onSubmitted: (_) => _submit(),
+          ),
+          if (_error != null) ...[
+            const SizedBox(height: AppSpacing.sm),
+            Text(
+              _error!,
+              textAlign: TextAlign.center,
+              style: const TextStyle(
+                color: AppColors.error,
+                fontSize: 13,
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+          ],
+          const SizedBox(height: AppSpacing.xl),
+          AppPrimaryButton(
+            label: l10n.verifyButton,
+            loading: _busy,
+            onPressed: _busy ? null : _submit,
+          ),
+          const SizedBox(height: AppSpacing.sm),
+          TextButton(
+            onPressed: _busy ? null : _resend,
+            child: Text(l10n.resendCode),
           ),
         ],
       ),

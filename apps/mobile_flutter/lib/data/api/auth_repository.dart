@@ -4,7 +4,7 @@ import 'api_config.dart';
 import 'api_models.dart';
 
 /// Почему вход/регистрация не сработали — маппится на локализованный текст в UI.
-enum AuthError { invalidCredentials, emailTaken, network, other }
+enum AuthError { invalidCredentials, emailTaken, network, notVerified, other }
 
 class AuthException implements Exception {
   final AuthError kind;
@@ -38,16 +38,16 @@ class AuthRepository {
     return dio;
   }
 
-  Future<ApiAuthSession> register({
+  /// Регистрация: токен НЕ выдаётся — сначала код из письма (/auth/verify).
+  Future<void> register({
     required String email,
     required String password,
   }) async {
     try {
-      final response = await _dio.post<Map<String, dynamic>>(
+      await _dio.post<dynamic>(
         '/auth/register',
         data: {'email': email, 'password': password},
       );
-      return ApiAuthSession.fromJson(response.data ?? const {});
     } on DioException catch (e) {
       throw _map(e);
     }
@@ -68,6 +68,30 @@ class AuthRepository {
     }
   }
 
+  /// Подтверждение почты кодом из письма. Успех → готовая сессия.
+  Future<ApiAuthSession> verify({
+    required String email,
+    required String code,
+  }) async {
+    try {
+      final response = await _dio.post<Map<String, dynamic>>(
+        '/auth/verify',
+        data: {'email': email, 'code': code},
+      );
+      return ApiAuthSession.fromJson(response.data ?? const {});
+    } on DioException catch (e) {
+      throw _map(e);
+    }
+  }
+
+  Future<void> resendCode({required String email}) async {
+    try {
+      await _dio.post<dynamic>('/auth/resend', data: {'email': email});
+    } on DioException catch (e) {
+      throw _map(e);
+    }
+  }
+
   AuthException _map(DioException e) {
     final status = e.response?.statusCode;
     if (e.type == DioExceptionType.connectionError ||
@@ -82,6 +106,12 @@ class AuthRepository {
       return const AuthException(
         AuthError.invalidCredentials,
         'Invalid email or password',
+      );
+    }
+    if (status == 403) {
+      return const AuthException(
+        AuthError.notVerified,
+        'Email not verified',
       );
     }
     if (status == 409) {

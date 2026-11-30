@@ -1,0 +1,405 @@
+{
+  "@@locale": "fr",
+
+  "appName": "Suppercook",
+  "continueLabel": "Continuer",
+  "skip": "Passer",
+  "back": "Retour",
+  "close": "Fermer",
+  "cancel": "Annuler",
+  "save": "Enregistrer",
+  "done": "Terminé",
+  "next": "Suivant",
+  "search": "Rechercher",
+  "seeAll": "Tout voir",
+  "retry": "Réessayer",
+  "errorGeneric": "Un problème est survenu. Réessaie.",
+  "comingSoon": "Bientôt",
+  "comingSoonBody": "Cette fonction arrive dans la prochaine version.",
+  "add": "Ajouter",
+  "remove": "Retirer",
+  "apply": "Appliquer",
+  "all": "Tout",
+  "confirm": "Confirmer",
+  "minShort": "{minutes} min",
+  "@minShort": {
+    "placeholders": {
+      "minutes": { "type": "int" }
+    }
+  },
+  "kcalShort": "{value} kcal",
+  "@kcalShort": {
+    "placeholders": {
+      "value": { "type": "int" }
+    }
+  },
+  "servingsShort": "{count, plural, =1{1 portion} other{{count} portions}}",
+  "@servingsShort": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "matchPercent": "{percent}% de correspondance",
+  "@matchPercent": {
+    "placeholders": {
+      "percent": { "type": "int" }
+    }
+  },
+  "missingLabel": "{count, plural, =0{Rien ne manque} =1{1 ingrédient manque} other{{count} ingrédients manquent}}",
+  "@missingLabel": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "selectedCount": "{count, plural, =1{1 sélectionné} other{{count} sélectionnés}}",
+  "@selectedCount": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "viewRecipe": "Voir la recette",
+  "perServing": "par portion",
+  "searchRecipes": "Rechercher des recettes",
+
+  "languageTitle": "Choisis ta langue",
+  "languageSubtitle": "Tu peux la changer à tout moment dans le profil.",
+  "languagePreview": "Ce soir, on cuisine quelque chose de génial.",
+  "languageEnglish": "English",
+  "languageGerman": "Deutsch",
+  "languageRussian": "Русский",
+  "languageSpanish": "Español",
+  "languageFrench": "Français",
+  "onboardingTitle1": "Cuisine avec ce que tu as",
+  "onboardingBody1": "Prends en photo ton frigo et reçois des recettes adaptées à tes ingrédients.",
+  "onboardingTitle2": "Ta liste de courses intelligente",
+  "onboardingBody2": "On n'ajoute que ce qui manque — sans doublons et sans gaspillage.",
+  "onboardingTitle3": "Planifie ta semaine en quelques minutes",
+  "onboardingBody3": "Repas équilibrés, calories et macros adaptés à tes objectifs.",
+  "getStarted": "Commencer",
+  "onboardingSkip": "Passer l'intro",
+
+  "authTitle": "Bienvenue chez Suppercook",
+  "authSubtitle": "Ta cuisine, en plus maligne.",
+  "continueWithApple": "Continuer avec Apple",
+  "continueWithGoogle": "Continuer avec Google",
+  "continueWithEmail": "Continuer avec un e-mail",
+  "continueAsGuest": "Continuer en invité",
+  "authTerms": "En continuant, tu acceptes nos conditions et notre politique de confidentialité.",
+  "emailLabel": "E-mail",
+  "passwordLabel": "Mot de passe",
+  "signIn": "Se connecter",
+
+  "setupTitle": "Personnalisons ta cuisine",
+  "setupSubtitle": "Comme ça, on te propose des repas qui te correspondent vraiment.",
+  "nameQuestion": "Comment on t'appelle ?",
+  "nameHint": "Ton prénom",
+  "orLabel": "ou",
+  "dietTitle": "Que manges-tu ?",
+  "dietOmnivore": "De tout",
+  "dietVegetarian": "Végétarien",
+  "dietVegan": "Végan",
+  "dietPescatarian": "Pescétarien",
+  "dietGlutenFree": "Sans gluten",
+  "allergiesTitle": "Des allergies ?",
+  "allergyNone": "Aucune",
+  "allergyNuts": "Fruits à coque",
+  "allergyDairy": "Produits laitiers",
+  "allergyEggs": "Œufs",
+  "allergyGluten": "Gluten",
+  "allergySoy": "Soja",
+  "allergyShellfish": "Fruits de mer",
+  "goalTitle": "Ton objectif",
+  "goalLose": "Perdre du poids",
+  "goalMaintain": "Se maintenir",
+  "goalGain": "Prendre du muscle",
+  "caloriesTitle": "Calories par jour",
+  "caloriesValue": "{value} kcal",
+  "@caloriesValue": {
+    "placeholders": {
+      "value": { "type": "int" }
+    }
+  },
+  "finishSetup": "Commencer à cuisiner",
+  "setupHint": "Tu pourras tout changer plus tard.",
+
+  "greetingMorning": "Bonjour, {name}",
+  "@greetingMorning": {
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  },
+  "greetingAfternoon": "Bon après-midi, {name}",
+  "@greetingAfternoon": {
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  },
+  "greetingEvening": "Bonsoir, {name}",
+  "@greetingEvening": {
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  },
+  "homeSubtitle": "On cuisine quoi aujourd'hui ?",
+  "scanIngredients": "Scanner les ingrédients",
+  "quickScan": "Scan",
+  "quickPantry": "Garde-manger",
+  "quickPlanner": "Planning",
+  "quickChat": "Chef IA",
+  "recommended": "Recommandé pour toi",
+  "fromPantry": "Depuis ton garde-manger",
+  "noPantryYet": "Ajoute des ingrédients pour voir des recettes personnalisées",
+  "addProducts": "Ajouter des produits",
+  "chefTip": "Astuce du chef",
+
+  "scanTitle": "Scanne tes ingrédients",
+  "scanSubtitle": "Vise la tablette du frigo avec la caméra ou envoie une photo.",
+  "takePhoto": "Prendre une photo",
+  "uploadPhoto": "Envoyer une photo",
+  "useSample": "Photo d'exemple",
+  "analyzing": "Analyse de tes ingrédients…",
+  "analyzingHint": "Notre IA identifie ce qu'il y a sur la photo.",
+  "detectedTitle": "Nous avons trouvé {count} ingrédients",
+  "@detectedTitle": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "detectedSubtitle": "Vérifie la liste et corrige ce qui ne va pas.",
+  "addIngredient": "Ajouter un ingrédient",
+  "ingredientName": "Nom de l'ingrédient",
+  "findRecipes": "Trouver des recettes",
+  "scanError": "Impossible d'analyser la photo. Réessaie ou ajoute les ingrédients à la main.",
+  "cameraUnavailable": "La caméra n'est pas disponible sur cet appareil. Envoie plutôt une photo.",
+
+  "suggestionsTitle": "Recettes pour toi",
+  "suggestionsSubtitle": "{count} idées avec tes ingrédients",
+  "@suggestionsSubtitle": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "filterAll": "Tout",
+  "filterQuick": "Moins de 20 min",
+  "filterVegan": "Végan",
+  "filterHighProtein": "Riche en protéines",
+  "loadingRecipes": "Chargement des recettes…",
+  "loadingList": "Chargement…",
+  "liveBadge": "API en direct",
+  "demoBadge": "Données démo",
+  "noRecipesTitle": "Pas encore de recettes",
+  "noRecipesBody": "Ajoute encore quelques ingrédients et réessaie.",
+  "matchLabel": "correspondance",
+  "noMissing": "Tu as tout",
+
+  "ingredientsTitle": "Ingrédients",
+  "stepsTitle": "Étapes",
+  "youHave": "Tu as",
+  "youNeed": "Il te faut",
+  "nutritionTitle": "Nutrition par portion",
+  "protein": "Protéines",
+  "carbs": "Glucides",
+  "fat": "Lipides",
+  "calories": "Calories",
+  "startCooking": "Commencer à cuisiner",
+  "addMissingToList": "Ajouter le manquant à la liste",
+  "addedToList": "Ajouté à ta liste de courses",
+  "servingsLabel": "Portions",
+  "difficultyEasy": "Facile",
+  "difficultyMedium": "Moyen",
+  "difficultyHard": "Difficile",
+  "recipeNotFound": "Recette introuvable",
+
+  "stepOf": "Étape {current} sur {total}",
+  "@stepOf": {
+    "placeholders": {
+      "current": { "type": "int" },
+      "total": { "type": "int" }
+    }
+  },
+  "timerLabel": "Minuteur",
+  "startTimer": "Lancer le minuteur",
+  "pauseTimer": "Pause",
+  "nextStep": "Étape suivante",
+  "previousStep": "Retour",
+  "finishCooking": "Terminer la cuisine",
+  "cookingDoneTitle": "Bon appétit !",
+  "cookingDoneBody": "Régale-toi ! Ta liste de courses a été mise à jour.",
+  "ratePrompt": "Alors, c'était comment ?",
+  "backToHome": "Retour à l'accueil",
+  "timerDone": "C'est prêt !",
+
+  "shoppingTitle": "Liste de courses",
+  "shoppingProgress": "{checked} achetés sur {total}",
+  "@shoppingProgress": {
+    "placeholders": {
+      "checked": { "type": "int" },
+      "total": { "type": "int" }
+    }
+  },
+  "shoppingEmpty": "Ta liste est vide",
+  "shoppingEmptyBody": "Ajoute les ingrédients manquants depuis n'importe quelle recette.",
+  "categoryProduce": "Fruits et légumes",
+  "categoryDairy": "Laitiers et œufs",
+  "categoryPantry": "Épicerie",
+  "categoryOther": "Autres",
+  "alreadyAtHome": "Déjà à la maison",
+  "clearChecked": "Vider les achats",
+  "addItemTitle": "Ajouter un article",
+  "itemName": "Nom de l'article",
+  "addToList": "À la liste",
+  "shoppingAtHomeHint": "Ces articles sont déjà dans ton garde-manger",
+  "noItems": "Aucun article",
+
+  "plannerTitle": "Planning des repas",
+  "plannerSubtitle": "Ta semaine en un coup d'œil",
+  "breakfast": "Petit-déjeuner",
+  "lunch": "Déjeuner",
+  "dinner": "Dîner",
+  "addMeal": "Ajouter un repas",
+  "generatePlan": "Générer le planning",
+  "planGenerated": "Ta semaine est planifiée",
+  "today": "Aujourd'hui",
+
+  "profileTitle": "Profil",
+  "profileSubtitle": "Préférences et compte",
+  "languageLabel": "Langue",
+  "dataSourceLabel": "Source de données",
+  "historyTitle": "Historique de cuisine",
+  "historySubtitle": "Tout ce que tu as cuisiné, jour par jour",
+  "historyEmpty": "Rien pour l'instant. Termine une recette en mode cuisine et elle apparaîtra ici.",
+  "dataSourceDemo": "Données démo",
+  "dataSourceApi": "API en direct",
+  "dataSourceHint": "La démo marche hors ligne. L'API en direct parle au serveur NestJS de ton réseau.",
+  "dataSourceDemoHint": "Recettes intégrées ; pas besoin de serveur.",
+  "dataSourceApiHint": "Recettes et reconnaissance photo depuis l'API NestJS.",
+  "apiEnabled": "API en direct activée",
+  "apiUnreachable": "Impossible de joindre l'API. Vérifie que le serveur tourne.",
+  "apiSyncFailed": "Synchronisation impossible — affichage des données locales.",
+  "dietLabel": "Régime",
+  "allergiesLabel": "Allergies",
+  "goalLabel": "Objectif",
+  "notificationsLabel": "Notifications",
+  "aboutLabel": "À propos de Suppercook",
+  "aboutBody": "Suppercook est ton compagnon de cuisine intelligent. Il transforme les ingrédients que tu as déjà en recettes, en planning et en liste de courses sans doublons.",
+  "resetDemo": "Réinitialiser la démo",
+  "resetDemoBody": "Cela efface ton garde-manger, ta liste de courses et l'état de l'onboarding.",
+  "resetDialogTitle": "Réinitialiser la démo ?",
+  "signOut": "Se déconnecter",
+  "version": "Version {version}",
+  "@version": {
+    "placeholders": {
+      "version": { "type": "String" }
+    }
+  },
+  "recipesCooked": "Recettes cuisinées",
+  "savedRecipes": "Enregistrées",
+  "savedTitle": "Recettes enregistrées",
+  "savedSubtitle": "Tout ce que tu as mis de côté",
+  "savedEmpty": "Rien d'enregistré. Touche le marque-page d'une recette pour la garder ici.",
+  "settingsSection": "Préférences",
+  "accountSection": "Compte",
+  "languageChanged": "Langue mise à jour",
+
+  "pantryTitle": "Mon garde-manger",
+  "pantrySubtitle": "{count, plural, =1{1 produit à la maison} other{{count} produits à la maison}}",
+  "@pantrySubtitle": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "pantryEmpty": "Ton garde-manger est vide",
+  "pantryEmptyBody": "Scanne ton frigo ou ajoute des produits à la main.",
+  "addProduct": "Ajouter un produit",
+  "productName": "Nom du produit",
+  "deleteItem": "Supprimer",
+  "addToPantry": "Au garde-manger",
+  "pantryUpdated": "Garde-manger mis à jour",
+  "emptyPantryCta": "Scanner des produits",
+
+  "chatTitle": "Chef IA",
+  "chatSubtitle": "Cuisine avec ce que tu as",
+  "chatGreeting": "Salut ! Dis-moi ce qu'il y a dans ton frigo ou demande une recette. Je n'utiliserai que tes ingrédients.",
+  "chatHint": "Demande une recette…",
+  "chatSuggestion1": "Que puis-je cuisiner avec du saumon ?",
+  "chatSuggestion2": "Idées de dîner riches en protéines",
+  "chatSuggestion3": "Déjeuner végan rapide",
+  "chatTyping": "Suppercook réfléchit…",
+  "chatMockReply": "Voilà une idée : {title}. Compte environ {minutes} minutes avec {ingredients}. Tu veux la recette complète ?",
+  "@chatMockReply": {
+    "placeholders": {
+      "title": { "type": "String" },
+      "minutes": { "type": "int" },
+      "ingredients": { "type": "String" }
+    }
+  },
+  "chatSend": "Envoyer",
+  "chatApiError": "L'assistant est injoignable. Vérifie le mode API en direct dans le profil.",
+  "chatFollowUp": "Comment cuisiner {title} ?",
+  "@chatFollowUp": {
+    "placeholders": {
+      "title": { "type": "String" }
+    }
+  },
+
+  "navHome": "Accueil",
+  "navPlanner": "Planning",
+  "navScan": "Scan",
+  "navShopping": "Courses",
+  "navProfile": "Profil",
+  "createAccount": "Créer un compte",
+  "removeMeal": "Retirer le repas",
+  "authInvalidEmail": "Entre une adresse e-mail valide",
+  "authShortPassword": "Le mot de passe doit faire au moins 8 caractères",
+  "authFailed": "Connexion impossible. Vérifie e-mail et mot de passe.",
+  "emailTaken": "Cet e-mail est déjà enregistré — essaie de te connecter.",
+  "authNetworkError": "Serveur injoignable. Vérifie que l'API tourne.",
+  "signedOutMessage": "Déconnecté. Tes données restent sur cet appareil.",
+  "confirmPasswordLabel": "Confirme le mot de passe",
+  "passwordsDontMatch": "Les mots de passe ne correspondent pas",
+  "verifyTitle": "Regarde ta boîte mail",
+  "verifySubtitle": "Nous avons envoyé un code à 6 chiffres à {email}",
+  "@verifySubtitle": {
+    "placeholders": {
+      "email": { "type": "String" }
+    }
+  },
+  "verifyCodeHint": "Entre le code",
+  "verifyButton": "Confirmer l'e-mail",
+  "resendCode": "Renvoyer le code",
+  "codeResent": "Un nouveau code arrive",
+  "verifyFailed": "Code faux ou expiré. Réessaie.",
+  "emailVerifiedDone": "E-mail confirmé — bienvenue !",
+  "accountNotVerified": "Confirme d'abord ton e-mail. Entre le code que nous t'avons envoyé.",
+  "skillTitle": "À quel point te débrouilles-tu en cuisine ?",
+  "skillBeginner": "Je débute",
+  "skillIntermediate": "Je cuisine parfois",
+  "skillAdvanced": "Cuisinier confirmé",
+  "householdTitle": "Pour combien de personnes cuisines-tu ?",
+  "householdValue": "{count, plural, =1{1 personne} other{{count} personnes}}",
+  "@householdValue": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "dislikesTitle": "Ingrédients que tu n'aimes pas",
+  "dislikesHint": "Séparés par des virgules, ex. olives, coriandre",
+  "cuisinesTitle": "Cuisines préférées",
+  "cuisineItalian": "Italienne",
+  "cuisineAsian": "Asiatique",
+  "cuisineGerman": "Allemande",
+  "cuisineRussian": "Russe",
+  "cuisineMediterranean": "Méditerranéenne",
+  "cuisineMexican": "Mexicaine",
+  "homeAiCardTitle": "Demande au chef IA",
+  "homeAiCardSubtitle": "Des recettes avec ce que tu as déjà",
+  "aiCardCta": "Demander",
+  "editProfile": "Modifier les préférences",
+  "cookingStepProgress": "Étape {current} sur {total}",
+  "@cookingStepProgress": {
+    "placeholders": {
+      "current": { "type": "int" },
+      "total": { "type": "int" }
+    }
+  }
+}

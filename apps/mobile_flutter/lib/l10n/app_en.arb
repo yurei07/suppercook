@@ -66,6 +66,10 @@
   "languagePreview": "Tonight we're cooking something amazing.",
   "languageEnglish": "English",
   "languageGerman": "Deutsch",
+  "languageRussian": "Русский",
+  "languageSpanish": "Español",
+  "languageFrench": "Français",
+  "chefName": "Chef",
   "onboardingTitle1": "Cook with what you have",
   "onboardingBody1": "Snap a photo of your fridge or pantry and get recipes that fit your ingredients.",
   "onboardingTitle2": "Your smart shopping list",
@@ -351,5 +355,52 @@
   "authFailed": "Couldn't sign in. Check your email and password.",
   "emailTaken": "This email is already registered — try signing in instead.",
   "authNetworkError": "Can't reach the server. Check that the API is running.",
-  "signedOutMessage": "Signed out. Your data stays on this device."
+  "signedOutMessage": "Signed out. Your data stays on this device.",
+  "confirmPasswordLabel": "Confirm password",
+  "passwordsDontMatch": "Passwords don't match",
+  "verifyTitle": "Check your inbox",
+  "verifySubtitle": "We sent a 6-digit code to {email}",
+  "@verifySubtitle": {
+    "placeholders": {
+      "email": { "type": "String" }
+    }
+  },
+  "verifyCodeHint": "Enter the code",
+  "verifyButton": "Confirm email",
+  "resendCode": "Resend code",
+  "codeResent": "A new code is on its way",
+  "verifyFailed": "Wrong or expired code. Try again.",
+  "emailVerifiedDone": "Email confirmed — welcome!",
+  "accountNotVerified": "Please confirm your email first. Enter the code we sent you.",
+  "skillTitle": "How confident are you in the kitchen?",
+  "skillBeginner": "Just starting",
+  "skillIntermediate": "Cook sometimes",
+  "skillAdvanced": "Confident cook",
+  "householdTitle": "How many people do you cook for?",
+  "householdValue": "{count, plural, =1{1 person} other{{count} people}}",
+  "@householdValue": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "dislikesTitle": "Ingredients you dislike",
+  "dislikesHint": "Comma separated, e.g. olives, cilantro",
+  "cuisinesTitle": "Favorite cuisines",
+  "cuisineItalian": "Italian",
+  "cuisineAsian": "Asian",
+  "cuisineGerman": "German",
+  "cuisineRussian": "Russian",
+  "cuisineMediterranean": "Mediterranean",
+  "cuisineMexican": "Mexican",
+  "homeAiCardTitle": "Ask the AI chef",
+  "homeAiCardSubtitle": "Recipes from what you already have",
+  "aiCardCta": "Ask now",
+  "editProfile": "Edit preferences",
+  "cookingStepProgress": "Step {current} of {total}",
+  "@cookingStepProgress": {
+    "placeholders": {
+      "current": { "type": "int" },
+      "total": { "type": "int" }
+    }
+  }
 }

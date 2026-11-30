@@ -46,7 +46,7 @@ class ApiRepository {
     try {
       return await _api.chat(
         message: message,
-        locale: locale,
+        locale: serverLocale(locale),
         allergens: allergens,
       );
     } catch (error) {
@@ -96,7 +96,7 @@ class ApiRepository {
   }) async {
     try {
       final recipes = await _api.suggestRecipes(
-        locale: locale.languageCode,
+        locale: serverLocale(locale.languageCode),
         diet: _diet(goal),
         allergens: allergies,
       );
@@ -115,7 +115,7 @@ class ApiRepository {
       final items = await _api.recognize(
         bytes: bytes,
         mimeType: mimeType,
-        locale: locale.languageCode,
+        locale: serverLocale(locale.languageCode),
       );
       return [for (final item in items) ApiMappers.recognizedItem(item)];
     } catch (error) {
@@ -339,4 +339,9 @@ class ApiRepository {
       _ => 'maintain',
     };
   }
+
+  /// Сервер контентно локализует EN/DE. Остальные языки клиента получают
+  /// английский контент, пока сервер не выучит новые локали.
+  static String serverLocale(String languageCode) =>
+      (languageCode == 'de') ? 'de' : 'en';
 }

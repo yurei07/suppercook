@@ -1,0 +1,405 @@
+{
+  "@@locale": "ru",
+
+  "appName": "Suppercook",
+  "continueLabel": "Продолжить",
+  "skip": "Пропустить",
+  "back": "Назад",
+  "close": "Закрыть",
+  "cancel": "Отмена",
+  "save": "Сохранить",
+  "done": "Готово",
+  "next": "Далее",
+  "search": "Поиск",
+  "seeAll": "Смотреть все",
+  "retry": "Попробовать ещё раз",
+  "errorGeneric": "Что-то пошло не так. Попробуйте ещё раз.",
+  "comingSoon": "Скоро",
+  "comingSoonBody": "Эта функция появится в следующей версии.",
+  "add": "Добавить",
+  "remove": "Убрать",
+  "apply": "Применить",
+  "all": "Все",
+  "confirm": "Подтвердить",
+  "minShort": "{minutes} мин",
+  "@minShort": {
+    "placeholders": {
+      "minutes": { "type": "int" }
+    }
+  },
+  "kcalShort": "{value} ккал",
+  "@kcalShort": {
+    "placeholders": {
+      "value": { "type": "int" }
+    }
+  },
+  "servingsShort": "{count, plural, =1{1 порция} few{{count} порции} other{{count} порций}}",
+  "@servingsShort": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "matchPercent": "Совпадение {percent}%",
+  "@matchPercent": {
+    "placeholders": {
+      "percent": { "type": "int" }
+    }
+  },
+  "missingLabel": "{count, plural, =0{Всё есть} =1{Не хватает 1} few{Не хватает {count}} other{Не хватает {count}}}",
+  "@missingLabel": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "selectedCount": "{count, plural, =1{Выбран 1} few{Выбрано {count}} other{Выбрано {count}}}",
+  "@selectedCount": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "viewRecipe": "Открыть рецепт",
+  "perServing": "на порцию",
+  "searchRecipes": "Поиск рецептов",
+
+  "languageTitle": "Выберите язык",
+  "languageSubtitle": "Его можно поменять в любой момент в профиле.",
+  "languagePreview": "Сегодня вечером мы готовим что-то вкусное.",
+  "languageEnglish": "English",
+  "languageGerman": "Deutsch",
+  "languageRussian": "Русский",
+  "languageSpanish": "Español",
+  "languageFrench": "Français",
+  "onboardingTitle1": "Готовьте из того, что есть",
+  "onboardingBody1": "Сфотографируйте холодильник или полку — и получите рецепты под ваши продукты.",
+  "onboardingTitle2": "Умный список покупок",
+  "onboardingBody2": "Мы добавляем только то, чего не хватает — без двойных покупок и лишнего.",
+  "onboardingTitle3": "План на неделю за пару минут",
+  "onboardingBody3": "Сбалансированные блюда, калории и КБЖУ под ваши цели.",
+  "getStarted": "Начать",
+  "onboardingSkip": "Пропустить заставку",
+
+  "authTitle": "Добро пожаловать в Suppercook",
+  "authSubtitle": "Ваша кухня стала умнее.",
+  "continueWithApple": "Войти через Apple",
+  "continueWithGoogle": "Войти через Google",
+  "continueWithEmail": "Войти по почте",
+  "continueAsGuest": "Войти как гость",
+  "authTerms": "Продолжая, вы соглашаетесь с условиями и политикой конфиденциальности.",
+  "emailLabel": "Почта",
+  "passwordLabel": "Пароль",
+  "signIn": "Войти",
+
+  "setupTitle": "Настроим кухню под вас",
+  "setupSubtitle": "Так мы сможем предлагать блюда, которые действительно вам подойдут.",
+  "nameQuestion": "Как к вам обращаться?",
+  "nameHint": "Ваше имя",
+  "orLabel": "или",
+  "dietTitle": "Что вы едите?",
+  "dietOmnivore": "Всё",
+  "dietVegetarian": "Вегетарианское",
+  "dietVegan": "Веганское",
+  "dietPescatarian": "Рыба + вегет.",
+  "dietGlutenFree": "Без глютена",
+  "allergiesTitle": "Есть аллергия?",
+  "allergyNone": "Нет",
+  "allergyNuts": "Орехи",
+  "allergyDairy": "Молочные",
+  "allergyEggs": "Яйца",
+  "allergyGluten": "Глютен",
+  "allergySoy": "Соя",
+  "allergyShellfish": "Морепродукты",
+  "goalTitle": "Ваша цель",
+  "goalLose": "Похудеть",
+  "goalMaintain": "Держать форму",
+  "goalGain": "Набрать массу",
+  "caloriesTitle": "Калории на день",
+  "caloriesValue": "{value} ккал",
+  "@caloriesValue": {
+    "placeholders": {
+      "value": { "type": "int" }
+    }
+  },
+  "finishSetup": "Начать готовить",
+  "setupHint": "Всё это можно поменять позже.",
+
+  "greetingMorning": "Доброе утро, {name}",
+  "@greetingMorning": {
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  },
+  "greetingAfternoon": "Добрый день, {name}",
+  "@greetingAfternoon": {
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  },
+  "greetingEvening": "Добрый вечер, {name}",
+  "@greetingEvening": {
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  },
+  "homeSubtitle": "Что готовим сегодня?",
+  "scanIngredients": "Сканировать продукты",
+  "quickScan": "Скан",
+  "quickPantry": "Запасы",
+  "quickPlanner": "План",
+  "quickChat": "AI-шеф",
+  "recommended": "Рекомендуем вам",
+  "fromPantry": "Из ваших запасов",
+  "noPantryYet": "Добавьте продукты — и увидите персональные рецепты",
+  "addProducts": "Добавить продукты",
+  "chefTip": "Совет шефа",
+
+  "scanTitle": "Сканируйте продукты",
+  "scanSubtitle": "Наведите камеру на полку холодильника или загрузите фото.",
+  "takePhoto": "Сделать фото",
+  "uploadPhoto": "Загрузить фото",
+  "useSample": "Пример фото",
+  "analyzing": "Анализируем продукты…",
+  "analyzingHint": "Наш ИИ рассматривает, что на фото.",
+  "detectedTitle": "Нашли {count} продуктов",
+  "@detectedTitle": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "detectedSubtitle": "Проверьте список и поправьте, что не так.",
+  "addIngredient": "Добавить продукт",
+  "ingredientName": "Название продукта",
+  "findRecipes": "Найти рецепты",
+  "scanError": "Не получилось разобрать фото. Попробуйте ещё раз или добавьте вручную.",
+  "cameraUnavailable": "Камеры нет на этом устройстве. Загрузите фото из галереи.",
+
+  "suggestionsTitle": "Рецепты для вас",
+  "suggestionsSubtitle": "{count} идей из ваших продуктов",
+  "@suggestionsSubtitle": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "filterAll": "Все",
+  "filterQuick": "До 20 минут",
+  "filterVegan": "Веган",
+  "filterHighProtein": "Много белка",
+  "loadingRecipes": "Загружаем рецепты…",
+  "loadingList": "Загрузка…",
+  "liveBadge": "Живой API",
+  "demoBadge": "Демо-данные",
+  "noRecipesTitle": "Рецептов пока нет",
+  "noRecipesBody": "Добавьте ещё немного продуктов и попробуйте снова.",
+  "matchLabel": "совпадение",
+  "noMissing": "У вас есть всё",
+
+  "ingredientsTitle": "Ингредиенты",
+  "stepsTitle": "Шаги",
+  "youHave": "У вас есть",
+  "youNeed": "Нужно докупить",
+  "nutritionTitle": "КБЖУ на порцию",
+  "protein": "Белки",
+  "carbs": "Углеводы",
+  "fat": "Жиры",
+  "calories": "Калории",
+  "startCooking": "Начать готовить",
+  "addMissingToList": "Недостающее — в список",
+  "addedToList": "Добавили в список покупок",
+  "servingsLabel": "Порции",
+  "difficultyEasy": "Легко",
+  "difficultyMedium": "Средне",
+  "difficultyHard": "Сложно",
+  "recipeNotFound": "Рецепт не найден",
+
+  "stepOf": "Шаг {current} из {total}",
+  "@stepOf": {
+    "placeholders": {
+      "current": { "type": "int" },
+      "total": { "type": "int" }
+    }
+  },
+  "timerLabel": "Таймер",
+  "startTimer": "Запустить таймер",
+  "pauseTimer": "Пауза",
+  "nextStep": "Следующий шаг",
+  "previousStep": "Назад",
+  "finishCooking": "Закончить готовку",
+  "cookingDoneTitle": "Приятного аппетита!",
+  "cookingDoneBody": "Вкусно получилось! Список покупок обновлён.",
+  "ratePrompt": "Как вышло?",
+  "backToHome": "На главную",
+  "timerDone": "Время вышло!",
+
+  "shoppingTitle": "Список покупок",
+  "shoppingProgress": "Куплено {checked} из {total}",
+  "@shoppingProgress": {
+    "placeholders": {
+      "checked": { "type": "int" },
+      "total": { "type": "int" }
+    }
+  },
+  "shoppingEmpty": "Список пуст",
+  "shoppingEmptyBody": "Добавьте недостающие продукты из любого рецепта.",
+  "categoryProduce": "Овощи и фрукты",
+  "categoryDairy": "Молочное и яйца",
+  "categoryPantry": "Бакалея",
+  "categoryOther": "Другое",
+  "alreadyAtHome": "Уже дома",
+  "clearChecked": "Убрать купленное",
+  "addItemTitle": "Добавить позицию",
+  "itemName": "Название",
+  "addToList": "В список",
+  "shoppingAtHomeHint": "Эти продукты уже есть в ваших запасах",
+  "noItems": "Пусто",
+
+  "plannerTitle": "План на неделю",
+  "plannerSubtitle": "Вся неделя как на ладони",
+  "breakfast": "Завтрак",
+  "lunch": "Обед",
+  "dinner": "Ужин",
+  "addMeal": "Добавить блюдо",
+  "generatePlan": "Собрать план",
+  "planGenerated": "Неделя спланирована",
+  "today": "Сегодня",
+
+  "profileTitle": "Профиль",
+  "profileSubtitle": "Настройки и аккаунт",
+  "languageLabel": "Язык",
+  "dataSourceLabel": "Источник данных",
+  "historyTitle": "История готовки",
+  "historySubtitle": "Всё, что вы готовили, по дням",
+  "historyEmpty": "Пока пусто. Доготовьте рецепт в режиме готовки — и он появится здесь.",
+  "dataSourceDemo": "Демо-данные",
+  "dataSourceApi": "Живой API",
+  "dataSourceHint": "Демо работает без сети. Живой API обращается к серверу NestJS в вашей сети.",
+  "dataSourceDemoHint": "Встроенные рецепты; сервер не нужен.",
+  "dataSourceApiHint": "Рецепты и распознавание фото с сервера NestJS.",
+  "apiEnabled": "Живой API включён",
+  "apiUnreachable": "Сервер недоступен. Проверьте, что API запущен.",
+  "apiSyncFailed": "Не получилось синхронизироваться — показываем локальные данные.",
+  "dietLabel": "Питание",
+  "allergiesLabel": "Аллергии",
+  "goalLabel": "Цель",
+  "notificationsLabel": "Уведомления",
+  "aboutLabel": "О Suppercook",
+  "aboutBody": "Suppercook — умная кухня. Превращает продукты, которые уже есть, в рецепты, план на неделю и список покупок без двойных покупок.",
+  "resetDemo": "Сбросить демо-данные",
+  "resetDemoBody": "Это очистит запасы, список покупок и статус онбординга.",
+  "resetDialogTitle": "Сбросить демо?",
+  "signOut": "Выйти",
+  "version": "Версия {version}",
+  "@version": {
+    "placeholders": {
+      "version": { "type": "String" }
+    }
+  },
+  "recipesCooked": "Приготовлено",
+  "savedRecipes": "Сохранённые",
+  "savedTitle": "Сохранённые рецепты",
+  "savedSubtitle": "Всё, что вы сохранили",
+  "savedEmpty": "Пока ничего нет. Нажмите закладку на любом рецепте — он появится здесь.",
+  "settingsSection": "Настройки",
+  "accountSection": "Аккаунт",
+  "languageChanged": "Язык обновлён",
+
+  "pantryTitle": "Мои запасы",
+  "pantrySubtitle": "{count, plural, =1{1 продукт дома} few{{count} продукта дома} other{{count} продуктов дома}}",
+  "@pantrySubtitle": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "pantryEmpty": "Запасы пусты",
+  "pantryEmptyBody": "Отсканируйте холодильник или добавьте продукты вручную.",
+  "addProduct": "Добавить продукт",
+  "productName": "Название продукта",
+  "deleteItem": "Удалить",
+  "addToPantry": "В запасы",
+  "pantryUpdated": "Запасы обновлены",
+  "emptyPantryCta": "Сканировать продукты",
+
+  "chatTitle": "AI-шеф",
+  "chatSubtitle": "Готовьте из того, что есть",
+  "chatGreeting": "Привет! Скажите, что у вас в холодильнике, или попросите рецепт. Я использую только то, что у вас есть.",
+  "chatHint": "Спросите про рецепт…",
+  "chatSuggestion1": "Что приготовить из лосося?",
+  "chatSuggestion2": "Ужин с большим количеством белка",
+  "chatSuggestion3": "Быстрый веганский обед",
+  "chatTyping": "Suppercook думает…",
+  "chatMockReply": "Вот идея: {title}. Готовится около {minutes} минут, нужны {ingredients}. Показать полный рецепт?",
+  "@chatMockReply": {
+    "placeholders": {
+      "title": { "type": "String" },
+      "minutes": { "type": "int" },
+      "ingredients": { "type": "String" }
+    }
+  },
+  "chatSend": "Отправить",
+  "chatApiError": "Ассистент недоступен. Проверьте режим «Живой API» в профиле.",
+  "chatFollowUp": "Как готовить {title}?",
+  "@chatFollowUp": {
+    "placeholders": {
+      "title": { "type": "String" }
+    }
+  },
+
+  "navHome": "Главная",
+  "navPlanner": "План",
+  "navScan": "Скан",
+  "navShopping": "Покупки",
+  "navProfile": "Профиль",
+  "createAccount": "Создать аккаунт",
+  "removeMeal": "Убрать блюдо",
+  "authInvalidEmail": "Введите корректную почту",
+  "authShortPassword": "Пароль должен быть не короче 8 символов",
+  "authFailed": "Не удалось войти. Проверьте почту и пароль.",
+  "emailTaken": "Эта почта уже зарегистрирована — попробуйте войти.",
+  "authNetworkError": "Сервер недоступен. Проверьте, что API запущен.",
+  "signedOutMessage": "Вы вышли. Данные остались на этом устройстве.",
+  "confirmPasswordLabel": "Повторите пароль",
+  "passwordsDontMatch": "Пароли не совпадают",
+  "verifyTitle": "Проверьте почту",
+  "verifySubtitle": "Мы отправили 6-значный код на {email}",
+  "@verifySubtitle": {
+    "placeholders": {
+      "email": { "type": "String" }
+    }
+  },
+  "verifyCodeHint": "Введите код",
+  "verifyButton": "Подтвердить почту",
+  "resendCode": "Отправить код снова",
+  "codeResent": "Новый код уже в пути",
+  "verifyFailed": "Код неверный или устарел. Попробуйте снова.",
+  "emailVerifiedDone": "Почта подтверждена — добро пожаловать!",
+  "accountNotVerified": "Сначала подтвердите почту. Введите код, который мы отправили.",
+  "skillTitle": "Насколько уверенно вы готовите?",
+  "skillBeginner": "Только начинаю",
+  "skillIntermediate": "Готовлю иногда",
+  "skillAdvanced": "Уверенный повар",
+  "householdTitle": "На скольких готовите?",
+  "householdValue": "{count, plural, =1{1 человек} few{{count} человека} other{{count} человек}}",
+  "@householdValue": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "dislikesTitle": "Что не любите",
+  "dislikesHint": "Через запятую, например: маслины, кинза",
+  "cuisinesTitle": "Любимые кухни",
+  "cuisineItalian": "Итальянская",
+  "cuisineAsian": "Азиатская",
+  "cuisineGerman": "Немецкая",
+  "cuisineRussian": "Русская",
+  "cuisineMediterranean": "Средиземноморская",
+  "cuisineMexican": "Мексиканская",
+  "homeAiCardTitle": "Спросите AI-шефа",
+  "homeAiCardSubtitle": "Рецепты из того, что уже есть",
+  "aiCardCta": "Спросить",
+  "editProfile": "Изменить настройки",
+  "cookingStepProgress": "Шаг {current} из {total}",
+  "@cookingStepProgress": {
+    "placeholders": {
+      "current": { "type": "int" },
+      "total": { "type": "int" }
+    }
+  }
+}

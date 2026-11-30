@@ -7,6 +7,9 @@ import 'package:intl/intl.dart' as intl;
 
 import 'app_localizations_de.dart';
 import 'app_localizations_en.dart';
+import 'app_localizations_es.dart';
+import 'app_localizations_fr.dart';
+import 'app_localizations_ru.dart';
 
 // ignore_for_file: type=lint
 
@@ -96,6 +99,9 @@ abstract class AppLocalizations {
   static const List<Locale> supportedLocales = <Locale>[
     Locale('de'),
     Locale('en'),
+    Locale('es'),
+    Locale('fr'),
+    Locale('ru'),
   ];
 
   /// No description provided for @appName.
@@ -301,6 +307,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Deutsch'**
   String get languageGerman;
+
+  /// No description provided for @languageRussian.
+  ///
+  /// In en, this message translates to:
+  /// **'Русский'**
+  String get languageRussian;
+
+  /// No description provided for @languageSpanish.
+  ///
+  /// In en, this message translates to:
+  /// **'Español'**
+  String get languageSpanish;
+
+  /// No description provided for @languageFrench.
+  ///
+  /// In en, this message translates to:
+  /// **'Français'**
+  String get languageFrench;
+
+  /// No description provided for @chefName.
+  ///
+  /// In en, this message translates to:
+  /// **'Chef'**
+  String get chefName;
 
   /// No description provided for @onboardingTitle1.
   ///
@@ -1555,6 +1585,192 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Signed out. Your data stays on this device.'**
   String get signedOutMessage;
+
+  /// No description provided for @confirmPasswordLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm password'**
+  String get confirmPasswordLabel;
+
+  /// No description provided for @passwordsDontMatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Passwords don\'t match'**
+  String get passwordsDontMatch;
+
+  /// No description provided for @verifyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Check your inbox'**
+  String get verifyTitle;
+
+  /// No description provided for @verifySubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'We sent a 6-digit code to {email}'**
+  String verifySubtitle(String email);
+
+  /// No description provided for @verifyCodeHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the code'**
+  String get verifyCodeHint;
+
+  /// No description provided for @verifyButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm email'**
+  String get verifyButton;
+
+  /// No description provided for @resendCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Resend code'**
+  String get resendCode;
+
+  /// No description provided for @codeResent.
+  ///
+  /// In en, this message translates to:
+  /// **'A new code is on its way'**
+  String get codeResent;
+
+  /// No description provided for @verifyFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Wrong or expired code. Try again.'**
+  String get verifyFailed;
+
+  /// No description provided for @emailVerifiedDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Email confirmed — welcome!'**
+  String get emailVerifiedDone;
+
+  /// No description provided for @accountNotVerified.
+  ///
+  /// In en, this message translates to:
+  /// **'Please confirm your email first. Enter the code we sent you.'**
+  String get accountNotVerified;
+
+  /// No description provided for @skillTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'How confident are you in the kitchen?'**
+  String get skillTitle;
+
+  /// No description provided for @skillBeginner.
+  ///
+  /// In en, this message translates to:
+  /// **'Just starting'**
+  String get skillBeginner;
+
+  /// No description provided for @skillIntermediate.
+  ///
+  /// In en, this message translates to:
+  /// **'Cook sometimes'**
+  String get skillIntermediate;
+
+  /// No description provided for @skillAdvanced.
+  ///
+  /// In en, this message translates to:
+  /// **'Confident cook'**
+  String get skillAdvanced;
+
+  /// No description provided for @householdTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'How many people do you cook for?'**
+  String get householdTitle;
+
+  /// No description provided for @householdValue.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 person} other{{count} people}}'**
+  String householdValue(int count);
+
+  /// No description provided for @dislikesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Ingredients you dislike'**
+  String get dislikesTitle;
+
+  /// No description provided for @dislikesHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Comma separated, e.g. olives, cilantro'**
+  String get dislikesHint;
+
+  /// No description provided for @cuisinesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Favorite cuisines'**
+  String get cuisinesTitle;
+
+  /// No description provided for @cuisineItalian.
+  ///
+  /// In en, this message translates to:
+  /// **'Italian'**
+  String get cuisineItalian;
+
+  /// No description provided for @cuisineAsian.
+  ///
+  /// In en, this message translates to:
+  /// **'Asian'**
+  String get cuisineAsian;
+
+  /// No description provided for @cuisineGerman.
+  ///
+  /// In en, this message translates to:
+  /// **'German'**
+  String get cuisineGerman;
+
+  /// No description provided for @cuisineRussian.
+  ///
+  /// In en, this message translates to:
+  /// **'Russian'**
+  String get cuisineRussian;
+
+  /// No description provided for @cuisineMediterranean.
+  ///
+  /// In en, this message translates to:
+  /// **'Mediterranean'**
+  String get cuisineMediterranean;
+
+  /// No description provided for @cuisineMexican.
+  ///
+  /// In en, this message translates to:
+  /// **'Mexican'**
+  String get cuisineMexican;
+
+  /// No description provided for @homeAiCardTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask the AI chef'**
+  String get homeAiCardTitle;
+
+  /// No description provided for @homeAiCardSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Recipes from what you already have'**
+  String get homeAiCardSubtitle;
+
+  /// No description provided for @aiCardCta.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask now'**
+  String get aiCardCta;
+
+  /// No description provided for @editProfile.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit preferences'**
+  String get editProfile;
+
+  /// No description provided for @cookingStepProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'Step {current} of {total}'**
+  String cookingStepProgress(int current, int total);
 }
 
 class _AppLocalizationsDelegate
@@ -1568,7 +1784,7 @@ class _AppLocalizationsDelegate
 
   @override
   bool isSupported(Locale locale) =>
-      <String>['de', 'en'].contains(locale.languageCode);
+      <String>['de', 'en', 'es', 'fr', 'ru'].contains(locale.languageCode);
 
   @override
   bool shouldReload(_AppLocalizationsDelegate old) => false;
@@ -1581,6 +1797,12 @@ AppLocalizations lookupAppLocalizations(Locale locale) {
       return AppLocalizationsDe();
     case 'en':
       return AppLocalizationsEn();
+    case 'es':
+      return AppLocalizationsEs();
+    case 'fr':
+      return AppLocalizationsFr();
+    case 'ru':
+      return AppLocalizationsRu();
   }
 
   throw FlutterError(

@@ -54,16 +54,14 @@ class AuthNotifier extends Notifier<AuthSession?> {
   AuthSession? build() =>
       AuthSession.fromPrefs(ref.read(sharedPreferencesProvider));
 
+  /// Регистрация без входа: сессия появится после /auth/verify.
   Future<void> register({
     required String email,
     required String password,
   }) async {
-    final repository = ref.read(authRepositoryProvider);
-    final session = await repository.register(
-      email: email,
-      password: password,
-    );
-    await _persist(session);
+    await ref
+        .read(authRepositoryProvider)
+        .register(email: email, password: password);
   }
 
   Future<void> signIn({
@@ -73,6 +71,21 @@ class AuthNotifier extends Notifier<AuthSession?> {
     final repository = ref.read(authRepositoryProvider);
     final session = await repository.login(email: email, password: password);
     await _persist(session);
+  }
+
+  /// Подтверждение кода из письма → активная сессия.
+  Future<void> verifyCode({
+    required String email,
+    required String code,
+  }) async {
+    final repository = ref.read(authRepositoryProvider);
+    final session = await repository.verify(email: email, code: code);
+    await _persist(session);
+  }
+
+  /// «Не пришло письмо» — просим новый код.
+  Future<void> resendCode({required String email}) async {
+    await ref.read(authRepositoryProvider).resendCode(email: email);
   }
 
   Future<void> signOut() async {
