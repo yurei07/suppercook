@@ -1,3 +1,4 @@
+// Recipe model with localized content and JSON round-trip support.
 import 'ingredient.dart';
 import 'localized_text.dart';
 
@@ -63,8 +64,8 @@ class Recipe {
   bool get isQuick => tags.contains(RecipeTag.quick);
   bool get isHighProtein => tags.contains(RecipeTag.highProtein);
 
-  /// Полный снимок для сервера (планировщик). Обратим через fromJson —
-  /// план должен восстанавливаться после рестарта без каталога рецептов.
+  /// Full snapshot for the server (planner). Reversible via fromJson —
+  /// plans must restore after a restart without the recipe catalog.
   Map<String, dynamic> toJson() => {
     'id': id,
     'title': title.toJson(),

@@ -1,3 +1,5 @@
+// DTOs for the planner module: meal slots, week replacement, week generation.
+
 import {
   ArrayMaxSize,
   IsArray,
@@ -14,15 +16,12 @@ import {
 } from 'class-validator';
 import { Type } from 'class-transformer';
 
-/** ISO-дата понедельника, с которого начинается неделя плана. */
+/** ISO date of the Monday the plan week starts on. */
 export const WEEK_PATTERN = /^\d{4}-\d{2}-\d{2}$/;
 
 export const MEAL_SLOTS = ['breakfast', 'lunch', 'dinner'] as const;
 
-/**
- * Полный снимок рецепта с клиента (формат Recipe.toJson).
- * Сервер не знает домен рецептов — проверяет минимум и хранит как есть.
- */
+/** Full recipe snapshot from the client (Recipe.toJson format); the server only checks the minimum and stores it as is. */
 export class RecipeSnapshotDto {
   @IsString()
   @IsNotEmpty()
@@ -64,9 +63,7 @@ export class ReplaceWeekDto {
   meals!: UpsertMealDto[];
 }
 
-/**
- * Пул рецептов с клиента — сервер собирает из него сбалансированную неделю.
- */
+/** Recipe pool from the client the server builds a balanced week from. */
 export class GenerateWeekDto {
   @Matches(WEEK_PATTERN, { message: 'week must be YYYY-MM-DD (a Monday)' })
   week!: string;

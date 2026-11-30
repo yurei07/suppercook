@@ -1,6 +1,8 @@
+// JWT secret resolution with an insecure dev-only fallback.
+
 /**
- * Секрет для подписи JWT. В dev-режиме без JWT_SECRET в .env
- * используется fallback — он годится только для локальной разработки.
+ * Secret for signing JWTs. In dev mode without JWT_SECRET in .env
+ * a fallback is used — it is only suitable for local development.
  */
 const DEV_FALLBACK_SECRET = 'dev-only-insecure-secret-change-me';
 

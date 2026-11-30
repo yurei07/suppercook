@@ -1,3 +1,4 @@
+// Raw Suppercook REST endpoints — thin Dio wrappers, no error mapping.
 import 'dart:convert';
 import 'dart:typed_data';
 
@@ -191,7 +192,7 @@ class SuppercookApi {
     );
   }
 
-  /// Сервер собирает сбалансированную неделю из пула рецептов клиента.
+  /// The server assembles a balanced week from the client's recipe pool.
   Future<List<Map<String, dynamic>>> generateWeek({
     required String week,
     required List<Map<String, dynamic>> recipes,

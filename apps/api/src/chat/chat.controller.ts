@@ -1,3 +1,5 @@
+// Chat endpoint with per-user AI quota accounting.
+
 import { Body, Controller, HttpCode, Post } from '@nestjs/common';
 import { Throttle } from '@nestjs/throttler';
 import { QuotaService } from '../ai/quota.service';
@@ -5,7 +7,7 @@ import { CurrentUser } from '../auth/current-user.decorator';
 import { ChatDto } from './chat.dto';
 import { ChatService } from './chat.service';
 
-// Чат — AI-вызов, лимит строже глобального.
+// Chat is an AI call; the limit is stricter than the global one.
 const CHAT_THROTTLE = { default: { limit: 20, ttl: 60_000 } };
 
 @Controller('chat')

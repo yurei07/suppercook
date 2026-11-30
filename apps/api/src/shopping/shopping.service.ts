@@ -1,3 +1,5 @@
+// Shopping module: smart shopping list with inventory diff and deduplication.
+
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { ShoppingItem as ShoppingItemRow } from '@prisma/client';
 import { randomUUID } from 'node:crypto';
@@ -7,16 +9,7 @@ import { InventoryService } from '../inventory/inventory.service';
 import { PrismaService } from '../prisma/prisma.service';
 import { AddFromRecipeDto, AddShoppingItemDto } from './shopping.dto';
 
-/**
- * Умный список покупок.
- *
- * Ключевая логика (MVP-ценность):
- * 1. При добавлении из рецепта позиция берётся ТОЛЬКО если её не хватает
- *    в инвентаре (diff уже посчитан в RecipesService).
- * 2. Дедупликация: один и тот же ингредиент из разных рецептов объединяется,
- *    количество суммируется, recipeIds — склеиваются.
- * 3. Позиции с разными единицами не смешиваются.
- */
+// Smart shopping list (core MVP value): items from recipes are added only when missing from the inventory; the same ingredient from different recipes is merged (quantity summed, recipeIds joined); items with different units are never mixed.
 @Injectable()
 export class ShoppingService {
   constructor(
@@ -32,7 +25,7 @@ export class ShoppingService {
     return rows.map(toDomain);
   }
 
-  /** Ручное добавление */
+  /** Manual addition */
   async add(
     userId: string,
     dto: AddShoppingItemDto,
@@ -65,10 +58,7 @@ export class ShoppingService {
     return this.list(userId);
   }
 
-  /**
-   * Добавление недостающего из рецепта.
-   * Строки вида "сыр (150 g)" / "сыр (не хватает 80 g)" парсим здесь.
-   */
+  /** Adds missing ingredients from a recipe; strings like "сыр (150 g)" / "сыр (не хватает 80 g)" are parsed here. */
   async addFromRecipe(
     userId: string,
     dto: AddFromRecipeDto,
@@ -77,8 +67,8 @@ export class ShoppingService {
       const parsed = this.parseMissing(raw);
       if (!parsed) continue;
 
-      // ===== ГЛАВНОЕ ПРАВИЛО УМНОГО СПИСКА =====
-      // Если в инвентаре уже есть нужное количество — не добавляем.
+      // ===== SMART LIST CORE RULE =====
+      // If the inventory already holds the needed quantity — skip.
       const hasEnough = await this.hasEnoughInInventory(
         userId,
         parsed.name,
@@ -145,7 +135,7 @@ export class ShoppingService {
     return this.list(userId);
   }
 
-  /** Убрать всё купленное */
+  /** Remove all checked items */
   async clearChecked(userId: string): Promise<ShoppingListItem[]> {
     await this.prisma.shoppingItem.deleteMany({
       where: { userId, checked: true },
@@ -153,10 +143,7 @@ export class ShoppingService {
     return this.list(userId);
   }
 
-  /**
-   * Проверка: есть ли в инвентаре достаточно продукта.
-   * Работаем в граммах — "200 г" vs "1 шт" конвертируется по средней массе.
-   */
+  /** Checks whether the inventory holds enough of the product; comparison in grams — "200 g" vs "1 шт" converts by average weight. */
   private async hasEnoughInInventory(
     userId: string,
     name: string,
@@ -172,7 +159,7 @@ export class ShoppingService {
     return have >= need;
   }
 
-  /** Разбирает строку вида "сыр (не хватает 80 g)" или "сыр (150 g)" */
+  /** Parses strings like "сыр (не хватает 80 g)" or "сыр (150 g)" */
   private parseMissing(
     raw: string,
   ): { name: string; quantity: number; unit: 'g' | 'ml' } | null {
@@ -186,7 +173,7 @@ export class ShoppingService {
         unit: match[3].toLowerCase() as 'g' | 'ml',
       };
     }
-    // Не удалось распарсить — берём название без количества, 100 г по умолчанию
+    // Unparseable — fall back to the name without quantity, 100 g default
     const nameOnly = raw.replace(/\s*\(.*\)\s*/, '').trim();
     if (!nameOnly) return null;
     return { name: normalizeIngredientName(nameOnly), quantity: 100, unit: 'g' };
@@ -200,7 +187,7 @@ function parseRecipeIds(raw: string): string[] {
       return parsed.filter((value) => typeof value === 'string');
     }
   } catch {
-    // повреждённая запись — считаем, что рецептов нет
+    // corrupted record — treat as no recipes
   }
   return [];
 }

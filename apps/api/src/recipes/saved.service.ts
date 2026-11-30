@@ -1,3 +1,5 @@
+// Saved recipes (favorites) and cooked history.
+
 import { BadRequestException, Injectable, NotFoundException } from '@nestjs/common';
 import { randomUUID } from 'node:crypto';
 import { PrismaService } from '../prisma/prisma.service';
@@ -25,7 +27,7 @@ function validateRecipe(recipe: SaveRecipeDto['recipe']): string {
   ) {
     throw new BadRequestException('recipe must have non-empty id and title');
   }
-  // Грубая защита от гигантских снимков (клиент шлётRecipe.toJson, это KB)
+  // Coarse guard against giant snapshots (the client sends Recipe.toJson, a few KB)
   if (JSON.stringify(recipe).length > 100_000) {
     throw new BadRequestException('recipe snapshot is too large');
   }
@@ -37,7 +39,7 @@ export class SavedRecipesService {
   constructor(private readonly prisma: PrismaService) {}
 
   // ---------------------------------------------------------------------------
-  // Избранное
+  // Favorites
   // ---------------------------------------------------------------------------
 
   async listSaved(userId: string): Promise<SavedRecipeView[]> {
@@ -81,7 +83,7 @@ export class SavedRecipesService {
   }
 
   // ---------------------------------------------------------------------------
-  // История приготовленного
+  // Cooked history
   // ---------------------------------------------------------------------------
 
   async cookedHistory(userId: string): Promise<CookedEntryView[]> {

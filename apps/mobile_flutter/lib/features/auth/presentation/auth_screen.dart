@@ -1,3 +1,4 @@
+// Auth screen: email sign-in/registration and code verification sheets.
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -21,8 +22,7 @@ class AuthScreen extends ConsumerWidget {
     _goNext(context, ref);
   }
 
-  /// После входа: если онбординг не пройден — на настройку профиля,
-  /// иначе сразу домой.
+  /// After auth: if onboarding is not complete — profile setup, otherwise home.
   void _goNext(BuildContext context, WidgetRef ref) {
     final prefs = ref.read(sharedPreferencesProvider);
     final onboarded = isOnboardingComplete(prefs);
@@ -179,7 +179,7 @@ class _EmailAuthSheetState extends State<_EmailAuthSheet> {
       if (createAccount) {
         await notifier.register(email: email, password: password);
         if (!mounted) return;
-        // Почта зарегистрирована — теперь код из письма.
+        // Email registered — now the code from the email.
         Navigator.of(context).pop();
         _showVerifySheet(context, email);
       } else {
@@ -192,7 +192,7 @@ class _EmailAuthSheetState extends State<_EmailAuthSheet> {
       setState(() {
         _busy = false;
         if (e.kind == AuthError.notVerified) {
-          // Зарегистрирован, но почта не подтверждена → код из письма.
+          // Registered but email not verified → code from the email.
           Navigator.of(context).pop();
           _showVerifySheet(context, email);
           return;
@@ -298,7 +298,7 @@ class _EmailAuthSheetState extends State<_EmailAuthSheet> {
   }
 }
 
-/// Код из письма: 6 цифр → /auth/verify → готово.
+/// Code from the email: 6 digits → /auth/verify → done.
 class _VerifySheet extends StatefulWidget {
   final String email;
   final VoidCallback onVerified;

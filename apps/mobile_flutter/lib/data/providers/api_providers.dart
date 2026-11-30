@@ -1,3 +1,4 @@
+// Riverpod providers for the Dio client, API repository and live-synced data.
 import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -27,7 +28,7 @@ final dioProvider = Provider<Dio>((ref) {
         if (session != null)
           'Authorization': 'Bearer ${session.token}'
         else
-          // Гостевой режим: legacy-заголовок, у каждого языка свой набор данных.
+          // Guest mode: legacy header; each language has its own dataset.
           'x-user-id': 'demo-user-${locale.languageCode}',
         'Accept-Language': locale.languageCode,
       },
@@ -83,9 +84,9 @@ final apiShoppingProvider = FutureProvider<List<ShoppingItem>>((ref) async {
   return ref.watch(apiRepositoryProvider).fetchShopping();
 });
 
-/// Live API режим: подтягиваем инвентарь с сервера и добавляем в кладовку
-/// то, чего локально ещё нет (например, добавленное с другого устройства).
-/// Существующие позиции не трогаем — локальные правки не затираются.
+/// Live API mode: pulls the server inventory and adds items missing locally
+/// (e.g. added from another device). Existing items are left untouched —
+/// local edits are not overwritten.
 final pantrySyncProvider = FutureProvider<int>((ref) async {
   final source = ref.watch(dataSourceProvider);
   if (source == DataSource.demo) return 0;

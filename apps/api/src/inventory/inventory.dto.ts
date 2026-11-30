@@ -1,8 +1,10 @@
+// DTOs for the inventory module: item CRUD and photo recognition input.
+
 import { IsIn, IsNotEmpty, IsNumber, IsOptional, IsString, Max, Min } from 'class-validator';
 
 const UNITS = ['g', 'ml', 'pcs'] as const;
 
-/** POST /inventory — добавить продукт в инвентарь */
+/** POST /inventory — add a product to the inventory */
 export class AddInventoryItemDto {
   @IsString()
   @IsNotEmpty()
@@ -21,7 +23,7 @@ export class AddInventoryItemDto {
   source?: 'manual' | 'photo';
 }
 
-/** PATCH /inventory/:id — изменить количество/название */
+/** PATCH /inventory/:id — update quantity/name */
 export class UpdateInventoryItemDto {
   @IsOptional()
   @IsString()
@@ -39,9 +41,9 @@ export class UpdateInventoryItemDto {
   unit?: (typeof UNITS)[number];
 }
 
-/** POST /inventory/recognize — распознавание фото */
+/** POST /inventory/recognize — photo recognition */
 export class RecognizePhotoDto {
-  /** base64 без префикса data: */
+  /** base64 without the data: prefix */
   @IsString()
   @IsNotEmpty()
   imageBase64!: string;
@@ -50,7 +52,7 @@ export class RecognizePhotoDto {
   @IsString()
   mimeType?: string;
 
-  /** Язык названий распознанных продуктов. По умолчанию — английский. */
+  /** Language for recognized product names; defaults to English. */
   @IsOptional()
   @IsIn(['en', 'de'])
   locale?: 'en' | 'de';

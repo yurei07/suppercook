@@ -1,3 +1,5 @@
+// API bootstrap: body size limits, CORS, global validation pipe.
+
 import { ValidationPipe } from '@nestjs/common';
 import { NestFactory } from '@nestjs/core';
 import { json, urlencoded } from 'express';
@@ -16,20 +18,20 @@ async function bootstrap(): Promise<void> {
 
   if (!isJwtSecretConfigured()) {
     console.warn(
-      '⚠️  JWT_SECRET не задан — используется dev-секрет. ' +
-        'Для продакшена скопируйте apps/api/.env.example в .env и задайте свой.',
+      '⚠️  JWT_SECRET is not set — using the dev secret. ' +
+        'For production, copy apps/api/.env.example to .env and set your own.',
     );
   }
 
-  // CORS — мобильное приложение ходит с эмулятора/устройства на другой origin.
-  // CORS_ORIGINS="https://app.example.com,https://web.example.com" — белый список;
-  // не задано — отражаем любой origin (dev-режим).
+  // CORS: the mobile app calls the API from an emulator/device on another origin;
+  // CORS_ORIGINS="https://app.example.com,https://web.example.com" is a whitelist;
+  // unset reflects any origin (dev mode).
   const origins = process.env.CORS_ORIGINS?.split(',')
     .map((s) => s.trim())
     .filter(Boolean);
   app.enableCors({ origin: origins && origins.length ? origins : true });
 
-  // Валидация DTO: белый список + трансформация в типизированные значения
+  // DTO validation: whitelist + transformation into typed values
   app.useGlobalPipes(
     new ValidationPipe({
       whitelist: true,

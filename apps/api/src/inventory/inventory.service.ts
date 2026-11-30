@@ -1,3 +1,5 @@
+// Inventory module: user pantry persistence with name+unit quantity merging.
+
 import { Injectable, NotFoundException } from '@nestjs/common';
 import {
   InventoryItem as InventoryItemRow,
@@ -9,10 +11,7 @@ import { normalizeIngredientName } from '../common/units';
 import { PrismaService } from '../prisma/prisma.service';
 import { AddInventoryItemDto, UpdateInventoryItemDto } from './inventory.dto';
 
-/**
- * Инвентарь пользователя. Хранится в базе (SQLite локально, PostgreSQL в проде).
- * Дубль продукта не создаётся: при совпадении name+unit количество суммируется.
- */
+// User inventory, persisted in the database (SQLite locally, PostgreSQL in production); duplicate products are not created — when name+unit match, quantities are summed.
 @Injectable()
 export class InventoryService {
   constructor(private readonly prisma: PrismaService) {}

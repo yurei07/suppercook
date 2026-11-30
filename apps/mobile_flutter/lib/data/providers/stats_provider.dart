@@ -1,3 +1,4 @@
+// Cooking stats: cooked counter and history with server reconciliation.
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/app_providers.dart';
@@ -23,7 +24,7 @@ class RecipesCookedNotifier extends Notifier<int> {
         .read(sharedPreferencesProvider)
         .setInt(recipesCookedKey, state);
 
-    // Live API режим: пишем приготовление в историю на сервере.
+    // Live API mode: record the cooking in the server history.
     if (recipeId != null &&
         ref.read(dataSourceProvider) == DataSource.api) {
       try {
@@ -31,12 +32,12 @@ class RecipesCookedNotifier extends Notifier<int> {
             .read(apiRepositoryProvider)
             .markCooked(recipeId: recipeId, title: title ?? recipeId);
       } catch (_) {
-        // Офлайн — счётчик локальный, запись в историю пропустим.
+        // Offline — the counter is local; skip the history entry.
       }
     }
   }
 
-  /// Сервер знает больше приготовлений — принимаем его счётчик.
+  /// The server knows more cookings — adopt its counter.
   Future<void> adoptMax(int serverCount) async {
     if (serverCount <= state) return;
     state = serverCount;
@@ -46,7 +47,7 @@ class RecipesCookedNotifier extends Notifier<int> {
   }
 }
 
-/// Live API режим: сверяем локальный счётчик с историей на сервере.
+/// Live API mode: reconcile the local counter with the server history.
 final cookedSyncProvider = FutureProvider<int>((ref) async {
   final source = ref.watch(dataSourceProvider);
   if (source == DataSource.demo) return ref.watch(recipesCookedProvider);
@@ -59,8 +60,8 @@ final cookedSyncProvider = FutureProvider<int>((ref) async {
   return serverCount > local ? serverCount : local;
 });
 
-/// История приготовлений по дням. В демо-режиме записей нет —
-/// там есть только счётчик.
+/// Cooking history by day. Demo mode has no entries —
+/// only the counter exists there.
 final cookedHistoryProvider = FutureProvider<List<CookedEntry>>((ref) async {
   final source = ref.watch(dataSourceProvider);
   if (source == DataSource.demo) return const [];

@@ -1,8 +1,9 @@
+// One weekly-plan slot: day, meal and full recipe snapshot.
 import 'recipe.dart';
 
-/// Один слот недельного плана с сервера: день + приём пищи + снимок рецепта.
+/// One weekly-plan slot from the server: day + meal + recipe snapshot.
 class PlannedMealSlot {
-  final int day; // 0..6, понедельник = 0
+  final int day; // 0..6, Monday = 0
   final String slot; // breakfast | lunch | dinner
   final Recipe recipe;
 

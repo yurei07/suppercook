@@ -1,3 +1,5 @@
+// AI layer: OpenAI provider — structured output, vision, retry on transient errors.
+
 import { Injectable, Logger } from '@nestjs/common';
 import { Locale } from '../common/domain.types';
 import {
@@ -21,12 +23,12 @@ import {
 } from './prompts';
 
 /**
- * Провайдер на OpenAI API (gpt-4o-mini по умолчанию).
+ * Provider on the OpenAI API (gpt-4o-mini by default).
  *
- * Использует:
- * - Structured Output (response_format: json_schema) — ответ проходит zod-валидацию;
- * - vision для распознавания фото;
- * - retry с экспоненциальной задержкой при 429/5xx.
+ * Uses:
+ * - Structured Output (response_format: json_schema) — the response is validated with zod;
+ * - vision for photo recognition;
+ * - retry with a delay on 429/5xx.
  */
 @Injectable()
 export class OpenAiProvider implements AiProvider {
@@ -63,7 +65,7 @@ export class OpenAiProvider implements AiProvider {
           content: [
             {
               type: 'text',
-              text: `Распознай продукты на этом фото. Верни названия на языке: ${language}.`,
+              text: `Recognize the food products in this photo. Return names in the language: ${language}.`,
             },
             {
               type: 'image_url',
@@ -85,14 +87,14 @@ export class OpenAiProvider implements AiProvider {
       .join('\n');
 
     const allergensText = input.context.allergens.length
-      ? `\nУ пользователя АЛЛЕРГИЯ на: ${input.context.allergens.join(', ')}. Эти продукты ЗАПРЕЩЕНЫ в рецептах.`
+      ? `\nThe user is ALLERGIC to: ${input.context.allergens.join(', ')}. These products are FORBIDDEN in recipes.`
       : '';
 
     const prefsText = input.context.preferences.length
-      ? `\nПредпочтения: ${input.context.preferences.join(', ')}.`
+      ? `\nPreferences: ${input.context.preferences.join(', ')}.`
       : '';
 
-    const requestText = input.request ? `\nДополнительный запрос: ${input.request}` : '';
+    const requestText = input.request ? `\nAdditional request: ${input.request}` : '';
     const language = this.languageName(input.context.locale);
 
     return this.requestJson(
@@ -100,7 +102,7 @@ export class OpenAiProvider implements AiProvider {
         { role: 'system', content: RECIPE_SYSTEM_PROMPT },
         {
           role: 'user',
-          content: `Инвентарь пользователя:\n${inventoryText}${allergensText}${prefsText}${requestText}\n\nПредложи 3 рецепта. Все текстовые поля верни на языке: ${language}.`,
+          content: `User inventory:\n${inventoryText}${allergensText}${prefsText}${requestText}\n\nSuggest 3 recipes. Return all text fields in the language: ${language}.`,
         },
       ],
       generatedRecipesSchema,
@@ -110,9 +112,9 @@ export class OpenAiProvider implements AiProvider {
   async chat(input: ChatInput): Promise<AiResult<ChatOutput>> {
     const inventoryText = input.inventory.length
       ? input.inventory.map((i) => `- ${i.name}: ${i.quantity} ${i.unit}`).join('\n')
-      : '(пусто)';
+      : '(empty)';
     const allergensText = input.context.allergens.length
-      ? `\nАЛЛЕРГИЯ на: ${input.context.allergens.join(', ')} — эти продукты запрещены в советах.`
+      ? `\nALLERGY to: ${input.context.allergens.join(', ')} — these products are forbidden in advice.`
       : '';
     const language = this.languageName(input.context.locale);
 
@@ -121,7 +123,7 @@ export class OpenAiProvider implements AiProvider {
         { role: 'system', content: CHAT_SYSTEM_PROMPT },
         {
           role: 'user',
-          content: `Инвентарь пользователя:\n${inventoryText}${allergensText}\nЯзык ответа: ${language}.\n\nВопрос пользователя: ${input.message}`,
+          content: `User inventory:\n${inventoryText}${allergensText}\nResponse language: ${language}.\n\nUser question: ${input.message}`,
         },
       ],
       chatSchema,
@@ -133,9 +135,9 @@ export class OpenAiProvider implements AiProvider {
   }
 
   /**
-   * Общий метод вызова с retry и zod-валидацией.
-   * Невалидный JSON от модели → один повтор, затем ошибка.
-   * Возвращает результат + суммарные токены из usage.
+   * Common request method with retry and zod validation.
+   * Invalid JSON from the model → one retry, then an error.
+   * Returns the result plus total tokens from usage.
    */
   private async requestJson<T>(
     messages: unknown[],
@@ -158,7 +160,7 @@ export class OpenAiProvider implements AiProvider {
 
     if (!response.ok) {
       const body = await response.text();
-      // Ретраим только временные ошибки
+      // Retry only transient errors
       if ((response.status === 429 || response.status >= 500) && !isRetry) {
         await this.delay(1000);
         return this.requestJson(messages, schema, true);
@@ -171,7 +173,7 @@ export class OpenAiProvider implements AiProvider {
       usage?: { total_tokens?: number };
     };
     const content = data.choices[0]?.message?.content;
-    if (!content) throw new Error('OpenAI: пустой ответ');
+    if (!content) throw new Error('OpenAI: empty response');
 
     const tokensUsed = data.usage?.total_tokens ?? 0;
 
@@ -180,13 +182,13 @@ export class OpenAiProvider implements AiProvider {
       parsed = JSON.parse(content);
     } catch {
       if (!isRetry) {
-        // Один повтор при некорректном JSON
+        // One retry on invalid JSON
         return this.requestJson(messages, schema, true);
       }
-      throw new Error('OpenAI: модель вернула некорректный JSON');
+      throw new Error('OpenAI: model returned invalid JSON');
     }
 
-    // zod бросит исключение, если структура не соответствует схеме
+    // zod throws if the structure does not match the schema
     return { data: schema.parse(parsed), tokensUsed };
   }
 

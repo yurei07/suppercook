@@ -1,3 +1,4 @@
+// AI assistant chat: message bubbles, follow-up pills, recipe links.
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -85,12 +86,12 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
     });
     WidgetsBinding.instance.addPostFrameCallback((_) => _scrollToEnd());
 
-    // Live API: настоящий вопрос к ассистенту с контекстом инвентаря.
+    // Live API: real question to the assistant with inventory context.
     if (ref.read(dataSourceProvider) == DataSource.api) {
       await _sendViaApi(text, l10n);
       return;
     }
-    // Демо-режим: локальный шаблонный ответ.
+    // Demo mode: local templated reply.
     await Future<void>.delayed(const Duration(milliseconds: 900));
     if (!mounted) return;
 

@@ -1,3 +1,5 @@
+// Global auth guard: JWT by default, public routes opt out.
+
 import {
   ExecutionContext,
   Injectable,
@@ -8,9 +10,9 @@ import { AuthGuard } from '@nestjs/passport';
 import { IS_PUBLIC_KEY } from './public.decorator';
 
 /**
- * Защита всех эндпоинтов по умолчанию.
- * Принимает Bearer JWT; для обратной совместимости с текущим Flutter-клиентом
- * пока пропускает legacy-заголовок x-user-id (MVP-переходный период).
+ * Protects all endpoints by default.
+ * Accepts a Bearer JWT; for backward compatibility with the current Flutter
+ * client it still accepts the legacy x-user-id header (transitional MVP period).
  */
 @Injectable()
 export class JwtAuthGuard extends AuthGuard('jwt') {
@@ -31,8 +33,8 @@ export class JwtAuthGuard extends AuthGuard('jwt') {
       return (await super.canActivate(context)) as boolean;
     }
 
-    // Legacy-режим: клиент ещё шлёт x-user-id. Когда клиент переедет на
-    // /auth/login, этот блок убирается.
+    // Legacy mode: the client still sends x-user-id. Once the client moves
+    // to /auth/login, this block is removed.
     const legacyUserId = request.headers?.['x-user-id'];
     if (typeof legacyUserId === 'string' && legacyUserId.length > 0) {
       if (legacyUserId.length > 128) {

@@ -1,3 +1,5 @@
+// Auth endpoints: register, verify, login, resend with strict throttling.
+
 import { Controller, Get, HttpCode, Post, Body } from '@nestjs/common';
 import { Throttle } from '@nestjs/throttler';
 import { AuthService } from './auth.service';
@@ -5,14 +7,14 @@ import { CurrentUser } from './current-user.decorator';
 import { Public } from './public.decorator';
 import { LoginDto, RegisterDto, ResendDto, VerifyDto } from './auth.dto';
 
-// Логин/регистрация — мишень для брутфорса, лимит строже глобального.
+// Login/register are brute-force targets; the limit is stricter than the global one.
 const AUTH_THROTTLE = { default: { limit: 10, ttl: 60_000 } };
 
 @Controller('auth')
 export class AuthController {
   constructor(private readonly auth: AuthService) {}
 
-  /** Регистрация: код уходит на почту, аккаунт активируется verify-ем. */
+  /** Registration: a code is emailed, the account is activated via verify. */
   @Public()
   @Throttle(AUTH_THROTTLE)
   @Post('register')
@@ -28,7 +30,7 @@ export class AuthController {
     return this.auth.login(dto);
   }
 
-  /** Подтверждение почты кодом из письма → JWT. */
+  /** Email confirmation with the code from the letter → JWT. */
   @Public()
   @Throttle(AUTH_THROTTLE)
   @HttpCode(200)

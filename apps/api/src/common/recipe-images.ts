@@ -1,8 +1,5 @@
-/**
- * Детерминированный выбор ключа изображения для сгенерированного рецепта.
- * Клиент маппит ключ на локальный ассет (assets/images/food/<key>.jpg).
- * Позже ключи можно заменить на URL из CDN.
- */
+// Deterministic image key selection for generated recipes; the client maps the key to a local asset (assets/images/food/<key>.jpg).
+
 const FALLBACK_IMAGES = [
   'shared_table',
   'salmon_bowl',

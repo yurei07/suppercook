@@ -1,3 +1,4 @@
+// Cooking history screen: daily cooked entries from the server.
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -12,8 +13,8 @@ import '../../../shared/widgets/app_background.dart';
 import '../../../shared/widgets/app_cards.dart';
 import '../../../shared/widgets/app_states.dart';
 
-/// История приготовленного: записи по дням (Live API режим).
-/// В демо-режиме серверных записей нет — показываем пустое состояние.
+/// Cooking history: entries by day (Live API mode).
+/// Demo mode has no server entries — an empty state is shown.
 class HistoryScreen extends ConsumerWidget {
   const HistoryScreen({super.key});
 

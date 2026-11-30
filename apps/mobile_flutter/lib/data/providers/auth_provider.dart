@@ -1,3 +1,4 @@
+// Auth state: session persistence and login/register/verify flows.
 import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -8,7 +9,7 @@ import '../api/api_config.dart';
 import '../api/api_models.dart';
 import '../api/auth_repository.dart';
 
-/// Залогиненный пользователь. null = гостевой режим (legacy x-user-id).
+/// Signed-in user. null = guest mode (legacy x-user-id).
 class AuthSession {
   final String token;
   final String userId;
@@ -31,8 +32,8 @@ class AuthSession {
   }
 }
 
-/// Отдельный Dio для входа/регистрации — без Bearer-заголовка.
-/// Нельзя брать dioProvider: тот следит за authProvider, цикл.
+/// Separate Dio for login/register — no Bearer header.
+/// Cannot use dioProvider: it watches authProvider, a cycle.
 final authRepositoryProvider = Provider<AuthRepository>((ref) {
   final dio = Dio(
     BaseOptions(
@@ -46,15 +47,15 @@ final authRepositoryProvider = Provider<AuthRepository>((ref) {
   return AuthRepository(dio: dio);
 });
 
-/// Держит сессию: восстанавливает из prefs при старте, пишет/чистит их
-/// при входе и выходе. dioProvider следит за этим состоянием и подставляет
-/// заголовок Authorization: Bearer.
+/// Holds the session: restores from prefs on start, writes/clears them
+/// on sign-in/out. dioProvider watches this state and sets the
+/// Authorization: Bearer header.
 class AuthNotifier extends Notifier<AuthSession?> {
   @override
   AuthSession? build() =>
       AuthSession.fromPrefs(ref.read(sharedPreferencesProvider));
 
-  /// Регистрация без входа: сессия появится после /auth/verify.
+  /// Register without signing in: session arrives after /auth/verify.
   Future<void> register({
     required String email,
     required String password,
@@ -73,7 +74,7 @@ class AuthNotifier extends Notifier<AuthSession?> {
     await _persist(session);
   }
 
-  /// Подтверждение кода из письма → активная сессия.
+  /// Verify the code from the email → active session.
   Future<void> verifyCode({
     required String email,
     required String code,
@@ -83,7 +84,7 @@ class AuthNotifier extends Notifier<AuthSession?> {
     await _persist(session);
   }
 
-  /// «Не пришло письмо» — просим новый код.
+  /// "Email not received" — request a new code.
   Future<void> resendCode({required String email}) async {
     await ref.read(authRepositoryProvider).resendCode(email: email);
   }

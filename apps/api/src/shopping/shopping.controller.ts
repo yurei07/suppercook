@@ -1,3 +1,5 @@
+// Shopping module: smart shopping list endpoints.
+
 import {
   Body,
   Controller,
@@ -17,6 +19,7 @@ import {
 } from './shopping.dto';
 import { ShoppingService } from './shopping.service';
 
+// Smart shopping list: CRUD, add missing ingredients from a recipe, toggle/clear.
 @Controller('shopping')
 export class ShoppingController {
   constructor(private readonly shopping: ShoppingService) {}
@@ -34,7 +37,7 @@ export class ShoppingController {
     return this.shopping.add(user.userId, dto);
   }
 
-  /** Кнопка «Добавить недостающее в список покупок» на экране рецепта */
+  /** "Add missing to shopping list" button on the recipe screen */
   @Post('from-recipe')
   addFromRecipe(
     @Body() dto: AddFromRecipeDto,

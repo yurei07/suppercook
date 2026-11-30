@@ -1,3 +1,5 @@
+// Saved recipes (favorites) and cooked history endpoints.
+
 import {
   Body,
   Controller,
@@ -12,6 +14,7 @@ import { CurrentUser } from '../auth/current-user.decorator';
 import { CookedDto, SaveRecipeDto } from './saved.dto';
 import { SavedRecipesService } from './saved.service';
 
+// Saved recipes (favorites) and cooked history.
 @Controller('recipes')
 export class SavedRecipesController {
   constructor(private readonly saved: SavedRecipesService) {}
@@ -21,7 +24,7 @@ export class SavedRecipesController {
     return this.saved.listSaved(user.userId);
   }
 
-  /** Сохранить рецепт (избранное). Снимок хранится целиком. */
+  /** Save a recipe (favorite); the snapshot is stored whole. */
   @Put('saved/:recipeId')
   async save(
     @Param('recipeId') recipeId: string,
@@ -45,7 +48,7 @@ export class SavedRecipesController {
     return this.saved.cookedHistory(user.userId);
   }
 
-  /** Записать приготовление в историю. */
+  /** Record a cooking event in the history. */
   @Post('cooked')
   @HttpCode(201)
   async markCooked(

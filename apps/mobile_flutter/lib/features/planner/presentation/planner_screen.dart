@@ -1,3 +1,4 @@
+// Weekly planner screen: day tabs, meal slots, plan generation.
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -132,8 +133,8 @@ class _PlannerScreenState extends ConsumerState<PlannerScreen> {
     );
   }
 
-  /// Live API режим: сервер собирает неделю из пула известных рецептов
-  /// (локальный каталог + кэш сгенерированных) и сохраняет её.
+  /// Live API mode: the server assembles the week from the known recipe pool
+  /// (local catalog + generated cache) and saves it.
   Future<void> _generateViaApi() async {
     final pool = <String, Recipe>{
       for (final recipe in ref.read(recipesProvider)) recipe.id: recipe,
@@ -171,7 +172,7 @@ class _PlannerScreenState extends ConsumerState<PlannerScreen> {
     final locale = Localizations.localeOf(context).languageCode;
     final recipes = ref.watch(recipesProvider);
     final plan = ref.watch(plannerProvider);
-    // Live API режим: подтягиваем план с сервера и восстанавливаем рецепты.
+    // Live API mode: pull the plan from the server and restore recipes.
     ref.watch(plannerSyncProvider);
     final dayPlan = plan[_selectedDay] ?? const {};
 

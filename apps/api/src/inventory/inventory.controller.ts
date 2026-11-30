@@ -1,3 +1,5 @@
+// Inventory module: pantry CRUD + photo recognition endpoint.
+
 import {
   Body,
   Controller,
@@ -21,7 +23,7 @@ import {
 } from './inventory.dto';
 import { InventoryService } from './inventory.service';
 
-// Распознавание фото — самый дорогой вызов, лимит строже глобального.
+// Photo recognition is the most expensive call; its rate limit is stricter than the global one.
 const AI_THROTTLE = { default: { limit: 10, ttl: 60_000 } };
 
 @Controller('inventory')
@@ -59,11 +61,7 @@ export class InventoryController {
     return this.inventory.remove(user.userId, id);
   }
 
-  /**
-   * Распознавание фото → список предложений.
-   * ВАЖНО: клиент обязан показать экран подтверждения —
-   * результат не сохраняется автоматически.
-   */
+  /** Photo recognition → list of suggestions; the client must show a confirmation screen — results are never saved automatically. */
   @Post('recognize')
   @HttpCode(200)
   @Throttle(AI_THROTTLE)

@@ -1,3 +1,4 @@
+// Home screen: greeting, featured and suggested recipes, AI-chef card.
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -27,7 +28,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
   String _greeting(BuildContext context, UserProfile user) {
     final hour = DateTime.now().hour;
     final l10n = context.l10n;
-    // Имя может быть пустым — просто обращаемся «шеф».
+    // Name may be empty — just greet as "chef".
     final name = user.name.trim().isEmpty ? l10n.chefName : user.name.trim();
     if (hour < 12) return l10n.greetingMorning(name);
     if (hour < 18) return l10n.greetingAfternoon(name);
@@ -265,7 +266,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
   }
 }
 
-/// Крупная заметная карта AI-шефа: люди ищут помощника первым делом.
+/// Large, prominent AI-chef card: people look for an assistant first.
 class _AiChefCard extends StatelessWidget {
   final String title;
   final String subtitle;

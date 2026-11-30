@@ -1,4 +1,4 @@
-/// Одна запись истории: что и когда приготовил.
+/// One cooking-history entry: what was cooked and when.
 class CookedEntry {
   final String recipeId;
   final String title;

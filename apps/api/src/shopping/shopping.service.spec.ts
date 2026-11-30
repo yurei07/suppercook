@@ -1,3 +1,5 @@
+// Smart shopping list tests — core MVP value: inventory diff, deduplication, string parsing.
+
 import { InventoryService } from '../inventory/inventory.service';
 import { PrismaService } from '../prisma/prisma.service';
 import {
@@ -7,10 +9,6 @@ import {
 } from '../testing/test-db';
 import { ShoppingService } from './shopping.service';
 
-/**
- * Тесты умного списка покупок — ядро MVP-ценности.
- * Проверяем: diff с инвентарём, дедупликацию, парсинг строк.
- */
 describe('ShoppingService', () => {
   let prisma: PrismaService;
   let service: ShoppingService;
@@ -34,9 +32,9 @@ describe('ShoppingService', () => {
     await prisma.inventoryItem.deleteMany();
   });
 
-  describe('addFromRecipe — умный diff', () => {
-    it('НЕ добавляет продукт, которого достаточно в инвентаре', async () => {
-      // У пользователя 500 г муки, рецепт требует 300 г
+  describe('addFromRecipe — smart diff', () => {
+    it('does NOT add a product that is sufficiently stocked in the inventory', async () => {
+      // The user has 500 g of flour, the recipe needs 300 g
       await inventory.add(userId, { name: 'мука', quantity: 500, unit: 'g' });
 
       await service.addFromRecipe(userId, {
@@ -47,7 +45,7 @@ describe('ShoppingService', () => {
       expect(await service.list(userId)).toHaveLength(0);
     });
 
-    it('добавляет продукт, которого нет в инвентаре', async () => {
+    it('adds a product missing from the inventory', async () => {
       await service.addFromRecipe(userId, {
         missingIngredients: ['сметана (200 g)'],
         recipeId: 'r1',
@@ -62,7 +60,7 @@ describe('ShoppingService', () => {
       });
     });
 
-    it('добавляет продукт, если количества не хватает', async () => {
+    it('adds a product when the stocked quantity is not enough', async () => {
       await inventory.add(userId, { name: 'сыр', quantity: 50, unit: 'g' });
 
       await service.addFromRecipe(userId, {
@@ -75,7 +73,7 @@ describe('ShoppingService', () => {
       expect(items[0].quantity).toBe(150);
     });
 
-    it('парсит формат «сыр (не хватает 80 g)»', async () => {
+    it('parses the format "сыр (не хватает 80 g)"', async () => {
       await service.addFromRecipe(userId, {
         missingIngredients: ['сыр (не хватает 80 g)'],
       });
@@ -88,8 +86,8 @@ describe('ShoppingService', () => {
     });
   });
 
-  describe('дедупликация', () => {
-    it('объединяет одинаковый ингредиент из двух рецептов', async () => {
+  describe('deduplication', () => {
+    it('merges the same ingredient from two recipes', async () => {
       await service.addFromRecipe(userId, {
         missingIngredients: ['лук (100 g)'],
         recipeId: 'r1',
@@ -105,7 +103,7 @@ describe('ShoppingService', () => {
       expect(items[0].recipeIds).toEqual(['r1', 'r2']);
     });
 
-    it('не удваивает количество, если тот же рецепт добавлен дважды', async () => {
+    it('does not double the quantity when the same recipe is added twice', async () => {
       await service.addFromRecipe(userId, {
         missingIngredients: ['лук (100 g)'],
         recipeId: 'r1',
@@ -119,8 +117,8 @@ describe('ShoppingService', () => {
     });
   });
 
-  describe('работа со списком', () => {
-    it('складывает ручное добавление с существующей позицией', async () => {
+  describe('list operations', () => {
+    it('adds a manual addition to an existing item', async () => {
       await service.add(userId, { name: 'Хлеб', quantity: 1, unit: 'g' });
       await service.add(userId, { name: 'хлеб', quantity: 2, unit: 'g' });
 
@@ -129,7 +127,7 @@ describe('ShoppingService', () => {
       expect(items[0].quantity).toBe(3);
     });
 
-    it('отмечает позицию купленной', async () => {
+    it('marks an item as bought', async () => {
       await service.add(userId, { name: 'масло', quantity: 100, unit: 'g' });
       const [item] = await service.list(userId);
 
@@ -137,7 +135,7 @@ describe('ShoppingService', () => {
       expect(updated.checked).toBe(true);
     });
 
-    it('удаляет только купленное через clearChecked', async () => {
+    it('removes only checked items via clearChecked', async () => {
       await service.add(userId, { name: 'масло', quantity: 100, unit: 'g' });
       await service.add(userId, { name: 'сахар', quantity: 200, unit: 'g' });
       const [first, second] = await service.list(userId);

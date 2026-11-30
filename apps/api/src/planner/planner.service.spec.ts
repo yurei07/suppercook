@@ -1,3 +1,5 @@
+// Weekly plan synchronization tests.
+
 import { BadRequestException } from '@nestjs/common';
 import { PrismaService } from '../prisma/prisma.service';
 import {
@@ -7,7 +9,6 @@ import {
 } from '../testing/test-db';
 import { PlannerService } from './planner.service';
 
-/** Тесты синхронизации недельного плана. */
 describe('PlannerService', () => {
   let prisma: PrismaService;
   let service: PlannerService;
@@ -44,11 +45,11 @@ describe('PlannerService', () => {
     await prisma.plannedMeal.deleteMany();
   });
 
-  it('начинает с пустого плана', async () => {
+  it('starts with an empty plan', async () => {
     await expect(service.getWeek(userId, week)).resolves.toEqual([]);
   });
 
-  it('upsertMeal ставит блюдо в слот и перезаписывает его', async () => {
+  it('upsertMeal puts a recipe into a slot and overwrites it', async () => {
     await upsert(0, 'breakfast', 'berry_pancakes');
     await upsert(0, 'breakfast', 'avocado_toast');
 
@@ -62,7 +63,7 @@ describe('PlannerService', () => {
     expect(plan[0].recipe).toMatchObject({ title: 'Recipe avocado_toast' });
   });
 
-  it('хранит полный снимок рецепта, а не только id', async () => {
+  it('stores the full recipe snapshot, not just the id', async () => {
     await service.upsertMeal(userId, {
       week,
       day: 2,
@@ -80,7 +81,7 @@ describe('PlannerService', () => {
     expect(meal.recipe['ingredients']).toHaveLength(1);
   });
 
-  it('планы разных пользователей не смешиваются', async () => {
+  it('does not mix plans of different users', async () => {
     await upsert(1, 'dinner', 'tomato_pasta');
     await service.upsertMeal('other-user', {
       week,
@@ -94,7 +95,7 @@ describe('PlannerService', () => {
     expect(mine[0].recipeId).toBe('tomato_pasta');
   });
 
-  it('replaceWeek заменяет всю неделю и не оставляет дублей слотов', async () => {
+  it('replaceWeek replaces the whole week without duplicate slots', async () => {
     await upsert(0, 'breakfast', 'berry_pancakes');
     await service.replaceWeek(userId, {
       week,
@@ -110,7 +111,7 @@ describe('PlannerService', () => {
     expect(plan.find((m) => m.day === 0 && m.slot === 'breakfast')!.recipeId).toBe('a');
   });
 
-  it('replaceWeek отклоняет дубли слота', async () => {
+  it('replaceWeek rejects duplicate slots', async () => {
     await expect(
       service.replaceWeek(userId, {
         week,
@@ -122,7 +123,7 @@ describe('PlannerService', () => {
     ).rejects.toThrow(BadRequestException);
   });
 
-  it('clearMeal освобождает только указанный слот', async () => {
+  it('clearMeal clears only the given slot', async () => {
     await upsert(3, 'breakfast', 'berry_pancakes');
     await upsert(3, 'dinner', 'pumpkin_soup');
 
@@ -133,7 +134,7 @@ describe('PlannerService', () => {
     expect(plan[0].slot).toBe('dinner');
   });
 
-  it('upsertMeal без id/title рецепта отклоняется', async () => {
+  it('upsertMeal is rejected when the recipe has no id/title', async () => {
     await expect(
       service.upsertMeal(userId, {
         week,
@@ -154,17 +155,17 @@ describe('PlannerService', () => {
       { id: 'd3', title: 'Soup', tags: [] },
     ];
 
-    it('заполняет всю неделю 21 слотом и сохраняет её', async () => {
+    it('fills the whole week with 21 slots and persists it', async () => {
       const meals = await service.generateWeek(userId, { week, recipes: pool as never });
       expect(meals).toHaveLength(21);
       expect(new Set(meals.map((m) => m.slot))).toEqual(
         new Set(['breakfast', 'lunch', 'dinner']),
       );
-      // Сохранена на сервере
+      // Persisted on the server
       expect(await service.getWeek(userId, week)).toHaveLength(21);
     });
 
-    it('на завтрак ставит рецепты с тегом breakfast', async () => {
+    it('puts recipes tagged breakfast into breakfast slots', async () => {
       const meals = await service.generateWeek(userId, { week, recipes: pool as never });
       const breakfasts = new Set(
         meals.filter((m) => m.slot === 'breakfast').map((m) => m.recipeId),
@@ -172,7 +173,7 @@ describe('PlannerService', () => {
       expect(breakfasts).toEqual(new Set(['bf1', 'bf2']));
     });
 
-    it('обед и ужин в один день не совпадают', async () => {
+    it('never puts the same recipe for lunch and dinner on one day', async () => {
       const meals = await service.generateWeek(userId, { week, recipes: pool as never });
       for (let day = 0; day < 7; day++) {
         const lunch = meals.find((m) => m.day === day && m.slot === 'lunch')!;
@@ -181,7 +182,7 @@ describe('PlannerService', () => {
       }
     });
 
-    it('ужин не повторяется два дня подряд', async () => {
+    it('does not repeat dinner two days in a row', async () => {
       const meals = await service.generateWeek(userId, { week, recipes: pool as never });
       for (let day = 1; day < 7; day++) {
         const prev = meals.find((m) => m.day === day - 1 && m.slot === 'dinner')!;
@@ -190,13 +191,13 @@ describe('PlannerService', () => {
       }
     });
 
-    it('пустой пул → 400', async () => {
+    it('empty pool → 400', async () => {
       await expect(
         service.generateWeek(userId, { week, recipes: [] as never }),
       ).rejects.toThrow(BadRequestException);
     });
 
-    it('маленький пул (2 рецепта) всё равно даёт полную неделю', async () => {
+    it('a small pool (2 recipes) still yields a full week', async () => {
       const small = [
         { id: 'x1', title: 'One', tags: ['breakfast'] },
         { id: 'x2', title: 'Two', tags: [] },

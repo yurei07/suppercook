@@ -1,6 +1,8 @@
+// DTO for the POST /chat endpoint.
+
 import { IsArray, IsIn, IsOptional, IsString, MaxLength } from 'class-validator';
 
-/** POST /chat — вопрос к AI-ассистенту */
+/** POST /chat — a question to the AI assistant */
 export class ChatDto {
   @IsString()
   @MaxLength(1000)

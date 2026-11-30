@@ -1,14 +1,8 @@
+// Unit utilities: the recipe base stores only grams/milliliters; pcs exist only as user inventory input and are converted using average product weights.
+
 import { Unit } from './domain.types';
 
-/**
- * Утилиты работы с единицами измерения.
- *
- * Главное правило: в базе рецептов — только граммы/миллилитры.
- * "Штуки" существуют только на входе (инвентарь пользователя) и
- * конвертируются по средним значениям продукта.
- */
-
-/** Средняя масса одной штуки продукта, г. Заполняется по мере роста справочника. */
+/** Average weight of one piece of a product, g; grows with the reference data. */
 const AVERAGE_PIECE_WEIGHT_G: Record<string, number> = {
   'яйцо': 60,
   'лук': 150,
@@ -25,35 +19,24 @@ const AVERAGE_PIECE_WEIGHT_G: Record<string, number> = {
   'грудка куриная': 200,
 };
 
-/** Средняя масса "единицы" для продуктов, у которых штуки — не совсем штуки */
+/** Fallback weight for products whose "pieces" are not really pieces */
 const FALLBACK_PIECE_WEIGHT_G = 100;
 
-/**
- * Конвертирует количество в граммы (для объёмных — по плотности ≈ 1 г/мл).
- * @param name нормализованное название продукта
- * @param quantity количество
- * @param unit исходная единица
- */
+/** Converts a quantity to grams (volumes use density ≈ 1 g/ml). */
 export function toGrams(name: string, quantity: number, unit: Unit): number {
   if (unit === 'g' || unit === 'ml') return quantity;
   const weight = AVERAGE_PIECE_WEIGHT_G[name.toLowerCase()] ?? FALLBACK_PIECE_WEIGHT_G;
   return quantity * weight;
 }
 
-/**
- * Конвертирует граммы в целевую единицу (для отображения).
- * Обратная операция toGrams.
- */
+/** Converts grams to the target unit for display (inverse of toGrams). */
 export function fromGrams(name: string, grams: number, target: Unit): number {
   if (target === 'g' || target === 'ml') return Math.round(grams);
   const weight = AVERAGE_PIECE_WEIGHT_G[name.toLowerCase()] ?? FALLBACK_PIECE_WEIGHT_G;
   return Math.round((grams / weight) * 10) / 10;
 }
 
-/**
- * Нормализует название продукта: нижний регистр, без лишних пробелов.
- * В MVP — базовая нормализация; в v1.1 сюда добавится лемматизация.
- */
+/** Normalizes a product name: lowercase, collapsed whitespace; lemmatization planned for v1.1. */
 export function normalizeIngredientName(raw: string): string {
   return raw.trim().toLowerCase().replace(/\s+/g, ' ');
 }

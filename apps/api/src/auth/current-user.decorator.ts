@@ -1,8 +1,10 @@
+// Param decorator exposing the authenticated user from the request.
+
 import { createParamDecorator, ExecutionContext } from '@nestjs/common';
 
 /**
- * Достаёт текущего пользователя, положенного в request гвардом:
- * { userId } из JWT либо из legacy-заголовка x-user-id.
+ * Extracts the current user put into the request by the guard:
+ * { userId } from the JWT or from the legacy x-user-id header.
  */
 export const CurrentUser = createParamDecorator(
   (_data: unknown, ctx: ExecutionContext) => {

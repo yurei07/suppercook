@@ -1,3 +1,4 @@
+// JSON-backed local storage for pantry, shopping, planner and saved recipes.
 import 'dart:async';
 import 'dart:convert';
 
@@ -77,7 +78,7 @@ class AppStorage {
   }
 
   // ---------------------------------------------------------------------------
-  // Saved recipes (favorites) — recipeId → полный снимок Recipe
+  // Saved recipes (favorites) — recipeId → full Recipe snapshot
   // ---------------------------------------------------------------------------
   Map<String, Recipe>? readSavedRecipes() {
     final raw = _prefs.getString(_savedRecipesKey);

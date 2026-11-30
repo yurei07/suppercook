@@ -1,3 +1,5 @@
+// Inventory service integration tests on a temporary SQLite database.
+
 import { InventoryService } from './inventory.service';
 import { PrismaService } from '../prisma/prisma.service';
 import {
@@ -26,11 +28,11 @@ describe('InventoryService', () => {
     await prisma.inventoryItem.deleteMany();
   });
 
-  it('начинает с пустого инвентаря', async () => {
+  it('starts with an empty inventory', async () => {
     await expect(service.list(userId)).resolves.toEqual([]);
   });
 
-  it('добавляет продукт и отдаёт его в списке', async () => {
+  it('adds a product and returns it in the list', async () => {
     await service.add(userId, { name: 'яйцо', quantity: 6, unit: 'pcs' });
     const items = await service.list(userId);
 
@@ -38,7 +40,7 @@ describe('InventoryService', () => {
     expect(items[0]).toMatchObject({ name: 'яйцо', quantity: 6, unit: 'pcs' });
   });
 
-  it('суммирует количество при повторном добавлении того же продукта', async () => {
+  it('sums quantity when the same product is added again', async () => {
     await service.add(userId, { name: 'Молоко', quantity: 500, unit: 'ml' });
     await service.add(userId, { name: 'молоко', quantity: 200, unit: 'ml' });
 
@@ -47,14 +49,14 @@ describe('InventoryService', () => {
     expect(items[0].quantity).toBe(700);
   });
 
-  it('не смешивает одинаковое название с разными единицами', async () => {
+  it('does not merge same name with different units', async () => {
     await service.add(userId, { name: 'сыр', quantity: 200, unit: 'g' });
     await service.add(userId, { name: 'сыр', quantity: 1, unit: 'pcs' });
 
     expect(await service.list(userId)).toHaveLength(2);
   });
 
-  it('обновляет название и количество', async () => {
+  it('updates name and quantity', async () => {
     await service.add(userId, { name: 'лук', quantity: 2, unit: 'pcs' });
     const [item] = await service.list(userId);
 
@@ -66,7 +68,7 @@ describe('InventoryService', () => {
     expect(updated).toMatchObject({ name: 'лук репчатый', quantity: 3 });
   });
 
-  it('бросает 404 при обновлении чужого или несуществующего продукта', async () => {
+  it('throws 404 when updating someone else\u2019s or a missing product', async () => {
     await service.add(userId, { name: 'морковь', quantity: 2, unit: 'pcs' });
     const [item] = await service.list(userId);
 
@@ -75,7 +77,7 @@ describe('InventoryService', () => {
     ).rejects.toThrow('не найден');
   });
 
-  it('удаляет продукт', async () => {
+  it('removes a product', async () => {
     await service.add(userId, { name: 'масло', quantity: 100, unit: 'g' });
     const [item] = await service.list(userId);
 

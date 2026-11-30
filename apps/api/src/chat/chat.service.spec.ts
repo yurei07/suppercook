@@ -1,3 +1,5 @@
+// Tests for ChatService against the mock AI provider.
+
 import { MockAiProvider } from '../ai/mock.provider';
 import { AiService } from '../ai/ai.service';
 import { InventoryService } from '../inventory/inventory.service';
@@ -10,8 +12,9 @@ import {
 import { ChatService } from './chat.service';
 
 /**
- * Чат в mock-режиме (без OPENAI_API_KEY): ответ строится из инвентаря.
- * Проверяем сам контракт чата — провайдер и fallback покрыты юнит-тестами AI.
+ * Chat in mock mode (no OPENAI_API_KEY): the answer is built from the inventory.
+ * We test the chat contract itself — the provider and fallback are covered
+ * by AI unit tests.
  */
 describe('ChatService (mock provider)', () => {
   let prisma: PrismaService;
@@ -36,7 +39,7 @@ describe('ChatService (mock provider)', () => {
     await prisma.inventoryItem.deleteMany();
   });
 
-  it('отвечает и предлагает блюда, когда инвентарь совпадает с базой', async () => {
+  it('answers and suggests dishes when the inventory matches the database', async () => {
     await inventory.add(userId, { name: 'eggs', quantity: 4, unit: 'pcs' });
 
     const { data: reply } = await service.ask(userId, {
@@ -50,7 +53,7 @@ describe('ChatService (mock provider)', () => {
     expect(reply.suggestions[0].title.length).toBeGreaterThan(0);
   });
 
-  it('с пустым инвентарём честно говорит, что купить', async () => {
+  it('with an empty inventory honestly says what to buy', async () => {
     const { data: reply } = await service.ask(userId, {
       message: 'What to cook?',
       locale: 'de',

@@ -1,3 +1,4 @@
+// Profile screen: user info, cooking stats, settings and sign out.
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -306,7 +307,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
     final source = ref.watch(dataSourceProvider);
     final session = ref.watch(authProvider);
     final saved = ref.watch(savedRecipesProvider);
-    // Live API режим: сверяем счётчик приготовлений с историей на сервере.
+    // Live API mode: reconcile the cooked counter with the server history.
     ref.watch(cookedSyncProvider);
     final initial = user.name.trim().isEmpty
         ? 'A'

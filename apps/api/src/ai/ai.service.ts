@@ -1,3 +1,5 @@
+// AI layer: orchestrator — provider selection, caching, logging, allergen filtering.
+
 import { Injectable, Logger, Optional } from '@nestjs/common';
 import { Locale } from '../common/domain.types';
 import {
@@ -15,13 +17,13 @@ import {
 } from './schemas';
 
 /**
- * Оркестратор AI-слоя.
+ * AI layer orchestrator.
  *
- * Отвечает за:
- * 1. Выбор провайдера (AI_PROVIDER=openai|mock, с fallback на mock).
- * 2. Кэширование повторяющихся запросов (себестоимость).
- * 3. Логирование и трейсинг (что спрашивали, сколько стоило — токены).
- * 4. БЕЗОПАСНОСТЬ: фильтрация аллергенов КОДОМ, после генерации.
+ * Responsible for:
+ * 1. Provider selection (AI_PROVIDER=openai|mock, with fallback to mock).
+ * 2. Caching repeated requests (cost saving).
+ * 3. Logging and tracing (what was asked, how much it cost — tokens).
+ * 4. SAFETY: allergen filtering IN CODE, after generation.
  */
 @Injectable()
 export class AiService {
@@ -30,7 +32,7 @@ export class AiService {
     string,
     { value: GeneratedRecipesOutput; expiresAt: number }
   >();
-  private readonly CACHE_TTL_MS = 30 * 60 * 1000; // 30 минут
+  private readonly CACHE_TTL_MS = 30 * 60 * 1000; // 30 minutes
 
   private readonly provider: AiProvider;
 
@@ -41,13 +43,13 @@ export class AiService {
     const configured = process.env.AI_PROVIDER ?? 'mock';
     if (configured === 'openai' && openai?.isConfigured) {
       this.provider = openai;
-      this.log.log('AI провайдер: openai');
+      this.log.log('AI provider: openai');
     } else {
       this.provider = mock;
       if (configured === 'openai') {
-        this.log.warn('OPENAI_API_KEY не задан — используется mock-провайдер');
+        this.log.warn('OPENAI_API_KEY not set — using the mock provider');
       } else {
-        this.log.log('AI провайдер: mock (без API-ключа)');
+        this.log.log('AI provider: mock (no API key)');
       }
     }
   }
@@ -69,12 +71,12 @@ export class AiService {
         locale,
       );
       this.log.log(
-        `recognize: ${data.items.length} items за ${Date.now() - started}ms, ${tokensUsed} tokens (${this.provider.name})`,
+        `recognize: ${data.items.length} items in ${Date.now() - started}ms, ${tokensUsed} tokens (${this.provider.name})`,
       );
       return { data, tokensUsed };
     } catch (error) {
       this.errorLog('recognize', error);
-      // Fallback на mock, чтобы пользователь не видел ошибку
+      // Fallback to mock so the user never sees the error
       const { data } = await this.mock.recognizeIngredients(
         imageBase64,
         mimeType,
@@ -90,7 +92,7 @@ export class AiService {
     const cacheKey = this.buildCacheKey(input);
     const cached = this.cache.get(cacheKey);
     if (cached && cached.expiresAt > Date.now()) {
-      this.log.log('generate: отдано из кэша (0 токенов)');
+      this.log.log('generate: served from cache (0 tokens)');
       return { data: cached.value, tokensUsed: 0 };
     }
 
@@ -103,30 +105,29 @@ export class AiService {
       tokensUsed = response.tokensUsed;
     } catch (error) {
       this.errorLog('generate', error);
-      const fallback = await this.mock.generateRecipes(input); // fallback
+      const fallback = await this.mock.generateRecipes(input);
       result = fallback.data;
       tokensUsed = 0;
     }
 
-    // ===== ГЛАВНАЯ ЗАЩИТА ОТ АЛЛЕРГЕННОГО РИСКА =====
-    // Фильтрация идёт КОДОМ, а не промптом: промпт можно "уговорить",
-    // код — нет.
+    // Main defense against allergen risk: filtering is done in CODE, not by
+    // prompt — a prompt can be talked around, code cannot.
     result = this.filterAllergens(result, input.context.allergens);
 
     this.cache.set(cacheKey, { value: result, expiresAt: Date.now() + this.CACHE_TTL_MS });
     this.pruneCache();
 
-    this.log.log(`generate: ${result.recipes.length} рецептов за ${Date.now() - started}ms, ${tokensUsed} tokens (${this.provider.name})`);
+    this.log.log(`generate: ${result.recipes.length} recipes in ${Date.now() - started}ms, ${tokensUsed} tokens (${this.provider.name})`);
     return { data: result, tokensUsed };
   }
 
-  /** Чат: ответ на вопрос с контекстом инвентаря. Fallback — mock. */
+  /** Chat: answers questions with inventory context. Falls back to mock. */
   async chat(input: ChatInput): Promise<AiResult<ChatOutput>> {
     const started = Date.now();
     try {
       const { data, tokensUsed } = await this.provider.chat(input);
       this.log.log(
-        `chat: ${data.answer.length} символов за ${Date.now() - started}ms, ${tokensUsed} tokens (${this.provider.name})`,
+        `chat: ${data.answer.length} chars in ${Date.now() - started}ms, ${tokensUsed} tokens (${this.provider.name})`,
       );
       return { data, tokensUsed };
     } catch (error) {
@@ -137,8 +138,8 @@ export class AiService {
   }
 
   /**
-   * Убирает из рецептов ингредиенты-аллергены.
-   * Если после фильтрации в рецепте осталось < 2 ингредиентов — рецепт отбрасываем.
+   * Removes allergen ingredients from recipes.
+   * If fewer than 2 ingredients remain after filtering, the recipe is dropped.
    */
   private filterAllergens(
     result: GeneratedRecipesOutput,
@@ -158,7 +159,7 @@ export class AiService {
 
     if (filtered.length < result.recipes.length) {
       this.log.warn(
-        `Фильтрация аллергенов: отброшено ${result.recipes.length - filtered.length} рецептов`,
+        `Allergen filtering: dropped ${result.recipes.length - filtered.length} recipes`,
       );
     }
 
@@ -178,7 +179,7 @@ export class AiService {
     for (const [key, entry] of this.cache) {
       if (entry.expiresAt <= now) this.cache.delete(key);
     }
-    // Защита от бесконечного роста
+    // Guard against unbounded growth
     if (this.cache.size > 500) {
       const firstKey = this.cache.keys().next().value;
       if (firstKey) this.cache.delete(firstKey);
@@ -187,6 +188,6 @@ export class AiService {
 
   private errorLog(op: string, error: unknown): void {
     const msg = error instanceof Error ? error.message : String(error);
-    this.log.error(`${op}: ошибка (${msg}) → fallback на mock`);
+    this.log.error(`${op}: error (${msg}) → falling back to mock`);
   }
 }

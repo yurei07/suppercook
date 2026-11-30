@@ -1,3 +1,5 @@
+// Test database helpers: temporary SQLite databases for integration tests.
+
 import { execSync } from 'node:child_process';
 import * as fs from 'node:fs';
 import * as path from 'node:path';
@@ -6,12 +8,12 @@ import { PrismaClient } from '@prisma/client';
 const PRISMA_DIR = path.join(__dirname, '../../prisma');
 const API_DIR = path.join(__dirname, '../..');
 
-/** SQLite URL для тестовой базы. Файл лежит рядом со schema.prisma. */
+/** SQLite URL for a test database; the file lives next to schema.prisma. */
 export function databaseUrl(dbName: string): string {
   return `file:${dbName}`;
 }
 
-/** Пересоздаёт тестовую базу из схемы. */
+/** Recreates the test database from the schema. */
 export function pushTestSchema(dbName: string): void {
   deleteTestDatabase(dbName);
   execSync('npx prisma db push --skip-generate --accept-data-loss', {

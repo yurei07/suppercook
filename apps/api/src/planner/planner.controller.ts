@@ -1,3 +1,5 @@
+// Planner module: weekly meal plan endpoints (slots, week replacement, generation).
+
 import {
   BadRequestException,
   Body,
@@ -19,6 +21,7 @@ import {
 } from './planner.dto';
 import { PlannerService } from './planner.service';
 
+// Weekly meal planner: get/upsert/clear meal slots, replace whole week, generate a balanced week.
 @Controller('planner')
 export class PlannerController {
   constructor(private readonly planner: PlannerService) {}
@@ -36,7 +39,7 @@ export class PlannerController {
     return this.planner.getWeek(user.userId, week);
   }
 
-  /** Поставить блюдо в слот дня. */
+  /** Put a recipe into a day slot. */
   @Put('meals')
   upsertMeal(
     @Body() dto: UpsertMealDto,
@@ -45,7 +48,7 @@ export class PlannerController {
     return this.planner.upsertMeal(user.userId, dto);
   }
 
-  /** Заменить всю неделю — кнопка «сгенерировать план». */
+  /** Replace the whole week ("generate plan" button). */
   @Put()
   replaceWeek(
     @Body() dto: ReplaceWeekDto,
@@ -54,7 +57,7 @@ export class PlannerController {
     return this.planner.replaceWeek(user.userId, dto);
   }
 
-  /** Собрать сбалансированную неделю из пула рецептов клиента. */
+  /** Build a balanced week from the client's recipe pool. */
   @Post('generate')
   generateWeek(
     @Body() dto: GenerateWeekDto,

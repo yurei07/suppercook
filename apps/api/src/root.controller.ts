@@ -1,10 +1,8 @@
+// Root route: API index (otherwise the browser shows "Cannot GET /").
+
 import { Controller, Get } from '@nestjs/common';
 import { Public } from './auth/public.decorator';
 
-/**
- * Корневой маршрут: индекс API.
- * Без него браузер на http://localhost:3000 показывает "Cannot GET /".
- */
 @Controller()
 @Public()
 export class RootController {

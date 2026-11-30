@@ -1,10 +1,12 @@
+// AI layer: system prompts for the OpenAI provider (kept in Russian by design).
+
 /**
- * Системный промпт для генерации рецептов.
+ * System prompt for recipe generation.
  *
- * Ключевые правила, которые снижают галлюцинации:
- * 1. Только то, что есть в инвентаре (плюс вода/соль/масло/специи как база).
- * 2. Честно указывать недостающие ингредиенты.
- * 3. Никаких медицинских утверждений.
+ * Key rules that reduce hallucinations:
+ * 1. Only what is in the inventory (plus water/salt/oil/spices as staples).
+ * 2. Honestly list missing ingredients.
+ * 3. No medical claims.
  */
 
 export const RECIPE_SYSTEM_PROMPT = `Ты — шеф-повар приложения Suppercook. Твоя задача — предложить рецепты СТРОГО из продуктов, которые есть у пользователя.
@@ -21,7 +23,7 @@ export const RECIPE_SYSTEM_PROMPT = `Ты — шеф-повар приложен
 
 Если инвентарь пустой или почти пустой — всё равно предложи 1-2 простых рецепта из базовых продуктов (яичница, омлет, тосты), честно описав, что нужно докупить.`;
 
-/** Промпт распознавания фото ингредиентов */
+/** Prompt for photo ingredient recognition */
 export const RECOGNITION_SYSTEM_PROMPT = `Ты — система распознавания продуктов для приложения Suppercook.
 На фото пользователь снимает то, что у него есть в холодильнике или на столе.
 
@@ -35,8 +37,8 @@ export const RECOGNITION_SYSTEM_PROMPT = `Ты — система распозн
 Если на фото ничего похожего на еду нет — верни пустой массив items.`;
 
 /**
- * Промпт чата: помощник с контекстом инвентаря пользователя.
- * Отвечает коротко и по делу, предлагает блюда из того, что есть.
+ * Chat prompt: assistant with the user's inventory context.
+ * Answers briefly and to the point, suggests dishes from what is available.
  */
 export const CHAT_SYSTEM_PROMPT = `Ты — кулинарный ассистент приложения Suppercook.
 

@@ -1,3 +1,5 @@
+// DTOs for the shopping module: manual items and recipe import.
+
 import {
   IsArray,
   IsBoolean,
@@ -10,7 +12,7 @@ import {
   Min,
 } from 'class-validator';
 
-/** POST /shopping/items — добавить позицию вручную */
+/** POST /shopping/items — add a list item manually */
 export class AddShoppingItemDto {
   @IsString()
   @IsNotEmpty()
@@ -25,13 +27,13 @@ export class AddShoppingItemDto {
   unit!: 'g' | 'ml';
 }
 
-/** PATCH /shopping/items/:id — отметить купленным / не купленным */
+/** PATCH /shopping/items/:id — mark checked/unchecked */
 export class ToggleShoppingItemDto {
   @IsBoolean()
   checked!: boolean;
 }
 
-/** POST /shopping/from-recipe — добавить в список НЕДОСТАЮЩЕЕ из рецепта */
+/** POST /shopping/from-recipe — add MISSING ingredients from a recipe to the list */
 export class AddFromRecipeDto {
   @IsArray()
   @IsString({ each: true })

@@ -1,10 +1,12 @@
+// Chat service: combines inventory context with the AI layer.
+
 import { Injectable } from '@nestjs/common';
 import { AiService } from '../ai/ai.service';
 import { ChatOutput } from '../ai/schemas';
 import { InventoryService } from '../inventory/inventory.service';
 import { ChatDto } from './chat.dto';
 
-/** Чат: вопрос пользователя + текущий инвентарь как контекст. */
+/** Chat: the user's question + the current inventory as context. */
 @Injectable()
 export class ChatService {
   constructor(
@@ -12,7 +14,7 @@ export class ChatService {
     private readonly inventory: InventoryService,
   ) {}
 
-  /** Возвращает ответ и израсходованные токены (для квоты). */
+  /** Returns the answer and tokens spent (for the quota). */
   async ask(
     userId: string,
     dto: ChatDto,

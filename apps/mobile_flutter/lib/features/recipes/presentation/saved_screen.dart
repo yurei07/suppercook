@@ -1,3 +1,4 @@
+// Saved recipes screen: favorite recipe cards.
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -11,7 +12,7 @@ import '../../../shared/widgets/app_cards.dart';
 import '../../../shared/widgets/app_states.dart';
 import '../../../shared/widgets/recipe_cards.dart';
 
-/// Избранные рецепты. В Live API режиме сначала подтягиваем сервер.
+/// Saved recipes. In Live API mode, sync from the server first.
 class SavedScreen extends ConsumerWidget {
   const SavedScreen({super.key});
 

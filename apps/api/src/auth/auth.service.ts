@@ -1,3 +1,5 @@
+// Auth service: registration, email verification, login, JWT issuing.
+
 import {
   BadRequestException,
   ConflictException,
@@ -25,8 +27,8 @@ export class AuthService {
   ) {}
 
   /**
-   * Регистрация: создаёт аккаунт неактивированным и шлёт 6-значный код
-   * на почту. Токен выдаётся только после /auth/verify.
+   * Registration: creates an inactive account and emails a 6-digit code.
+   * A token is issued only after /auth/verify.
    */
   async register(dto: RegisterDto): Promise<{ needsVerification: true }> {
     const email = dto.email.toLowerCase();
@@ -42,8 +44,8 @@ export class AuthService {
   }
 
   /**
-   * Подтверждение почты кодом из письма.
-   * Успех → аккаунт активен + JWT (сразу залогинены).
+   * Email confirmation with the code from the letter.
+   * On success → account active + JWT (already logged in).
    */
   async verify(email: string, code: string): Promise<AuthResponse> {
     const user = await this.prisma.user.findUnique({
@@ -52,7 +54,7 @@ export class AuthService {
     if (!user) throw new NotFoundException('Verification not requested');
 
     if (user.emailVerified) {
-      // Уже подтверждён: verify без пароля не должен выдавать токен
+      // Already verified: verify without a password must not issue a token
       throw new BadRequestException('Email already verified — sign in instead');
     }
 
@@ -77,7 +79,7 @@ export class AuthService {
     return this.issueToken(user.id, user.email);
   }
 
-  /** Повторная отправка кода (кнопка «не пришло письмо»). */
+  /** Resend the code ("did not get the email" button). */
   async resend(email: string): Promise<{ sent: true }> {
     const user = await this.prisma.user.findUnique({
       where: { email: email.toLowerCase() },
@@ -85,15 +87,15 @@ export class AuthService {
     if (user && !user.emailVerified) {
       await this.sendCode(user.id, user.email);
     }
-    // Ответ одинаковый, зарегистрирован адрес или нет — не раскрываем.
-    return { sent: true };
+  // The response is the same whether the address is registered or not — not revealed.
+  return { sent: true };
   }
 
   async login(dto: LoginDto): Promise<AuthResponse> {
     const email = dto.email.toLowerCase();
     const user = await this.prisma.user.findUnique({ where: { email } });
-    // Одинаковая ошибка для неизвестного email и неверного пароля —
-    // чтобы не раскрывать, какие адреса зарегистрированы.
+    // Same error for unknown email and wrong password —
+    // so registered addresses are not revealed.
     if (!user) throw new UnauthorizedException('Invalid email or password');
 
     const passwordOk = await bcrypt.compare(dto.password, user.passwordHash);
@@ -116,7 +118,7 @@ export class AuthService {
   }
 
   private async sendCode(userId: string, email: string): Promise<void> {
-    // Аннулируем прежние коды и присылаем новый
+    // Invalidate previous codes and send a new one
     await this.prisma.verificationCode.updateMany({
       where: { userId, usedAt: null },
       data: { usedAt: new Date() },

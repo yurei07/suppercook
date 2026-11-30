@@ -1,42 +1,37 @@
-/**
- * Доменные типы Suppercook.
- * Единицы измерения: всё, что может быть измерено массой, хранится в граммах.
- * "штуки" (pcs) допустимы только для инвентаря пользователя — на этапе
- * генерации рецептов они конвертируются по средним значениям.
- */
+// Domain types: everything measurable by mass is stored in grams; pcs are only allowed in user inventory and converted to average weights at recipe generation time.
 
-/** Единицы измерения ингредиентов */
+/** Ingredient units */
 export type Unit = 'g' | 'ml' | 'pcs';
 
-/** Поддерживаемые языки клиента */
+/** Locales supported by the client */
 export type Locale = 'en' | 'de';
 
-/** Элемент инвентаря пользователя (что есть в холодильнике) */
+/** User inventory item (what is in the fridge) */
 export interface InventoryItem {
   id: string;
-  /** Название продукта, как его ввёл пользователь (нормализованное) */
+  /** Product name as entered by the user (normalized) */
   name: string;
   quantity: number;
   unit: Unit;
-  /** ISO-дата добавления */
+  /** ISO date added */
   addedAt: string;
-  /** Откуда пришло: ручной ввод или распознавание фото */
+  /** Where it came from: manual input or photo recognition */
   source: 'manual' | 'photo';
 }
 
-/** Ингредиент в рецепте — всегда нормализован к mass/volume */
+/** Recipe ingredient — always normalized to mass/volume */
 export interface RecipeIngredient {
   name: string;
-  /** Количество на все порции рецепта */
+  /** Quantity for all servings of the recipe */
   quantity: number;
   unit: Exclude<Unit, 'pcs'>;
-  /** Есть ли у пользователя достаточно (считается при выдаче рецепта) */
+  /** Whether the user has enough (computed when serving the recipe) */
   have?: boolean;
 }
 
 export type Difficulty = 'easy' | 'medium' | 'hard';
 
-/** КБЖУ одной порции */
+/** Nutrition per serving */
 export interface Nutrition {
   kcal: number;
   protein: number;
@@ -44,12 +39,12 @@ export interface Nutrition {
   fat: number;
 }
 
-/** Готовый рецепт */
+/** Generated recipe */
 export interface Recipe {
   id: string;
   title: string;
   description: string;
-  /** Ключ изображения для клиента (assets/images/food/<image>.jpg) */
+  /** Image key for the client (assets/images/food/<image>.jpg) */
   image: string;
   servings: number;
   timeMinutes: number;
@@ -58,24 +53,24 @@ export interface Recipe {
   steps: string[];
   nutrition: Nutrition;
   tags: string[];
-  /** Ингредиенты, которых не хватает в инвентаре пользователя */
+  /** Ingredients missing from the user's inventory */
   missingIngredients: string[];
 }
 
-/** Позиция умного списка покупок */
+/** Smart shopping list entry */
 export interface ShoppingListItem {
   id: string;
   name: string;
   quantity: number;
   unit: Exclude<Unit, 'pcs'>;
-  /** Рецепты, из которых появилась позиция (для дедупликации) */
+  /** Recipes the entry came from (for deduplication) */
   recipeIds: string[];
   checked: boolean;
 }
 
-/** Результат распознавания фото */
+/** Photo recognition result */
 export interface RecognitionResult {
   items: Array<{ name: string; quantity: number; unit: Unit; confidence: number }>;
-  /** Что модель "видит" в целом — для отладки */
+  /** What the model "sees" overall — for debugging */
   summary: string;
 }

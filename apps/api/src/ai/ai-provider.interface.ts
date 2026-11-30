@@ -1,35 +1,37 @@
+// AI layer: shared provider contracts (recognition, recipes, chat).
+
 import { Locale } from '../common/domain.types';
 import { RecognitionOutput, GeneratedRecipesOutput, ChatOutput } from './schemas';
 
 /**
- * Контекст пользователя, передаваемый в AI-слой.
- * allergens обрабатывается ОТДЕЛЬНО от промпта — фильтрация идёт кодом.
+ * User context passed into the AI layer.
+ * Allergens are handled SEPARATELY from the prompt — filtering is done in code.
  */
 export interface AiUserContext {
   userId: string;
   allergens: string[];
   preferences: string[];
   diet?: string;
-  /** Язык ответа: EN или DE */
+  /** Response language: EN or DE */
   locale: Locale;
 }
 
 export interface RecipeGenerationInput {
   context: AiUserContext;
-  /** Инвентарь в нормализованном виде: имя, количество, единица */
+  /** Inventory in normalized form: name, quantity, unit */
   inventory: Array<{ name: string; quantity: number; unit: string }>;
-  /** Дополнительный запрос пользователя: "что быстро?", "вегетарианское" и т.п. */
+  /** Extra user request: "something quick?", "vegetarian", etc. */
   request?: string;
 }
 
-/** Результат провайдера + израсходованные токены (для учёта себестоимости). */
+/** Provider result plus tokens spent (for cost accounting). */
 export interface AiResult<T> {
   data: T;
-  /** Суммарные токены запроса (prompt + completion). Mock отдаёт 0. */
+  /** Total request tokens (prompt + completion). Mock returns 0. */
   tokensUsed: number;
 }
 
-/** Вход чата: вопрос пользователя + инвентарь как контекст */
+/** Chat input: user question + inventory as context */
 export interface ChatInput {
   message: string;
   inventory: Array<{ name: string; quantity: number; unit: string }>;
@@ -40,24 +42,24 @@ export interface ChatInput {
 }
 
 /**
- * Единый интерфейс AI-провайдера.
- * Меняем OpenAI на Anthropic (или на свою модель) — не трогая остальной код.
+ * Unified AI provider interface.
+ * Swap OpenAI for Anthropic (or a custom model) without touching the rest of the code.
  */
 export interface AiProvider {
   readonly name: string;
 
-  /** Распознавание ингредиентов на фотографии */
+  /** Ingredient recognition from a photo */
   recognizeIngredients(
     imageBase64: string,
     mimeType: string,
     locale: Locale,
   ): Promise<AiResult<RecognitionOutput>>;
 
-  /** Генерация рецептов строго из имеющихся ингредиентов */
+  /** Recipe generation strictly from available ingredients */
   generateRecipes(
     input: RecipeGenerationInput,
   ): Promise<AiResult<GeneratedRecipesOutput>>;
 
-  /** Чат: ответ на вопрос с учётом инвентаря */
+  /** Chat: answer to a question, taking the inventory into account */
   chat(input: ChatInput): Promise<AiResult<ChatOutput>>;
 }

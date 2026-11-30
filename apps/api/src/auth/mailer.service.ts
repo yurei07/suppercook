@@ -1,10 +1,12 @@
+// Email sending with a dev fallback that logs the code instead.
+
 import { Injectable, Logger } from '@nestjs/common';
 import * as nodemailer from 'nodemailer';
 
 /**
- * Отправка писем. Если SMTP_HOST не задан — работает в dev-режиме:
- * письмо не уходит, код выводится в лог API (читай его, чтобы подтвердить
- * почту в девелопменте).
+ * Email sending. If SMTP_HOST is not set, runs in dev mode:
+ * no email is sent, the code is printed to the API log (read it to confirm
+ * the email in development).
  */
 @Injectable()
 export class MailerService {
@@ -27,11 +29,11 @@ export class MailerService {
           : undefined,
       });
       this.from = process.env.SMTP_FROM ?? 'Suppercook <no-reply@suppercook.app>';
-      this.log.log(`SMTP настроен: ${host}`);
+      this.log.log(`SMTP configured: ${host}`);
     } else {
       this.transporter = null;
       this.log.warn(
-        'SMTP_HOST не задан — письма не отправляются, код подтверждения пишется в лог (dev-режим)',
+        'SMTP_HOST not set — emails are not sent, the verification code is written to the log (dev mode)',
       );
     }
   }
@@ -42,15 +44,15 @@ export class MailerService {
 
   async sendVerificationCode(to: string, code: string): Promise<void> {
     if (!this.transporter) {
-      this.log.log(`📬 Код подтверждения для ${to}: ${code}`);
+      this.log.log(`📬 Verification code for ${to}: ${code}`);
       return;
     }
     await this.transporter.sendMail({
       from: this.from,
       to,
-      subject: 'Suppercook — код подтверждения',
-      text: `Ваш код подтверждения: ${code}\n\nДействителен 24 часа.`,
-      html: `<p>Ваш код подтверждения:</p><p style="font-size:28px;font-weight:bold;letter-spacing:6px">${code}</p><p>Действителен 24 часа.</p>`,
+      subject: 'Suppercook — verification code',
+      text: `Your verification code: ${code}\n\nValid for 24 hours.`,
+      html: `<p>Your verification code:</p><p style="font-size:28px;font-weight:bold;letter-spacing:6px">${code}</p><p>Valid for 24 hours.</p>`,
     });
   }
 }

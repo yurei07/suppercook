@@ -1,3 +1,5 @@
+// Planner module: weekly meal plan persistence and balanced week generation.
+
 import { BadRequestException, Injectable } from '@nestjs/common';
 import { randomUUID } from 'node:crypto';
 import { PrismaService } from '../prisma/prisma.service';
@@ -6,6 +8,8 @@ import {
   ReplaceWeekDto,
   UpsertMealDto,
 } from './planner.dto';
+
+// Weekly meal planner: slot upsert/clear, whole-week replacement, and balanced week generation from a client recipe pool.
 
 export type PlannedMealView = {
   id: string;
@@ -30,7 +34,7 @@ function validateRecipeSnapshot(recipe: UpsertMealDto['recipe']): void {
 export class PlannerService {
   constructor(private readonly prisma: PrismaService) {}
 
-  /** Неделя плана пользователя. week — ISO-дата понедельника. */
+  /** User's plan week; week is the ISO date of its Monday. */
   async getWeek(userId: string, week: string): Promise<PlannedMealView[]> {
     const rows = await this.prisma.plannedMeal.findMany({
       where: { userId, week },
@@ -45,7 +49,7 @@ export class PlannerService {
     }));
   }
 
-  /** Поставить рецепт в слот (day+slot) — перезаписывает существующий. */
+  /** Put a recipe into a (day, slot) pair, overwriting any existing meal. */
   async upsertMeal(userId: string, dto: UpsertMealDto): Promise<void> {
     validateRecipeSnapshot(dto.recipe);
     const recipeJson = JSON.stringify(dto.recipe);
@@ -71,7 +75,7 @@ export class PlannerService {
     });
   }
 
-  /** Заменить всю неделю целиком (кнопка «сгенерировать план»). */
+  /** Replace the entire week ("generate plan" button). */
   async replaceWeek(userId: string, dto: ReplaceWeekDto): Promise<void> {
     for (const meal of dto.meals) {
       validateRecipeSnapshot(meal.recipe);
@@ -104,7 +108,7 @@ export class PlannerService {
     ]);
   }
 
-  /** Освободить слот. */
+  /** Clear a slot. */
   async clearMeal(
     userId: string,
     week: string,
@@ -116,13 +120,7 @@ export class PlannerService {
     });
   }
 
-  /**
-   * Сбалансированная неделя из пула рецептов клиента.
-   * Правила простые, но лучше захардкоженного плана:
-   * - завтрак — из рецептов с тегом breakfast (если такие есть);
-   * - обед и ужин не совпадают в один день (если пул позволяет);
-   * - ужин не повторяется два дня подряд (если пул позволяет).
-   */
+  /** Build a balanced week from the client's recipe pool: breakfasts come from breakfast-tagged recipes, lunch and dinner differ within a day, dinner never repeats on consecutive days. */
   async generateWeek(
     userId: string,
     dto: GenerateWeekDto,

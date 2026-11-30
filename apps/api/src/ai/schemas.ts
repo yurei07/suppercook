@@ -1,12 +1,14 @@
+// AI layer: zod schemas validating structured model output.
+
 import { z } from 'zod';
 
 /**
- * JSON-схемы для Structured Output.
- * Ответ модели не принимается на веру — валидируется zod.
- * Это защита от галлюцинаций: некорректный ответ не попадёт к пользователю.
+ * JSON schemas for Structured Output.
+ * The model response is never trusted — it is validated with zod.
+ * This guards against hallucinations: an invalid response never reaches the user.
  */
 
-/** Схема одного ингредиента, распознанного на фото */
+/** Schema of a single ingredient recognized on a photo */
 export const recognizedItemSchema = z.object({
   name: z.string().min(1).max(120),
   quantity: z.number().positive().max(100_000),
@@ -14,21 +16,21 @@ export const recognizedItemSchema = z.object({
   confidence: z.number().min(0).max(1).default(0.8),
 });
 
-/** Ответ модели на распознавание фото */
+/** Model response for photo recognition */
 export const recognitionSchema = z.object({
   items: z.array(recognizedItemSchema).max(40),
   summary: z.string().max(500).default(''),
 });
 export type RecognitionOutput = z.infer<typeof recognitionSchema>;
 
-/** Ингредиент в сгенерированном рецепте */
+/** Ingredient in a generated recipe */
 export const generatedIngredientSchema = z.object({
   name: z.string().min(1).max(120),
   quantity: z.number().positive().max(100_000),
   unit: z.enum(['g', 'ml']),
 });
 
-/** Сгенерированный рецепт — валидируется целиком */
+/** Generated recipe — validated as a whole */
 export const generatedRecipeSchema = z.object({
   title: z.string().min(3).max(200),
   description: z.string().min(3).max(600),
@@ -51,13 +53,13 @@ export const generatedRecipesSchema = z.object({
 });
 export type GeneratedRecipesOutput = z.infer<typeof generatedRecipesSchema>;
 
-/** Подсказка блюда в ответе чата */
+/** Dish suggestion in a chat response */
 export const chatSuggestionSchema = z.object({
   title: z.string().min(1).max(200),
   reason: z.string().max(300).default(''),
 });
 
-/** Ответ чата: текст + до 3 подсказок блюд */
+/** Chat response: text + up to 3 dish suggestions */
 export const chatSchema = z.object({
   answer: z.string().min(1).max(2000),
   suggestions: z.array(chatSuggestionSchema).max(3).default([]),

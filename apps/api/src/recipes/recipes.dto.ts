@@ -1,3 +1,5 @@
+// DTOs for the recipes module: recipe suggestion request.
+
 import {
   IsArray,
   IsIn,
@@ -6,7 +8,7 @@ import {
   MaxLength,
 } from 'class-validator';
 
-/** POST /recipes/suggest — генерация рецептов из инвентаря */
+/** POST /recipes/suggest — generate recipes from the user's inventory */
 export class SuggestRecipesDto {
   @IsOptional()
   @IsString()
@@ -29,7 +31,7 @@ export class SuggestRecipesDto {
   @IsIn(['lose_weight', 'maintain', 'gain_weight', 'none'])
   diet?: 'lose_weight' | 'maintain' | 'gain_weight' | 'none';
 
-  /** Язык ответа. По умолчанию — английский. */
+  /** Response language; defaults to English. */
   @IsOptional()
   @IsIn(['en', 'de'])
   locale?: 'en' | 'de';

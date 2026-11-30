@@ -1,3 +1,4 @@
+// API repository: high-level wrapper around SuppercookApi with error mapping.
 import 'dart:typed_data';
 
 import 'package:flutter/widgets.dart';
@@ -37,7 +38,7 @@ class ApiRepository {
     }
   }
 
-  /// Вопрос к AI-ассистенту с контекстом инвентаря (счёт на сервере).
+  /// Ask the AI assistant; the server supplies the inventory context.
   Future<ApiChatReply> askChat({
     required String message,
     required String locale,
@@ -169,8 +170,8 @@ class ApiRepository {
   Future<void> clearCheckedShopping() => _api.clearCheckedShopping();
 
   // ---------------------------------------------------------------------------
-  // Weekly planner — план хранит полные снимки рецептов, чтобы восстановиться
-  // после рестарта без каталога.
+  // Weekly planner — stores full recipe snapshots so plans restore after
+  // a restart without the catalog.
   // ---------------------------------------------------------------------------
 
   Future<List<PlannedMealSlot>> fetchPlanner(String week) async {
@@ -222,7 +223,7 @@ class ApiRepository {
     await _api.clearPlannerMeal(week: week, day: day, slot: slot);
   }
 
-  /// Серверная генерация сбалансированной недели из пула рецептов.
+  /// Server-side generation of a balanced week from a recipe pool.
   Future<List<PlannedMealSlot>> generateWeekPlan(
     String week,
     List<Recipe> pool,
@@ -251,7 +252,7 @@ class ApiRepository {
   // Saved recipes (favorites) + cooked history
   // ---------------------------------------------------------------------------
 
-  /// Избранное пользователя: recipeId → полный снимок Recipe.
+  /// User favorites: recipeId → full Recipe snapshot.
   Future<Map<String, Recipe>> fetchSavedRecipes() async {
     try {
       final items = await _api.fetchSavedRecipes();
@@ -282,7 +283,7 @@ class ApiRepository {
     await _api.markCooked(recipeId: recipeId, title: title);
   }
 
-  /// Сколько приготовлений записано на сервере (для сверки счётчика).
+  /// Cooked count recorded on the server (for counter reconciliation).
   Future<int> fetchCookedCount() async {
     try {
       final history = await _api.fetchCookedHistory();
@@ -292,7 +293,7 @@ class ApiRepository {
     }
   }
 
-  /// История приготовлений (свежие первыми).
+  /// Cooking history (newest first).
   Future<List<CookedEntry>> fetchCookedHistory() async {
     try {
       final history = await _api.fetchCookedHistory();
@@ -342,8 +343,8 @@ class ApiRepository {
     };
   }
 
-  /// Сервер контентно локализует EN/DE. Остальные языки клиента получают
-  /// английский контент, пока сервер не выучит новые локали.
+  /// The server localizes content for EN/DE only; other client languages
+  /// get English until the server learns the new locales.
   static String serverLocale(String languageCode) =>
       (languageCode == 'de') ? 'de' : 'en';
 }

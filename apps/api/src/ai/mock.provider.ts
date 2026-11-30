@@ -1,3 +1,5 @@
+// AI layer: mock provider — deterministic responses without an API key.
+
 import { Injectable } from '@nestjs/common';
 import { Locale } from '../common/domain.types';
 import {
@@ -31,15 +33,15 @@ interface MockRecipe {
 }
 
 /**
- * Mock-провайдер: работает без API-ключа.
+ * Mock provider: works without an API key.
  *
- * Зачем нужен:
- * 1. Разработка и тесты без трат на OpenAI.
- * 2. Демо/презентация — приложение всегда отвечает.
- * 3. Fallback, если реальный провайдер упал.
+ * Why it exists:
+ * 1. Development and tests without OpenAI costs.
+ * 2. Demo/presentation — the app always answers.
+ * 3. Fallback when the real provider fails.
  *
- * Логика генерации — детерминированная: подбираем рецепты
- * по совпадению ингредиентов с инвентарём. Контент полностью EN/DE.
+ * Generation logic is deterministic: recipes are matched by ingredient
+ * overlap with the inventory. Content is fully EN/DE.
  */
 @Injectable()
 export class MockAiProvider implements AiProvider {
@@ -50,7 +52,7 @@ export class MockAiProvider implements AiProvider {
     _mimeType: string,
     locale: Locale,
   ): Promise<AiResult<RecognitionOutput>> {
-    // Имитация задержки реальной сети
+    // Simulate real network latency
     await this.delay(400);
 
     if (locale === 'de') {
@@ -95,7 +97,7 @@ export class MockAiProvider implements AiProvider {
     );
     const request = (input.request ?? '').toLowerCase();
 
-    // Простой подбор: считаем, сколько ключевых ингредиентов совпало
+    // Simple matching: count how many key ingredients overlap
     const scored = MOCK_RECIPES.map((recipe) => ({
       recipe,
       score: recipe.keyIngredients[locale].filter((key) =>
@@ -140,14 +142,14 @@ export class MockAiProvider implements AiProvider {
     return new Promise((resolve) => setTimeout(resolve, ms));
   }
 
-  /** Шаблонный ответ чата: честно считает инвентарь и предлагает блюда. */
+  /** Template chat answer: honestly reports the inventory and suggests dishes. */
   async chat(input: ChatInput): Promise<AiResult<ChatOutput>> {
     await this.delay(700);
     const locale = input.context.locale;
     const have = input.inventory;
     const haveNames = have.map((item) => item.name.toLowerCase());
 
-    // Подбираем блюда по совпадению ключевых ингредиентов
+    // Match dishes by key ingredient overlap
     const suggestions = MOCK_RECIPES.map((recipe) => {
       const matches = recipe.keyIngredients[locale].filter((key) =>
         haveNames.some((name) => name.includes(key.toLowerCase())),
@@ -183,7 +185,7 @@ export class MockAiProvider implements AiProvider {
   }
 }
 
-/** Мини-база рецептов для mock-режима (EN/DE) */
+/** Mini recipe database for mock mode (EN/DE) */
 const MOCK_RECIPES: MockRecipe[] = [
   {
     keyIngredients: {

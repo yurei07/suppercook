@@ -13,9 +13,9 @@ datasource db {
   url      = env("DATABASE_URL")
 }
 
-// Аккаунт из /auth/register. userId в InventoryItem/ShoppingItem/AiUsage
-// остаётся строкой без FK — так проще с legacy-заголовком x-user-id
-// и тестами; связи ужесточим при переезде на PostgreSQL.
+// Account from /auth/register. userId in InventoryItem/ShoppingItem/AiUsage
+// stays a plain string without FK — simpler with the legacy x-user-id header
+// and tests; relations will be tightened when moving to PostgreSQL.
 model User {
   id            String   @id
   email         String   @unique
@@ -24,7 +24,7 @@ model User {
   createdAt     DateTime @default(now())
 }
 
-// Код подтверждения почты (6 цифр). Храним sha256-хэш, живёт 24 часа.
+// Email verification code (6 digits); stored as a sha256 hash, lives 24 hours.
 model VerificationCode {
   id        String   @id
   userId    String
@@ -61,8 +61,8 @@ model ShoppingItem {
   @@index([userId])
 }
 
-// Счётчик AI-генераций на пользователя за день (ключ userId + YYYY-MM-DD UTC).
-// Дневной лимит задаётся AI_DAILY_LIMIT, см. src/ai/quota.service.ts.
+// Per-user daily AI generation counter (key: userId + YYYY-MM-DD UTC).
+// The daily limit is set by AI_DAILY_LIMIT, see src/ai/quota.service.ts.
 model AiUsage {
   id     String @id
   userId String
@@ -73,10 +73,10 @@ model AiUsage {
   @@unique([userId, day])
 }
 
-// Приём пищи в недельном плане. week — ISO-дата понедельника (YYYY-MM-DD),
-// day 0..6 (пн..вс), slot — breakfast|lunch|dinner. recipeJson — полный
-// снимок рецепта с клиента: план должен рендериться и после рестарта,
-// даже если сам рецепт сгенерирован одноразово и нигде не сохранён.
+// Meal in the weekly plan. week — ISO date of the Monday (YYYY-MM-DD),
+// day 0..6 (Mon..Sun), slot — breakfast|lunch|dinner. recipeJson holds the
+// full recipe snapshot from the client: the plan must render after a restart,
+// even if the recipe was generated one-off and saved nowhere else.
 model PlannedMeal {
   id         String @id
   userId     String
@@ -90,8 +90,8 @@ model PlannedMeal {
   @@index([userId, week])
 }
 
-// Сохранённый рецепт (избранное). recipeJson — тот же полный снимок
-// с клиента, что и в PlannedMeal: рецепт может существовать только тут.
+// Saved recipe (favorite). recipeJson is the same full client snapshot
+// as in PlannedMeal: the recipe may exist only here.
 model SavedRecipe {
   id         String   @id
   userId     String
@@ -103,7 +103,7 @@ model SavedRecipe {
   @@index([userId])
 }
 
-// История приготовленного: по одной записи на каждое приготовление.
+// Cooked history: one entry per cooking event.
 model CookedEntry {
   id       String   @id
   userId   String

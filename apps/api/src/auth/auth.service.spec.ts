@@ -1,3 +1,5 @@
+// Tests for AuthService: register → verify → login flows.
+
 import { JwtService } from '@nestjs/jwt';
 import {
   BadRequestException,
@@ -16,7 +18,7 @@ import {
 import { AuthService } from './auth.service';
 import { MailerService } from './mailer.service';
 
-/** Пойманный Mailer: письмо не отправляем, но код знаем. */
+/** Capturing mailer: no email is sent, but the code is known. */
 class CapturingMailer {
   sent: Array<{ to: string; code: string }> = [];
 
@@ -25,7 +27,7 @@ class CapturingMailer {
   }
 }
 
-/** Тесты аутентификации: регистрация → подтверждение → логин. */
+/** Auth tests: register → verify → login. */
 describe('AuthService', () => {
   let prisma: PrismaService;
   let service: AuthService;
@@ -63,7 +65,7 @@ describe('AuthService', () => {
   });
 
   describe('register', () => {
-    it('создаёт неподтверждённый аккаунт и шлёт 6-значный код', async () => {
+    it('creates an unverified account and sends a 6-digit code', async () => {
       const res = await service.register({
         email: 'Cook@Example.com',
         password: 'super-secret-1',
@@ -82,14 +84,14 @@ describe('AuthService', () => {
       expect(mailer.sent).toHaveLength(1);
       expect(mailer.sent[0].to).toBe('cook@example.com');
       expect(lastCode()).toMatch(/^\d{6}$/);
-      // В базе лежит хэш кода, не сам код
+      // The code hash is stored in the DB, not the code itself
       const stored = await prisma.verificationCode.findFirst();
       expect(stored!.codeHash).toBe(
         createHash('sha256').update(lastCode()).digest('hex'),
       );
     });
 
-    it('отклоняет повторную регистрацию того же email (409)', async () => {
+    it('rejects duplicate registration of the same email (409)', async () => {
       await service.register({ email: 'dup@test.io', password: 'password-1' });
       await expect(
         service.register({ email: 'dup@test.io', password: 'password-2' }),
@@ -98,7 +100,7 @@ describe('AuthService', () => {
   });
 
   describe('verify', () => {
-    it('верным кодом активирует аккаунт и выдаёт JWT', async () => {
+    it('activates the account with a correct code and issues a JWT', async () => {
       await service.register({ email: 'verify@test.io', password: 'password-1' });
       const code = lastCode();
 
@@ -112,7 +114,7 @@ describe('AuthService', () => {
       expect(dbUser!.emailVerified).toBe(true);
     });
 
-    it('неверным кодом — 401, аккаунт не активен', async () => {
+    it('wrong code → 401, account stays inactive', async () => {
       await service.register({ email: 'badcode@test.io', password: 'password-1' });
       await expect(
         service.verify('badcode@test.io', '000000'),
@@ -123,17 +125,17 @@ describe('AuthService', () => {
       expect(dbUser!.emailVerified).toBe(false);
     });
 
-    it('повторно использованный код не работает', async () => {
+    it('a reused code no longer works', async () => {
       await service.register({ email: 'once@test.io', password: 'password-1' });
       const code = lastCode();
       await service.verify('once@test.io', code);
-      // Второй verify уже не выдаёт токен (аккаунт подтверждён — нужен login)
+      // The second verify no longer issues a token (account verified — login required)
       await expect(service.verify('once@test.io', code)).rejects.toThrow(
         BadRequestException,
       );
     });
 
-    it('коды старше 24 часов не принимаются', async () => {
+    it('codes older than 24 hours are rejected', async () => {
       await service.register({ email: 'expired@test.io', password: 'password-1' });
       await prisma.verificationCode.updateMany({
         data: { expiresAt: new Date(Date.now() - 1000) },
@@ -145,7 +147,7 @@ describe('AuthService', () => {
   });
 
   describe('resend', () => {
-    it('присылает новый код, старый перестаёт действовать', async () => {
+    it('sends a new code and invalidates the old one', async () => {
       await service.register({ email: 'resend@test.io', password: 'password-1' });
       const firstCode = lastCode();
 
@@ -159,14 +161,14 @@ describe('AuthService', () => {
       await expect(service.verify('resend@test.io', secondCode)).resolves.toBeDefined();
     });
 
-    it('не раскрывает, зарегистрирован ли адрес', async () => {
+    it('does not reveal whether the address is registered', async () => {
       await expect(service.resend('ghost@test.io')).resolves.toEqual({ sent: true });
       expect(mailer.sent).toHaveLength(0);
     });
   });
 
   describe('login', () => {
-    it('не пускает неподтверждённый аккаунт (403)', async () => {
+    it('blocks unverified accounts (403)', async () => {
       await service.register({ email: 'unverified@test.io', password: 'password-1' });
       const err = await service
         .login({ email: 'unverified@test.io', password: 'password-1' })
@@ -175,7 +177,7 @@ describe('AuthService', () => {
       expect(err.message).toBe('EMAIL_NOT_VERIFIED');
     });
 
-    it('пускает с верным паролем после подтверждения', async () => {
+    it('allows login with a correct password after verification', async () => {
       await service.register({ email: 'login@test.io', password: 'password-1' });
       await service.verify('login@test.io', lastCode());
       const res = await service.login({
@@ -186,7 +188,7 @@ describe('AuthService', () => {
       expect(payload.sub).toBe(res.user.id);
     });
 
-    it('отклоняет неверный пароль (401)', async () => {
+    it('rejects a wrong password (401)', async () => {
       await service.register({ email: 'wrongpw@test.io', password: 'password-1' });
       await service.verify('wrongpw@test.io', lastCode());
       await expect(
@@ -196,7 +198,7 @@ describe('AuthService', () => {
   });
 
   describe('me', () => {
-    it('возвращает профиль с флагом подтверждения', async () => {
+    it('returns the profile with the verification flag', async () => {
       await service.register({ email: 'me@test.io', password: 'password-1' });
       const res = await service.verify('me@test.io', lastCode());
       await expect(service.me(res.user.id)).resolves.toEqual({

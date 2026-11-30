@@ -1,3 +1,4 @@
+// Pantry screen: card grid with emoji, quantity editing, API sync.
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -57,7 +58,7 @@ class PantryScreen extends ConsumerWidget {
                 const SizedBox(height: AppSpacing.lg),
                 Row(
                   children: [
-                    // Живой предпросмотр эмодзи — карточка оживает сразу.
+                    // Live emoji preview — the card comes alive right away.
                     Container(
                       width: 56,
                       height: 56,
@@ -173,7 +174,7 @@ class PantryScreen extends ConsumerWidget {
     final l10n = context.l10n;
     final items = ref.watch(pantryProvider);
     final desktop = context.isDesktopLayout;
-    // Live API режим: подтягиваем инвентарь сервера в кладовку.
+    // Live API mode: pull the server inventory into the pantry.
     ref.watch(pantrySyncProvider);
 
     final grouped = <IngredientCategory, List<Ingredient>>{};
@@ -228,7 +229,7 @@ class PantryScreen extends ConsumerWidget {
                           ],
                         ),
                         const SizedBox(height: AppSpacing.md),
-                        // Скан-кнопка — отдельная широкая кнопка без переполнения.
+                        // Scan button as its own wide button to avoid overflow.
                         AppGhostButton(
                           label: l10n.emptyPantryCta,
                           icon: Icons.camera_alt_outlined,
@@ -279,8 +280,8 @@ class PantryScreen extends ConsumerWidget {
   }
 }
 
-/// Карточка продукта: крупный эмодзи, название, количество.
-/// Тап — редактировать (количество/единицы), крестик — удалить.
+/// Product card: large emoji, name, quantity. Tap to edit
+/// (quantity/units), close icon to delete.
 class _PantryCard extends StatelessWidget {
   final Ingredient ingredient;
   final VoidCallback onEdit;

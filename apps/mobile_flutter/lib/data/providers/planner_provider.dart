@@ -1,3 +1,4 @@
+// Weekly planner state with local persistence and server sync.
 import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -9,8 +10,8 @@ import 'api_providers.dart';
 import 'data_source_provider.dart';
 import 'recipe_provider.dart';
 
-/// ISO-дата понедельника текущей недели — единая точка отсчёта для
-/// локального хранения и API.
+/// ISO date of the current week's Monday — a single reference point for
+/// local storage and the API.
 DateTime currentWeekStart() {
   final now = DateTime.now();
   return DateTime(
@@ -73,7 +74,7 @@ class PlannerNotifier
     _pushSlot(day, meal, recipeId);
   }
 
-  /// Сервер прислал план (Live API режим) — применяем без обратного пуша.
+  /// Server sent a plan (Live API mode) — apply it without pushing back.
   void loadFromServer(Map<int, Map<String, String>> plan) {
     state = {
       for (final entry in plan.entries)
@@ -110,8 +111,8 @@ class PlannerNotifier
   }
 
   // ---------------------------------------------------------------------------
-  // Push в Live API режиме. Ошибки глотаем сознательно: план остаётся
-  // локальным и синкается при следующей удачной попытке.
+  // Push in Live API mode. Errors are swallowed deliberately: the plan stays
+  // local and syncs on the next successful attempt.
   // ---------------------------------------------------------------------------
 
   bool get _live => ref.read(dataSourceProvider) == DataSource.api;
@@ -157,13 +158,13 @@ class PlannerNotifier
     try {
       await action();
     } catch (_) {
-      // Офлайн — план уже сохранён локально.
+      // Offline — the plan is already saved locally.
     }
   }
 }
 
-/// Тянет план с сервера в Live API режиме и восстанавливает снимки рецептов
-/// в кэш, чтобы карточки и детали открывались после рестарта.
+/// Pulls the plan from the server in Live API mode and restores recipe
+/// snapshots into the cache so cards and details open after a restart.
 final plannerSyncProvider = FutureProvider<List<PlannedMealSlot>>((ref) async {
   final source = ref.watch(dataSourceProvider);
   if (source == DataSource.demo) return const [];

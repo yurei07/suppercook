@@ -1,3 +1,5 @@
+// Favorites and cooked history tests.
+
 import { BadRequestException, NotFoundException } from '@nestjs/common';
 import { PrismaService } from '../prisma/prisma.service';
 import {
@@ -7,7 +9,6 @@ import {
 } from '../testing/test-db';
 import { SavedRecipesService } from './saved.service';
 
-/** Тесты избранного и истории приготовленного. */
 describe('SavedRecipesService', () => {
   let prisma: PrismaService;
   let service: SavedRecipesService;
@@ -33,8 +34,8 @@ describe('SavedRecipesService', () => {
     await prisma.savedRecipe.deleteMany();
   });
 
-  describe('избранное', () => {
-    it('сохраняет рецепт со снимком и отдаёт список', async () => {
+  describe('favorites', () => {
+    it('saves a recipe with a snapshot and returns the list', async () => {
       await service.save(userId, recipeDto('omelette'));
       const saved = await service.listSaved(userId);
       expect(saved).toHaveLength(1);
@@ -42,7 +43,7 @@ describe('SavedRecipesService', () => {
       expect(saved[0].recipe).toMatchObject({ title: 'Recipe omelette' });
     });
 
-    it('повторное сохранение обновляет снимок, а не дублирует', async () => {
+    it('re-saving updates the snapshot instead of duplicating', async () => {
       await service.save(userId, recipeDto('omelette'));
       await service.save(userId, {
         recipe: { id: 'omelette', title: 'Omelette v2' },
@@ -52,13 +53,13 @@ describe('SavedRecipesService', () => {
       expect(saved[0].recipe['title']).toBe('Omelette v2');
     });
 
-    it('isSaved различает сохранённое и нет', async () => {
+    it('isSaved distinguishes saved from unsaved', async () => {
       await service.save(userId, recipeDto('omelette'));
       await expect(service.isSaved(userId, 'omelette')).resolves.toBe(true);
       await expect(service.isSaved(userId, 'pizza')).resolves.toBe(false);
     });
 
-    it('unsave убирает рецепт, повторное — 404', async () => {
+    it('unsave removes a recipe; repeating it gives 404', async () => {
       await service.save(userId, recipeDto('omelette'));
       await service.unsave(userId, 'omelette');
       await expect(service.isSaved(userId, 'omelette')).resolves.toBe(false);
@@ -67,7 +68,7 @@ describe('SavedRecipesService', () => {
       );
     });
 
-    it('сохранение без id или title отклоняется', async () => {
+    it('saving without id or title is rejected', async () => {
       await expect(service.save(userId, { recipe: { title: 'no id' } })).rejects.toThrow(
         BadRequestException,
       );
@@ -76,15 +77,15 @@ describe('SavedRecipesService', () => {
       );
     });
 
-    it('избранное пользователей изолировано', async () => {
+    it('favorites of different users are isolated', async () => {
       await service.save(userId, recipeDto('omelette'));
       const other = await service.listSaved('someone-else');
       expect(other).toEqual([]);
     });
   });
 
-  describe('история приготовленного', () => {
-    it('записывает приготовления, свежие первыми', async () => {
+  describe('cooked history', () => {
+    it('records cooking events, newest first', async () => {
       await service.markCooked(userId, { recipeId: 'soup', title: 'Soup' });
       await service.markCooked(userId, { recipeId: 'pasta', title: 'Pasta' });
 
@@ -96,7 +97,7 @@ describe('SavedRecipesService', () => {
       expect(history.map((entry) => entry.recipeId)).toEqual(['pasta', 'soup']);
     });
 
-    it('пустой recipeId отклоняется', async () => {
+    it('empty recipeId is rejected', async () => {
       await expect(
         service.markCooked(userId, { recipeId: '', title: 'x' }),
       ).rejects.toThrow(BadRequestException);

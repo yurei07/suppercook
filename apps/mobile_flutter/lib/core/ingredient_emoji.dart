@@ -1,7 +1,8 @@
+// Ingredient name → emoji lookup for pantry cards (EN/DE/RU/ES/FR keywords).
 import '../data/models/ingredient.dart';
 
-/// Ключевые слова (EN/DE/RU/ES/FR) → эмодзи. Порядок важен:
-/// частные случаи (сливочное масло, лосось) раньше общих (масло, рыба).
+/// Keywords (EN/DE/RU/ES/FR) → emoji. Order matters: specific cases
+/// (butter, salmon) must come before generic ones (fat, fish).
 const _emojiTable = <String, List<String>>{
   '🥚': ['egg', 'ei', 'oeuf', 'œuf', 'huevo', 'яйц'],
   '🥛': ['milk', 'milch', 'lait', 'leche', 'молок', 'cream', 'sahne', 'crema', 'сливк'],
@@ -75,7 +76,7 @@ String ingredientEmojiByName(String name) {
 }
 
 extension IngredientEmoji on Ingredient {
-  /// Эмодзи по названию (учитываем EN и DE варианты).
+  /// Emoji for a name (checks EN and DE variants).
   String get emoji =>
       ingredientEmojiByName('${name.en} ${name.de}');
 }

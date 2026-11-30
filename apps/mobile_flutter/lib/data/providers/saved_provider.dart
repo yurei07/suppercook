@@ -1,3 +1,4 @@
+// Saved (favorite) recipes state with local persistence and server sync.
 import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -8,8 +9,8 @@ import 'api_providers.dart';
 import 'data_source_provider.dart';
 import 'recipe_provider.dart';
 
-/// Избранные рецепты: recipeId → снимок. Локально всегда, в Live API режиме
-/// дублируется на сервер (там рецепт хранится целиком и переживает рестарт).
+/// Saved recipes: recipeId → snapshot. Always local; in Live API mode also
+/// mirrored to the server (the full recipe survives restarts there).
 final savedRecipesProvider =
     NotifierProvider<SavedRecipesNotifier, Map<String, Recipe>>(
       SavedRecipesNotifier.new,
@@ -51,8 +52,8 @@ class SavedRecipesNotifier extends Notifier<Map<String, Recipe>> {
     }
   }
 
-  /// Сервер прислал избранное (Live API режим) — добавляем локально
-  /// недостающее, свои правки не затираем.
+  /// Server sent favorites (Live API mode) — add locally missing ones,
+  /// keep our own edits.
   void mergeFromServer(Map<String, Recipe> recipes) {
     final merged = {...state};
     var changed = false;
@@ -73,13 +74,13 @@ class SavedRecipesNotifier extends Notifier<Map<String, Recipe>> {
     try {
       await action();
     } catch (_) {
-      // Офлайн — избранное уже сохранено локально.
+      // Offline — favorites are already saved locally.
     }
   }
 }
 
-/// Тянет избранное с сервера и восстанавливает снимки в кэш рецептов,
-/// чтобы карточки открывались после рестарта.
+/// Pulls favorites from the server and restores snapshots into the recipe
+/// cache so cards open after a restart.
 final savedSyncProvider = FutureProvider<int>((ref) async {
   final source = ref.watch(dataSourceProvider);
   if (source == DataSource.demo) return 0;

@@ -1,3 +1,4 @@
+// User profile preferences for recipe generation and AI hints.
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/app_providers.dart';
@@ -9,13 +10,13 @@ class UserProfile {
   final List<String> allergies;
   final String goal;
   final int calorieTarget;
-  /// Опыт на кухне: beginner | intermediate | advanced
+  /// Kitchen skill: beginner | intermediate | advanced
   final String skill;
-  /// На скольких человек готовим (порции)
+  /// How many people we cook for (servings)
   final int household;
-  /// Нелюбимые продукты (не предлагать)
+  /// Disliked ingredients (never suggest)
   final List<String> dislikes;
-  /// Любимые кухни
+  /// Favorite cuisines
   final List<String> cuisines;
 
   const UserProfile({
@@ -30,7 +31,7 @@ class UserProfile {
     this.cuisines = const [],
   });
 
-  /// Дополнительные предпочтения для AI-подбора (человекочитаемо).
+  /// Extra preferences for AI recipe matching (human-readable).
   List<String> preferenceHints() => [
     if (skill != 'intermediate') 'Cooking skill: $skill',
     'Cooks for $household people',

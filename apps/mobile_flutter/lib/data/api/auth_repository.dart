@@ -1,9 +1,10 @@
+// Auth API: register, login and email verification with error mapping.
 import 'package:dio/dio.dart';
 
 import 'api_config.dart';
 import 'api_models.dart';
 
-/// Почему вход/регистрация не сработали — маппится на локализованный текст в UI.
+/// Why auth failed — mapped to localized text in the UI.
 enum AuthError { invalidCredentials, emailTaken, network, notVerified, other }
 
 class AuthException implements Exception {
@@ -16,9 +17,9 @@ class AuthException implements Exception {
   String toString() => 'AuthException($kind, $message)';
 }
 
-/// Регистрация и вход. Намеренно не зависит от dioProvider:
-/// тот подставляет Bearer-токен из authProvider, а authProvider
-/// вызывает этот репозиторий — свой Dio разрывает цикл.
+/// Registration and login. Deliberately independent of dioProvider:
+/// that one injects the Bearer token from authProvider, which in turn
+/// uses this repository — its own Dio breaks the cycle.
 class AuthRepository {
   AuthRepository({Dio? dio}) : _dio = dio ?? _buildDio();
 
@@ -31,14 +32,14 @@ class AuthRepository {
         connectTimeout: const Duration(seconds: 8),
         receiveTimeout: const Duration(seconds: 30),
         headers: {'Accept': 'application/json'},
-        // Ошибки 401/409 разбираем сами — DioException с response нужен.
+        // Parse 401/409 ourselves — we need DioException with a response.
         validateStatus: (status) => status != null && status < 500,
       ),
     );
     return dio;
   }
 
-  /// Регистрация: токен НЕ выдаётся — сначала код из письма (/auth/verify).
+  /// Register: no token is issued yet — first confirm via /auth/verify.
   Future<void> register({
     required String email,
     required String password,
@@ -68,7 +69,7 @@ class AuthRepository {
     }
   }
 
-  /// Подтверждение почты кодом из письма. Успех → готовая сессия.
+  /// Verify the email with the code from the letter. Success → session.
   Future<ApiAuthSession> verify({
     required String email,
     required String code,

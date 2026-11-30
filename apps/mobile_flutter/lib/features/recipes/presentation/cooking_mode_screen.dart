@@ -1,3 +1,4 @@
+// Cooking mode: step-by-step walkthrough with timers and wakelock.
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -36,7 +37,7 @@ class _CookingModeScreenState extends ConsumerState<CookingModeScreen> {
   @override
   void initState() {
     super.initState();
-    // Руки в тесте — экран гаснет сам. Во время готовки — не гаснет.
+    // Keep the screen awake while cooking; it may dim otherwise.
     WakelockPlus.enable();
   }
 
@@ -202,7 +203,7 @@ class _CookingModeScreenState extends ConsumerState<CookingModeScreen> {
                   ),
                 ),
               ),
-              // Под рукой: что нужно для этого рецепта — всегда видно.
+              // Ingredients for this recipe stay visible at hand.
               SizedBox(
                 height: 44,
                 child: ListView(

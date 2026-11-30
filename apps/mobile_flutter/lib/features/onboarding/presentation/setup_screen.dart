@@ -1,3 +1,4 @@
+// Onboarding setup: profile preferences saved to shared preferences.
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -35,7 +36,7 @@ class _SetupScreenState extends ConsumerState<SetupScreen> {
   void initState() {
     super.initState();
     final prefs = ref.read(sharedPreferencesProvider);
-    // Поле пустое — не заставляем стирать чужое имя.
+    // Field empty — don't force erasing an existing name.
     _nameController = TextEditingController(
       text: readUserName(prefs) ?? '',
     );
@@ -56,7 +57,7 @@ class _SetupScreenState extends ConsumerState<SetupScreen> {
 
   Future<void> _finish() async {
     final prefs = ref.read(sharedPreferencesProvider);
-    // Имя необязательно: пусто → обращаемся «шеф».
+    // Name is optional: empty → greet as "chef".
     final name = _nameController.text.trim();
     final dislikes = _dislikesController.text
         .split(',')

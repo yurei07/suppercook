@@ -1,8 +1,10 @@
+// AI layer: daily per-user generation quota backed by the AiUsage table.
+
 import { HttpException, Injectable } from '@nestjs/common';
 import { randomUUID } from 'node:crypto';
 import { PrismaService } from '../prisma/prisma.service';
 
-/** Дневной лимит AI-генераций на пользователя (freemium-заготовка). */
+/** Daily AI generation limit per user (freemium stub). */
 const DEFAULT_DAILY_LIMIT = 20;
 
 function todayUtc(): string {
@@ -10,10 +12,10 @@ function todayUtc(): string {
 }
 
 /**
- * Учитывает AI-вызовы в таблице AiUsage (userId + день UTC):
- * количество запросов и суммарные токены (себестоимость).
- * Превышение лимита → 429. Гонка двух параллельных запросов может
- * дать оверсчёт на ±1 — для MVP это приемлемо.
+ * Tracks AI calls in the AiUsage table (userId + UTC day):
+ * request count and total tokens (cost).
+ * Exceeding the limit → 429. A race between two parallel requests may
+ * overcount by ±1 — acceptable for an MVP.
  */
 @Injectable()
 export class QuotaService {
@@ -27,7 +29,7 @@ export class QuotaService {
     return this.limit;
   }
 
-  /** Бросает 429, если дневной лимит исчерпан. Ничего не списывает. */
+  /** Throws 429 if the daily limit is exhausted. Consumes nothing. */
   async assertWithinLimit(userId: string): Promise<void> {
     if (!Number.isFinite(this.limit) || this.limit <= 0) {
       throw new HttpException('Daily AI limit reached', 429);
@@ -40,7 +42,7 @@ export class QuotaService {
     }
   }
 
-  /** Списывает одну генерацию и накопленные токены. */
+  /** Records one generation and the accumulated tokens. */
   async recordUsage(userId: string, tokensUsed: number): Promise<void> {
     const day = todayUtc();
     const tokens = Number.isFinite(tokensUsed) ? Math.max(0, Math.round(tokensUsed)) : 0;
@@ -58,7 +60,7 @@ export class QuotaService {
     });
   }
 
-  /** Совместимо со старым поведением: проверить лимит и списать одну генерацию. */
+  /** Compatible with the old behavior: check the limit and consume one generation. */
   async consume(userId: string, tokensUsed = 0): Promise<void> {
     await this.assertWithinLimit(userId);
     await this.recordUsage(userId, tokensUsed);
