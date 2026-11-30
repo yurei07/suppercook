@@ -1,7 +1,16 @@
 import { Injectable } from '@nestjs/common';
 import { Locale } from '../common/domain.types';
-import { AiProvider, AiResult, RecipeGenerationInput } from './ai-provider.interface';
-import { GeneratedRecipesOutput, RecognitionOutput } from './schemas';
+import {
+  AiProvider,
+  AiResult,
+  ChatInput,
+  RecipeGenerationInput,
+} from './ai-provider.interface';
+import {
+  GeneratedRecipesOutput,
+  RecognitionOutput,
+  ChatOutput,
+} from './schemas';
 
 interface Localized {
   en: string;
@@ -129,6 +138,48 @@ export class MockAiProvider implements AiProvider {
 
   private delay(ms: number): Promise<void> {
     return new Promise((resolve) => setTimeout(resolve, ms));
+  }
+
+  /** Шаблонный ответ чата: честно считает инвентарь и предлагает блюда. */
+  async chat(input: ChatInput): Promise<AiResult<ChatOutput>> {
+    await this.delay(700);
+    const locale = input.context.locale;
+    const have = input.inventory;
+    const haveNames = have.map((item) => item.name.toLowerCase());
+
+    // Подбираем блюда по совпадению ключевых ингредиентов
+    const suggestions = MOCK_RECIPES.map((recipe) => {
+      const matches = recipe.keyIngredients[locale].filter((key) =>
+        haveNames.some((name) => name.includes(key.toLowerCase())),
+      );
+      return { recipe, matches };
+    })
+      .filter((entry) => entry.matches.length > 0)
+      .sort((a, b) => b.matches.length - a.matches.length)
+      .slice(0, 3)
+      .map((entry) => ({
+        title: entry.recipe.title[locale],
+        reason: locale === 'de'
+          ? `Passt zu deinem Vorrat: ${entry.matches.join(', ')}`
+          : `Fits your pantry: ${entry.matches.join(', ')}`,
+      }));
+
+    const inventoryLine = have.length
+      ? have.map((item) => item.name).join(', ')
+      : locale === 'de'
+        ? 'dein Vorrat ist fast leer'
+        : 'your pantry is almost empty';
+
+    const answer =
+      suggestions.length > 0
+        ? locale === 'de'
+          ? `In deinem Vorrat: ${inventoryLine}. Ich würde damit ${suggestions[0].title} machen — ${suggestions[0].reason.toLowerCase()}.`
+          : `Your pantry: ${inventoryLine}. I'd make ${suggestions[0].title} with it — ${suggestions[0].reason.toLowerCase()}.`
+        : locale === 'de'
+          ? `In deinem Vorrat: ${inventoryLine}. Frag mich, was kochen, ersetzen oder einkaufen — ich helfe dir.`
+          : `Your pantry: ${inventoryLine}. Ask me what to cook, replace or buy — I'll help.`;
+
+    return { data: { answer, suggestions }, tokensUsed: 0 };
   }
 }
 

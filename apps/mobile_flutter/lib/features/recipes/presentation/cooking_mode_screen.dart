@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:wakelock_plus/wakelock_plus.dart';
 
 import '../../../app/theme/app_colors.dart';
 import '../../../app/theme/app_spacing.dart';
@@ -32,8 +33,16 @@ class _CookingModeScreenState extends ConsumerState<CookingModeScreen> {
   bool _running = false;
 
   @override
+  void initState() {
+    super.initState();
+    // Руки в тесте — экран гаснет сам. Во время готовки — не гаснет.
+    WakelockPlus.enable();
+  }
+
+  @override
   void dispose() {
     _timer?.cancel();
+    WakelockPlus.disable();
     super.dispose();
   }
 

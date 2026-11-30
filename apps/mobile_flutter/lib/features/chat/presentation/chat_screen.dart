@@ -6,7 +6,13 @@ import '../../../app/theme/app_colors.dart';
 import '../../../app/theme/app_spacing.dart';
 import '../../../app/theme/app_typography.dart';
 import '../../../core/extensions.dart';
+import '../../../data/api/api_models.dart';
+import '../../../data/api/api_repository.dart';
+import '../../../data/providers/api_providers.dart';
+import '../../../data/providers/data_source_provider.dart';
 import '../../../data/providers/recipe_provider.dart';
+import '../../../data/providers/user_provider.dart';
+import '../../../l10n/generated/app_localizations.dart';
 import '../../../shared/widgets/app_background.dart';
 import '../../../shared/widgets/app_buttons.dart';
 import '../../../shared/widgets/app_cards.dart';
@@ -22,11 +28,13 @@ class _ChatMessage {
   final String text;
   final bool isUser;
   final String? recipeId;
+  final List<ApiChatSuggestion> suggestions;
 
   const _ChatMessage({
     required this.text,
     required this.isUser,
     this.recipeId,
+    this.suggestions = const [],
   });
 }
 
@@ -77,6 +85,12 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
     });
     WidgetsBinding.instance.addPostFrameCallback((_) => _scrollToEnd());
 
+    // Live API: настоящий вопрос к ассистенту с контекстом инвентаря.
+    if (ref.read(dataSourceProvider) == DataSource.api) {
+      await _sendViaApi(text, l10n);
+      return;
+    }
+    // Демо-режим: локальный шаблонный ответ.
     await Future<void>.delayed(const Duration(milliseconds: 900));
     if (!mounted) return;
 
@@ -104,6 +118,40 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
         ),
       );
     });
+    WidgetsBinding.instance.addPostFrameCallback((_) => _scrollToEnd());
+  }
+
+  Future<void> _sendViaApi(String text, AppLocalizations l10n) async {
+    final locale = Localizations.localeOf(context);
+    final profile = ref.read(userProfileProvider);
+    try {
+      final reply = await ref
+          .read(apiRepositoryProvider)
+          .askChat(
+            message: text,
+            locale: locale.languageCode,
+            allergens: profile.allergies,
+          );
+      if (!mounted) return;
+      setState(() {
+        _typing = false;
+        _messages.add(
+          _ChatMessage(
+            text: reply.answer,
+            isUser: false,
+            suggestions: reply.suggestions
+                .where((s) => s.title.isNotEmpty)
+                .toList(),
+          ),
+        );
+      });
+    } on ApiException {
+      if (!mounted) return;
+      setState(() {
+        _typing = false;
+        _messages.add(_ChatMessage(text: l10n.chatApiError, isUser: false));
+      });
+    }
     WidgetsBinding.instance.addPostFrameCallback((_) => _scrollToEnd());
   }
 
@@ -164,6 +212,9 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
                             message: _messages[index],
                             onOpenRecipe: (id) =>
                                 context.push('/recipe/$id'),
+                            onSuggestionTap: (title) => _send(
+                              context.l10n.chatFollowUp(title),
+                            ),
                           );
                         }
                         final extraIndex = index - _messages.length;
@@ -267,8 +318,13 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
 class _Bubble extends StatelessWidget {
   final _ChatMessage message;
   final void Function(String recipeId) onOpenRecipe;
+  final void Function(String title) onSuggestionTap;
 
-  const _Bubble({required this.message, required this.onOpenRecipe});
+  const _Bubble({
+    required this.message,
+    required this.onOpenRecipe,
+    required this.onSuggestionTap,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -354,6 +410,22 @@ class _Bubble extends StatelessWidget {
                       onPressed: () => onOpenRecipe(message.recipeId!),
                       icon: const Icon(Icons.arrow_forward_rounded, size: 16),
                       label: Text(context.l10n.viewRecipe),
+                    ),
+                  ],
+                  if (message.suggestions.isNotEmpty) ...[
+                    const SizedBox(height: AppSpacing.sm),
+                    Wrap(
+                      spacing: AppSpacing.sm,
+                      runSpacing: AppSpacing.xs,
+                      children: [
+                        for (final suggestion in message.suggestions)
+                          AppPillButton(
+                            label: suggestion.title,
+                            icon: Icons.local_dining_outlined,
+                            onPressed: () =>
+                                onSuggestionTap(suggestion.title),
+                          ),
+                      ],
                     ),
                   ],
                 ],

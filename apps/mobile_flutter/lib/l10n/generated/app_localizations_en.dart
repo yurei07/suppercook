@@ -601,6 +601,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get dataSourceLabel => 'Data source';
 
   @override
+  String get historyTitle => 'Cooking history';
+
+  @override
+  String get historySubtitle => 'Everything you cooked, day by day';
+
+  @override
+  String get historyEmpty =>
+      'Nothing here yet. Finish a recipe in cooking mode and it will show up.';
+
+  @override
   String get dataSourceDemo => 'Demo data';
 
   @override
@@ -760,6 +770,15 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get chatSend => 'Send';
+
+  @override
+  String get chatApiError =>
+      'The assistant is unreachable right now. Check Live API mode in the profile.';
+
+  @override
+  String chatFollowUp(String title) {
+    return 'How do I cook $title?';
+  }
 
   @override
   String get navHome => 'Home';

@@ -347,6 +347,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                         child: _StatCard(
                           value: '$cooked',
                           label: l10n.recipesCooked,
+                          onTap: () => context.push('/history'),
                         ),
                       ),
                       const SizedBox(width: AppSpacing.md),

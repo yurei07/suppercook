@@ -1166,6 +1166,24 @@ abstract class AppLocalizations {
   /// **'Data source'**
   String get dataSourceLabel;
 
+  /// No description provided for @historyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Cooking history'**
+  String get historyTitle;
+
+  /// No description provided for @historySubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Everything you cooked, day by day'**
+  String get historySubtitle;
+
+  /// No description provided for @historyEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing here yet. Finish a recipe in cooking mode and it will show up.'**
+  String get historyEmpty;
+
   /// No description provided for @dataSourceDemo.
   ///
   /// In en, this message translates to:
@@ -1447,6 +1465,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Send'**
   String get chatSend;
+
+  /// No description provided for @chatApiError.
+  ///
+  /// In en, this message translates to:
+  /// **'The assistant is unreachable right now. Check Live API mode in the profile.'**
+  String get chatApiError;
+
+  /// No description provided for @chatFollowUp.
+  ///
+  /// In en, this message translates to:
+  /// **'How do I cook {title}?'**
+  String chatFollowUp(String title);
 
   /// No description provided for @navHome.
   ///

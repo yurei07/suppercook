@@ -1,13 +1,24 @@
 import { Injectable, Logger } from '@nestjs/common';
 import { Locale } from '../common/domain.types';
-import { AiProvider, AiResult, RecipeGenerationInput } from './ai-provider.interface';
+import {
+  AiProvider,
+  AiResult,
+  ChatInput,
+  RecipeGenerationInput,
+} from './ai-provider.interface';
 import {
   GeneratedRecipesOutput,
   RecognitionOutput,
+  ChatOutput,
+  chatSchema,
   generatedRecipesSchema,
   recognitionSchema,
 } from './schemas';
-import { RECIPE_SYSTEM_PROMPT, RECOGNITION_SYSTEM_PROMPT } from './prompts';
+import {
+  CHAT_SYSTEM_PROMPT,
+  RECIPE_SYSTEM_PROMPT,
+  RECOGNITION_SYSTEM_PROMPT,
+} from './prompts';
 
 /**
  * Провайдер на OpenAI API (gpt-4o-mini по умолчанию).
@@ -41,7 +52,7 @@ export class OpenAiProvider implements AiProvider {
     locale: Locale,
   ): Promise<AiResult<RecognitionOutput>> {
     const language = this.languageName(locale);
-    const raw = await this.chat(
+    const raw = await this.requestJson(
       [
         {
           role: 'system',
@@ -84,7 +95,7 @@ export class OpenAiProvider implements AiProvider {
     const requestText = input.request ? `\nДополнительный запрос: ${input.request}` : '';
     const language = this.languageName(input.context.locale);
 
-    return this.chat(
+    return this.requestJson(
       [
         { role: 'system', content: RECIPE_SYSTEM_PROMPT },
         {
@@ -93,6 +104,27 @@ export class OpenAiProvider implements AiProvider {
         },
       ],
       generatedRecipesSchema,
+    );
+  }
+
+  async chat(input: ChatInput): Promise<AiResult<ChatOutput>> {
+    const inventoryText = input.inventory.length
+      ? input.inventory.map((i) => `- ${i.name}: ${i.quantity} ${i.unit}`).join('\n')
+      : '(пусто)';
+    const allergensText = input.context.allergens.length
+      ? `\nАЛЛЕРГИЯ на: ${input.context.allergens.join(', ')} — эти продукты запрещены в советах.`
+      : '';
+    const language = this.languageName(input.context.locale);
+
+    return this.requestJson(
+      [
+        { role: 'system', content: CHAT_SYSTEM_PROMPT },
+        {
+          role: 'user',
+          content: `Инвентарь пользователя:\n${inventoryText}${allergensText}\nЯзык ответа: ${language}.\n\nВопрос пользователя: ${input.message}`,
+        },
+      ],
+      chatSchema,
     );
   }
 
@@ -105,7 +137,7 @@ export class OpenAiProvider implements AiProvider {
    * Невалидный JSON от модели → один повтор, затем ошибка.
    * Возвращает результат + суммарные токены из usage.
    */
-  private async chat<T>(
+  private async requestJson<T>(
     messages: unknown[],
     schema: { parse: (data: unknown) => T },
     isRetry = false,
@@ -129,7 +161,7 @@ export class OpenAiProvider implements AiProvider {
       // Ретраим только временные ошибки
       if ((response.status === 429 || response.status >= 500) && !isRetry) {
         await this.delay(1000);
-        return this.chat(messages, schema, true);
+        return this.requestJson(messages, schema, true);
       }
       throw new Error(`OpenAI ${response.status}: ${body.slice(0, 300)}`);
     }
@@ -149,7 +181,7 @@ export class OpenAiProvider implements AiProvider {
     } catch {
       if (!isRetry) {
         // Один повтор при некорректном JSON
-        return this.chat(messages, schema, true);
+        return this.requestJson(messages, schema, true);
       }
       throw new Error('OpenAI: модель вернула некорректный JSON');
     }

@@ -50,3 +50,16 @@ export const generatedRecipesSchema = z.object({
   recipes: z.array(generatedRecipeSchema).min(1).max(5),
 });
 export type GeneratedRecipesOutput = z.infer<typeof generatedRecipesSchema>;
+
+/** Подсказка блюда в ответе чата */
+export const chatSuggestionSchema = z.object({
+  title: z.string().min(1).max(200),
+  reason: z.string().max(300).default(''),
+});
+
+/** Ответ чата: текст + до 3 подсказок блюд */
+export const chatSchema = z.object({
+  answer: z.string().min(1).max(2000),
+  suggestions: z.array(chatSuggestionSchema).max(3).default([]),
+});
+export type ChatOutput = z.infer<typeof chatSchema>;

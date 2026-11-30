@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/app_providers.dart';
 import '../../core/preferences.dart';
+import '../models/cooked_entry.dart';
 import 'api_providers.dart';
 import 'data_source_provider.dart';
 
@@ -56,4 +57,12 @@ final cookedSyncProvider = FutureProvider<int>((ref) async {
     await ref.read(recipesCookedProvider.notifier).adoptMax(serverCount);
   }
   return serverCount > local ? serverCount : local;
+});
+
+/// История приготовлений по дням. В демо-режиме записей нет —
+/// там есть только счётчик.
+final cookedHistoryProvider = FutureProvider<List<CookedEntry>>((ref) async {
+  final source = ref.watch(dataSourceProvider);
+  if (source == DataSource.demo) return const [];
+  return ref.watch(apiRepositoryProvider).fetchCookedHistory();
 });

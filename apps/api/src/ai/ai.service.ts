@@ -3,11 +3,16 @@ import { Locale } from '../common/domain.types';
 import {
   AiProvider,
   AiResult,
+  ChatInput,
   RecipeGenerationInput,
 } from './ai-provider.interface';
 import { MockAiProvider } from './mock.provider';
 import { OpenAiProvider } from './openai.provider';
-import { GeneratedRecipesOutput, RecognitionOutput } from './schemas';
+import {
+  ChatOutput,
+  GeneratedRecipesOutput,
+  RecognitionOutput,
+} from './schemas';
 
 /**
  * Оркестратор AI-слоя.
@@ -113,6 +118,22 @@ export class AiService {
 
     this.log.log(`generate: ${result.recipes.length} рецептов за ${Date.now() - started}ms, ${tokensUsed} tokens (${this.provider.name})`);
     return { data: result, tokensUsed };
+  }
+
+  /** Чат: ответ на вопрос с контекстом инвентаря. Fallback — mock. */
+  async chat(input: ChatInput): Promise<AiResult<ChatOutput>> {
+    const started = Date.now();
+    try {
+      const { data, tokensUsed } = await this.provider.chat(input);
+      this.log.log(
+        `chat: ${data.answer.length} символов за ${Date.now() - started}ms, ${tokensUsed} tokens (${this.provider.name})`,
+      );
+      return { data, tokensUsed };
+    } catch (error) {
+      this.errorLog('chat', error);
+      const { data } = await this.mock.chat(input);
+      return { data, tokensUsed: 0 };
+    }
   }
 
   /**

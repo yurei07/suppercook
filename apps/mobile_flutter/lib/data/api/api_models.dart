@@ -196,3 +196,31 @@ class ApiAuthSession {
     user: ApiAuthUser.fromJson(_asMap(json['user'] ?? const {})),
   );
 }
+
+class ApiChatSuggestion {
+  final String title;
+  final String reason;
+
+  const ApiChatSuggestion({required this.title, required this.reason});
+
+  factory ApiChatSuggestion.fromJson(Map<String, dynamic> json) =>
+      ApiChatSuggestion(
+        title: _asString(json['title']),
+        reason: _asString(json['reason']),
+      );
+}
+
+class ApiChatReply {
+  final String answer;
+  final List<ApiChatSuggestion> suggestions;
+
+  const ApiChatReply({required this.answer, required this.suggestions});
+
+  factory ApiChatReply.fromJson(Map<String, dynamic> json) => ApiChatReply(
+    answer: _asString(json['answer']),
+    suggestions: [
+      for (final item in _asList(json['suggestions']))
+        ApiChatSuggestion.fromJson(_asMap(item)),
+    ],
+  );
+}

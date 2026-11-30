@@ -19,6 +19,22 @@ class SuppercookApi {
     }
   }
 
+  Future<ApiChatReply> chat({
+    required String message,
+    required String locale,
+    List<String> allergens = const [],
+  }) async {
+    final response = await _dio.post<Map<String, dynamic>>(
+      '/chat',
+      data: {
+        'message': message,
+        'locale': locale,
+        if (allergens.isNotEmpty) 'allergens': allergens,
+      },
+    );
+    return ApiChatReply.fromJson(response.data ?? const {});
+  }
+
   Future<List<ApiInventoryItem>> fetchInventory() async {
     final response = await _dio.get<List<dynamic>>('/inventory');
     final data = response.data ?? const <dynamic>[];

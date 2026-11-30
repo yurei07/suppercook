@@ -1,5 +1,5 @@
 import { Locale } from '../common/domain.types';
-import { RecognitionOutput, GeneratedRecipesOutput } from './schemas';
+import { RecognitionOutput, GeneratedRecipesOutput, ChatOutput } from './schemas';
 
 /**
  * Контекст пользователя, передаваемый в AI-слой.
@@ -29,6 +29,16 @@ export interface AiResult<T> {
   tokensUsed: number;
 }
 
+/** Вход чата: вопрос пользователя + инвентарь как контекст */
+export interface ChatInput {
+  message: string;
+  inventory: Array<{ name: string; quantity: number; unit: string }>;
+  context: {
+    locale: Locale;
+    allergens: string[];
+  };
+}
+
 /**
  * Единый интерфейс AI-провайдера.
  * Меняем OpenAI на Anthropic (или на свою модель) — не трогая остальной код.
@@ -47,4 +57,7 @@ export interface AiProvider {
   generateRecipes(
     input: RecipeGenerationInput,
   ): Promise<AiResult<GeneratedRecipesOutput>>;
+
+  /** Чат: ответ на вопрос с учётом инвентаря */
+  chat(input: ChatInput): Promise<AiResult<ChatOutput>>;
 }

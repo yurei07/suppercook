@@ -4,6 +4,7 @@ import { ThrottlerGuard, ThrottlerModule } from '@nestjs/throttler';
 import { ConfigModule } from '@nestjs/config';
 import { AiModule } from './ai/ai.module';
 import { AuthModule } from './auth/auth.module';
+import { ChatModule } from './chat/chat.module';
 import { JwtAuthGuard } from './auth/jwt-auth.guard';
 import { HealthModule } from './health/health.module';
 import { InventoryModule } from './inventory/inventory.module';
@@ -23,6 +24,7 @@ const GLOBAL_THROTTLE = { ttl: 60_000, limit: 120 };
     ThrottlerModule.forRoot([{ ttl: GLOBAL_THROTTLE.ttl, limit: GLOBAL_THROTTLE.limit }]),
     PrismaModule,
     AuthModule,
+    ChatModule,
     HealthModule,
     InventoryModule,
     PlannerModule,

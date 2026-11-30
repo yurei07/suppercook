@@ -22,14 +22,15 @@ What works today:
 - saved recipes (favorites) with a dedicated screen, synced with the API as full recipe snapshots; cooking history is recorded on the server too
 - EN/DE localization with instant switching
 - email/password accounts: register and sign in against the API, the session token is stored on the device and every Live API request carries it as a Bearer token
-- Live API mode for recipe suggestions, photo recognition and the shopping list (Profile → Data source)
-- mock ingredient recognition and mock AI chat in demo mode
+- AI chat that actually talks to the backend in Live API mode: the assistant knows your inventory and allergies; without an OpenAI key it answers from a local template
+- cooking mode with a wake lock (the screen stays on), history of cooked meals by day
+- Live API mode for recipe suggestions, photo recognition, the shopping list and the planner (Profile → Data source)
 
 What's still fake or missing:
 
 - photo recognition returns a fixed demo result (Live API or not — the backend uses the mock provider without an OpenAI key)
-- the AI chat answers from a template
-- sign-in with Apple/Google isn't there at all (the fake buttons got removed until it's real); the JWT lives in SharedPreferences rather than the system keystore
+- in demo mode the chat answers from a template; sign-in with Apple/Google isn't there at all (the fake buttons got removed until it's real); the JWT lives in SharedPreferences rather than the system keystore
+- the cooking history screen only shows server records; demo mode has just the counter
 - the cooking history is a counter plus server entries; there's no per-day history UI yet
 - the API persists to a local SQLite file; PostgreSQL is the production target
 - Live API covers recipes, photo recognition, the shopping list and the planner; offline edits made while the API is down are not merged back yet
@@ -124,6 +125,7 @@ A few endpoints you'll probably touch first:
 | POST | `/auth/register` | create an account, returns a JWT |
 | POST | `/auth/login` | email + password → JWT |
 | GET | `/auth/me` | current profile (Bearer token) |
+| POST | `/chat` | ask the AI assistant (knows your pantry) |
 | GET | `/inventory` | list pantry items |
 | POST | `/inventory` | add an item |
 | PATCH / DELETE | `/inventory/:id` | update / remove |
@@ -156,7 +158,7 @@ flutter analyze
 flutter test
 ```
 
-The backend currently has 67 tests (auth, quota, planner, saved recipes, services, units, images) and an eslint gate in CI. The Flutter side covers live language switching, local persistence and the sync providers (25 tests).
+The backend currently has 69 tests (auth, quota, chat, planner, saved recipes, services, units, images) and an eslint gate in CI. The Flutter side covers live language switching, local persistence and the sync providers (26 tests).
 
 ## Known rough edges
 

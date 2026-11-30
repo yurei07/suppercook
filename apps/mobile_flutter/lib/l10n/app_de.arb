@@ -190,6 +190,9 @@
   "profileSubtitle": "Einstellungen und Konto",
   "languageLabel": "Sprache",
   "dataSourceLabel": "Datenquelle",
+  "historyTitle": "Kochverlauf",
+  "historySubtitle": "Alles, was du gekocht hast, Tag für Tag",
+  "historyEmpty": "Noch nichts hier. Beende ein Rezept im Kochmodus, dann erscheint es.",
   "dataSourceDemo": "Demo-Daten",
   "dataSourceApi": "Live-API",
   "dataSourceHint": "Demo-Daten funktionieren offline. Die Live-API verbindet sich mit dem NestJS-Backend in deinem Netzwerk.",
@@ -239,6 +242,13 @@
   "chatTyping": "Suppercook denkt nach…",
   "chatMockReply": "Wie wäre es mit {title}? Es dauert etwa {minutes} Minuten und verwendet {ingredients}. Möchtest du das ganze Rezept?",
   "chatSend": "Senden",
+  "chatApiError": "Der Assistent ist gerade nicht erreichbar. Prüfe den Live-API-Modus im Profil.",
+  "chatFollowUp": "Wie koche ich {title}?",
+  "@chatFollowUp": {
+    "placeholders": {
+      "title": { "type": "String" }
+    }
+  },
 
   "navHome": "Start",
   "navPlanner": "Planer",

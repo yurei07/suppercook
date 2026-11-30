@@ -17,6 +17,7 @@ export class RootController {
       endpoints: {
         health: 'GET /health',
         auth: ['POST /auth/register', 'POST /auth/login', 'GET /auth/me'],
+        chat: 'POST /chat',
         inventory: [
           'GET /inventory',
           'POST /inventory',

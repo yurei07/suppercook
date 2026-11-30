@@ -14,6 +14,7 @@ import '../features/pantry/presentation/pantry_screen.dart';
 import '../features/planner/presentation/planner_screen.dart';
 import '../features/profile/presentation/profile_screen.dart';
 import '../features/recipes/presentation/cooking_mode_screen.dart';
+import '../features/recipes/presentation/history_screen.dart';
 import '../features/recipes/presentation/recipe_detail_screen.dart';
 import '../features/recipes/presentation/saved_screen.dart';
 import '../features/recipes/presentation/suggestions_screen.dart';
@@ -103,6 +104,10 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: '/saved',
         builder: (context, state) => const SavedScreen(),
+      ),
+      GoRoute(
+        path: '/history',
+        builder: (context, state) => const HistoryScreen(),
       ),
       GoRoute(
         path: '/recipe/:id',

@@ -2,11 +2,13 @@ import 'dart:typed_data';
 
 import 'package:flutter/widgets.dart';
 
+import '../models/cooked_entry.dart';
 import '../models/ingredient.dart';
 import '../models/planned_meal.dart';
 import '../models/recipe.dart';
 import '../models/shopping_item.dart';
 import 'api_mappers.dart';
+import 'api_models.dart';
 import 'suppercook_api.dart';
 
 class ApiException implements Exception {
@@ -32,6 +34,23 @@ class ApiRepository {
       return [for (final item in items) ApiMappers.inventoryItem(item)];
     } catch (error) {
       throw ApiException('Could not load the pantry', error);
+    }
+  }
+
+  /// Вопрос к AI-ассистенту с контекстом инвентаря (счёт на сервере).
+  Future<ApiChatReply> askChat({
+    required String message,
+    required String locale,
+    List<String> allergens = const [],
+  }) async {
+    try {
+      return await _api.chat(
+        message: message,
+        locale: locale,
+        allergens: allergens,
+      );
+    } catch (error) {
+      throw ApiException('Could not ask the assistant', error);
     }
   }
 
@@ -266,6 +285,24 @@ class ApiRepository {
     try {
       final history = await _api.fetchCookedHistory();
       return history.length;
+    } catch (error) {
+      throw ApiException('Could not load the cooking history', error);
+    }
+  }
+
+  /// История приготовлений (свежие первыми).
+  Future<List<CookedEntry>> fetchCookedHistory() async {
+    try {
+      final history = await _api.fetchCookedHistory();
+      return [
+        for (final item in history)
+          CookedEntry(
+            recipeId: item['recipeId'] as String? ?? '',
+            title: item['title'] as String? ?? '',
+            cookedAt: DateTime.tryParse(item['cookedAt'] as String? ?? '') ??
+                DateTime.now(),
+          ),
+      ];
     } catch (error) {
       throw ApiException('Could not load the cooking history', error);
     }

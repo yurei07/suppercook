@@ -262,6 +262,9 @@
   "profileSubtitle": "Preferences and account",
   "languageLabel": "Language",
   "dataSourceLabel": "Data source",
+  "historyTitle": "Cooking history",
+  "historySubtitle": "Everything you cooked, day by day",
+  "historyEmpty": "Nothing here yet. Finish a recipe in cooking mode and it will show up.",
   "dataSourceDemo": "Demo data",
   "dataSourceApi": "Live API",
   "dataSourceHint": "Demo data works offline. Live API talks to the NestJS backend on your network.",
@@ -328,6 +331,13 @@
     }
   },
   "chatSend": "Send",
+  "chatApiError": "The assistant is unreachable right now. Check Live API mode in the profile.",
+  "chatFollowUp": "How do I cook {title}?",
+  "@chatFollowUp": {
+    "placeholders": {
+      "title": { "type": "String" }
+    }
+  },
 
   "navHome": "Home",
   "navPlanner": "Planner",
