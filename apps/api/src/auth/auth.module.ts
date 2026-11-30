@@ -7,6 +7,7 @@ import { AuthService } from './auth.service';
 import { getJwtSecret } from './auth.constants';
 import { JwtAuthGuard } from './jwt-auth.guard';
 import { JwtStrategy } from './jwt.strategy';
+import { MailerService } from './mailer.service';
 
 @Module({
   imports: [
@@ -18,7 +19,7 @@ import { JwtStrategy } from './jwt.strategy';
     }),
   ],
   controllers: [AuthController],
-  providers: [AuthService, JwtStrategy, JwtAuthGuard],
+  providers: [AuthService, JwtStrategy, JwtAuthGuard, MailerService],
   exports: [AuthService],
 })
 export class AuthModule {}

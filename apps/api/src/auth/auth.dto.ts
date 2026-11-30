@@ -18,3 +18,18 @@ export class LoginDto {
   @MinLength(1)
   password!: string;
 }
+
+export class VerifyDto {
+  @IsEmail()
+  email!: string;
+
+  @IsString()
+  @MinLength(6)
+  @MaxLength(6)
+  code!: string;
+}
+
+export class ResendDto {
+  @IsEmail()
+  email!: string;
+}

@@ -122,8 +122,10 @@ A few endpoints you'll probably touch first:
 | Method | Path | What it does |
 |---|---|---|
 | GET | `/health` | status + DB check |
-| POST | `/auth/register` | create an account, returns a JWT |
-| POST | `/auth/login` | email + password → JWT |
+| POST | `/auth/register` | create an account → sends a 6-digit code to the email |
+| POST | `/auth/verify` | confirm the code → account active, returns a JWT |
+| POST | `/auth/resend` | resend the verification code |
+| POST | `/auth/login` | email + password → JWT (requires verified email) |
 | GET | `/auth/me` | current profile (Bearer token) |
 | POST | `/chat` | ask the AI assistant (knows your pantry) |
 | GET | `/inventory` | list pantry items |
