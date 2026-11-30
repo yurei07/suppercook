@@ -9,6 +9,7 @@ import '../../../app/theme/app_colors.dart';
 import '../../../app/theme/app_spacing.dart';
 import '../../../app/theme/app_typography.dart';
 import '../../../core/extensions.dart';
+import '../../../core/ingredient_emoji.dart';
 import '../../../data/providers/recipe_provider.dart';
 import '../../../data/providers/stats_provider.dart';
 import '../../../shared/widgets/app_background.dart';
@@ -166,9 +167,14 @@ class _CookingModeScreenState extends ConsumerState<CookingModeScreen> {
                 ),
                 child: Row(
                   children: [
-                    AppIconButton(
-                      icon: Icons.close_rounded,
-                      onPressed: () => context.pop(),
+                    ClipRRect(
+                      borderRadius: BorderRadius.circular(12),
+                      child: Image.asset(
+                        recipe.image,
+                        width: 44,
+                        height: 44,
+                        fit: BoxFit.cover,
+                      ),
                     ),
                     const SizedBox(width: AppSpacing.md),
                     Expanded(
@@ -194,6 +200,40 @@ class _CookingModeScreenState extends ConsumerState<CookingModeScreen> {
                     value: (_index + 1) / recipe.steps.length,
                     minHeight: 4,
                   ),
+                ),
+              ),
+              // Под рукой: что нужно для этого рецепта — всегда видно.
+              SizedBox(
+                height: 44,
+                child: ListView(
+                  scrollDirection: Axis.horizontal,
+                  padding: EdgeInsets.symmetric(
+                    horizontal: context.pagePadding,
+                    vertical: 6,
+                  ),
+                  children: [
+                    for (final ingredient in recipe.ingredients)
+                      Padding(
+                        padding: const EdgeInsets.only(right: AppSpacing.sm),
+                        child: Container(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 12,
+                          ),
+                          decoration: BoxDecoration(
+                            color: AppColors.surfaceElevated,
+                            borderRadius: BorderRadius.circular(99),
+                            border: Border.all(color: AppColors.borderSoft),
+                          ),
+                          alignment: Alignment.center,
+                          child: Text(
+                            '${ingredient.emoji} '
+                            '${ingredient.name.resolve(locale)} '
+                            '${ingredient.quantityLabel(locale)}',
+                            style: Theme.of(context).textTheme.bodySmall,
+                          ),
+                        ),
+                      ),
+                  ],
                 ),
               ),
               Expanded(

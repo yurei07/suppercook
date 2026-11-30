@@ -1,6 +1,5 @@
 {
   "@@locale": "ru",
-
   "appName": "Suppercook",
   "continueLabel": "Продолжить",
   "skip": "Пропустить",
@@ -24,43 +23,54 @@
   "minShort": "{minutes} мин",
   "@minShort": {
     "placeholders": {
-      "minutes": { "type": "int" }
+      "minutes": {
+        "type": "int"
+      }
     }
   },
   "kcalShort": "{value} ккал",
   "@kcalShort": {
     "placeholders": {
-      "value": { "type": "int" }
+      "value": {
+        "type": "int"
+      }
     }
   },
   "servingsShort": "{count, plural, =1{1 порция} few{{count} порции} other{{count} порций}}",
   "@servingsShort": {
     "placeholders": {
-      "count": { "type": "int" }
+      "count": {
+        "type": "int"
+      }
     }
   },
   "matchPercent": "Совпадение {percent}%",
   "@matchPercent": {
     "placeholders": {
-      "percent": { "type": "int" }
+      "percent": {
+        "type": "int"
+      }
     }
   },
   "missingLabel": "{count, plural, =0{Всё есть} =1{Не хватает 1} few{Не хватает {count}} other{Не хватает {count}}}",
   "@missingLabel": {
     "placeholders": {
-      "count": { "type": "int" }
+      "count": {
+        "type": "int"
+      }
     }
   },
   "selectedCount": "{count, plural, =1{Выбран 1} few{Выбрано {count}} other{Выбрано {count}}}",
   "@selectedCount": {
     "placeholders": {
-      "count": { "type": "int" }
+      "count": {
+        "type": "int"
+      }
     }
   },
   "viewRecipe": "Открыть рецепт",
   "perServing": "на порцию",
   "searchRecipes": "Поиск рецептов",
-
   "languageTitle": "Выберите язык",
   "languageSubtitle": "Его можно поменять в любой момент в профиле.",
   "languagePreview": "Сегодня вечером мы готовим что-то вкусное.",
@@ -77,7 +87,6 @@
   "onboardingBody3": "Сбалансированные блюда, калории и КБЖУ под ваши цели.",
   "getStarted": "Начать",
   "onboardingSkip": "Пропустить заставку",
-
   "authTitle": "Добро пожаловать в Suppercook",
   "authSubtitle": "Ваша кухня стала умнее.",
   "continueWithApple": "Войти через Apple",
@@ -88,7 +97,6 @@
   "emailLabel": "Почта",
   "passwordLabel": "Пароль",
   "signIn": "Войти",
-
   "setupTitle": "Настроим кухню под вас",
   "setupSubtitle": "Так мы сможем предлагать блюда, которые действительно вам подойдут.",
   "nameQuestion": "Как к вам обращаться?",
@@ -116,28 +124,35 @@
   "caloriesValue": "{value} ккал",
   "@caloriesValue": {
     "placeholders": {
-      "value": { "type": "int" }
+      "value": {
+        "type": "int"
+      }
     }
   },
   "finishSetup": "Начать готовить",
   "setupHint": "Всё это можно поменять позже.",
-
   "greetingMorning": "Доброе утро, {name}",
   "@greetingMorning": {
     "placeholders": {
-      "name": { "type": "String" }
+      "name": {
+        "type": "String"
+      }
     }
   },
   "greetingAfternoon": "Добрый день, {name}",
   "@greetingAfternoon": {
     "placeholders": {
-      "name": { "type": "String" }
+      "name": {
+        "type": "String"
+      }
     }
   },
   "greetingEvening": "Добрый вечер, {name}",
   "@greetingEvening": {
     "placeholders": {
-      "name": { "type": "String" }
+      "name": {
+        "type": "String"
+      }
     }
   },
   "homeSubtitle": "Что готовим сегодня?",
@@ -151,7 +166,6 @@
   "noPantryYet": "Добавьте продукты — и увидите персональные рецепты",
   "addProducts": "Добавить продукты",
   "chefTip": "Совет шефа",
-
   "scanTitle": "Сканируйте продукты",
   "scanSubtitle": "Наведите камеру на полку холодильника или загрузите фото.",
   "takePhoto": "Сделать фото",
@@ -162,7 +176,9 @@
   "detectedTitle": "Нашли {count} продуктов",
   "@detectedTitle": {
     "placeholders": {
-      "count": { "type": "int" }
+      "count": {
+        "type": "int"
+      }
     }
   },
   "detectedSubtitle": "Проверьте список и поправьте, что не так.",
@@ -171,12 +187,13 @@
   "findRecipes": "Найти рецепты",
   "scanError": "Не получилось разобрать фото. Попробуйте ещё раз или добавьте вручную.",
   "cameraUnavailable": "Камеры нет на этом устройстве. Загрузите фото из галереи.",
-
   "suggestionsTitle": "Рецепты для вас",
   "suggestionsSubtitle": "{count} идей из ваших продуктов",
   "@suggestionsSubtitle": {
     "placeholders": {
-      "count": { "type": "int" }
+      "count": {
+        "type": "int"
+      }
     }
   },
   "filterAll": "Все",
@@ -191,7 +208,6 @@
   "noRecipesBody": "Добавьте ещё немного продуктов и попробуйте снова.",
   "matchLabel": "совпадение",
   "noMissing": "У вас есть всё",
-
   "ingredientsTitle": "Ингредиенты",
   "stepsTitle": "Шаги",
   "youHave": "У вас есть",
@@ -209,12 +225,15 @@
   "difficultyMedium": "Средне",
   "difficultyHard": "Сложно",
   "recipeNotFound": "Рецепт не найден",
-
   "stepOf": "Шаг {current} из {total}",
   "@stepOf": {
     "placeholders": {
-      "current": { "type": "int" },
-      "total": { "type": "int" }
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
     }
   },
   "timerLabel": "Таймер",
@@ -228,13 +247,16 @@
   "ratePrompt": "Как вышло?",
   "backToHome": "На главную",
   "timerDone": "Время вышло!",
-
   "shoppingTitle": "Список покупок",
   "shoppingProgress": "Куплено {checked} из {total}",
   "@shoppingProgress": {
     "placeholders": {
-      "checked": { "type": "int" },
-      "total": { "type": "int" }
+      "checked": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
     }
   },
   "shoppingEmpty": "Список пуст",
@@ -250,7 +272,6 @@
   "addToList": "В список",
   "shoppingAtHomeHint": "Эти продукты уже есть в ваших запасах",
   "noItems": "Пусто",
-
   "plannerTitle": "План на неделю",
   "plannerSubtitle": "Вся неделя как на ладони",
   "breakfast": "Завтрак",
@@ -260,7 +281,6 @@
   "generatePlan": "Собрать план",
   "planGenerated": "Неделя спланирована",
   "today": "Сегодня",
-
   "profileTitle": "Профиль",
   "profileSubtitle": "Настройки и аккаунт",
   "languageLabel": "Язык",
@@ -289,7 +309,9 @@
   "version": "Версия {version}",
   "@version": {
     "placeholders": {
-      "version": { "type": "String" }
+      "version": {
+        "type": "String"
+      }
     }
   },
   "recipesCooked": "Приготовлено",
@@ -300,12 +322,13 @@
   "settingsSection": "Настройки",
   "accountSection": "Аккаунт",
   "languageChanged": "Язык обновлён",
-
   "pantryTitle": "Мои запасы",
   "pantrySubtitle": "{count, plural, =1{1 продукт дома} few{{count} продукта дома} other{{count} продуктов дома}}",
   "@pantrySubtitle": {
     "placeholders": {
-      "count": { "type": "int" }
+      "count": {
+        "type": "int"
+      }
     }
   },
   "pantryEmpty": "Запасы пусты",
@@ -316,7 +339,6 @@
   "addToPantry": "В запасы",
   "pantryUpdated": "Запасы обновлены",
   "emptyPantryCta": "Сканировать продукты",
-
   "chatTitle": "AI-шеф",
   "chatSubtitle": "Готовьте из того, что есть",
   "chatGreeting": "Привет! Скажите, что у вас в холодильнике, или попросите рецепт. Я использую только то, что у вас есть.",
@@ -328,9 +350,15 @@
   "chatMockReply": "Вот идея: {title}. Готовится около {minutes} минут, нужны {ingredients}. Показать полный рецепт?",
   "@chatMockReply": {
     "placeholders": {
-      "title": { "type": "String" },
-      "minutes": { "type": "int" },
-      "ingredients": { "type": "String" }
+      "title": {
+        "type": "String"
+      },
+      "minutes": {
+        "type": "int"
+      },
+      "ingredients": {
+        "type": "String"
+      }
     }
   },
   "chatSend": "Отправить",
@@ -338,10 +366,11 @@
   "chatFollowUp": "Как готовить {title}?",
   "@chatFollowUp": {
     "placeholders": {
-      "title": { "type": "String" }
+      "title": {
+        "type": "String"
+      }
     }
   },
-
   "navHome": "Главная",
   "navPlanner": "План",
   "navScan": "Скан",
@@ -361,7 +390,9 @@
   "verifySubtitle": "Мы отправили 6-значный код на {email}",
   "@verifySubtitle": {
     "placeholders": {
-      "email": { "type": "String" }
+      "email": {
+        "type": "String"
+      }
     }
   },
   "verifyCodeHint": "Введите код",
@@ -379,7 +410,9 @@
   "householdValue": "{count, plural, =1{1 человек} few{{count} человека} other{{count} человек}}",
   "@householdValue": {
     "placeholders": {
-      "count": { "type": "int" }
+      "count": {
+        "type": "int"
+      }
     }
   },
   "dislikesTitle": "Что не любите",
@@ -398,8 +431,14 @@
   "cookingStepProgress": "Шаг {current} из {total}",
   "@cookingStepProgress": {
     "placeholders": {
-      "current": { "type": "int" },
-      "total": { "type": "int" }
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
     }
-  }
+  },
+  "editProduct": "Изменить продукт",
+  "quantityLabel": "Количество"
 }

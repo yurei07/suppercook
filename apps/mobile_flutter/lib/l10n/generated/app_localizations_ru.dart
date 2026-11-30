@@ -944,4 +944,10 @@ class AppLocalizationsRu extends AppLocalizations {
   String cookingStepProgress(int current, int total) {
     return 'Шаг $current из $total';
   }
+
+  @override
+  String get editProduct => 'Изменить продукт';
+
+  @override
+  String get quantityLabel => 'Количество';
 }

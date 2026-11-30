@@ -1,6 +1,5 @@
 {
   "@@locale": "de",
-
   "appName": "Suppercook",
   "continueLabel": "Weiter",
   "skip": "Überspringen",
@@ -30,7 +29,6 @@
   "viewRecipe": "Rezept ansehen",
   "perServing": "pro Portion",
   "searchRecipes": "Rezepte suchen",
-
   "languageTitle": "Wähle deine Sprache",
   "languageSubtitle": "Du kannst sie jederzeit im Profil ändern.",
   "languagePreview": "Heute Abend kochen wir etwas Großartiges.",
@@ -48,7 +46,6 @@
   "onboardingBody3": "Ausgewogene Mahlzeiten, Kalorien und Makros passend zu deinen Zielen.",
   "getStarted": "Los geht's",
   "onboardingSkip": "Intro überspringen",
-
   "authTitle": "Willkommen bei Suppercook",
   "authSubtitle": "Deine Küche, intelligenter.",
   "continueWithApple": "Mit Apple fortfahren",
@@ -59,7 +56,6 @@
   "emailLabel": "E-Mail",
   "passwordLabel": "Passwort",
   "signIn": "Anmelden",
-
   "setupTitle": "Lass uns deine Küche personalisieren",
   "setupSubtitle": "So können wir Mahlzeiten empfehlen, die wirklich zu dir passen.",
   "nameQuestion": "Wie dürfen wir dich nennen?",
@@ -87,7 +83,6 @@
   "caloriesValue": "{value} kcal",
   "finishSetup": "Los kochen",
   "setupHint": "Du kannst alles später ändern.",
-
   "greetingMorning": "Guten Morgen, {name}",
   "greetingAfternoon": "Guten Tag, {name}",
   "greetingEvening": "Guten Abend, {name}",
@@ -102,7 +97,6 @@
   "noPantryYet": "Füge Zutaten hinzu, um persönliche Rezepte zu sehen",
   "addProducts": "Produkte hinzufügen",
   "chefTip": "Tipp vom Koch",
-
   "scanTitle": "Zutaten scannen",
   "scanSubtitle": "Richte die Kamera auf dein Kühlschrankfach oder lade ein Foto hoch.",
   "takePhoto": "Foto aufnehmen",
@@ -117,7 +111,6 @@
   "findRecipes": "Rezepte finden",
   "scanError": "Das Foto konnte nicht analysiert werden. Versuche es erneut oder füge Zutaten manuell hinzu.",
   "cameraUnavailable": "Die Kamera ist auf diesem Gerät nicht verfügbar. Lade stattdessen ein Foto hoch.",
-
   "suggestionsTitle": "Rezepte für dich",
   "suggestionsSubtitle": "{count} Ideen aus deinen Zutaten",
   "filterAll": "Alle",
@@ -132,7 +125,6 @@
   "noRecipesBody": "Füge noch ein paar Zutaten hinzu und versuche es erneut.",
   "matchLabel": "passend",
   "noMissing": "Du hast alles",
-
   "ingredientsTitle": "Zutaten",
   "stepsTitle": "Zubereitung",
   "youHave": "Hast du",
@@ -150,7 +142,6 @@
   "difficultyMedium": "Mittel",
   "difficultyHard": "Schwer",
   "recipeNotFound": "Rezept nicht gefunden",
-
   "stepOf": "Schritt {current} von {total}",
   "timerLabel": "Timer",
   "startTimer": "Timer starten",
@@ -163,7 +154,6 @@
   "ratePrompt": "Wie ist es geworden?",
   "backToHome": "Zur Startseite",
   "timerDone": "Zeit ist um!",
-
   "shoppingTitle": "Einkaufsliste",
   "shoppingProgress": "{checked} von {total} gekauft",
   "shoppingEmpty": "Deine Liste ist leer",
@@ -179,7 +169,6 @@
   "addToList": "Zur Liste hinzufügen",
   "shoppingAtHomeHint": "Diese Artikel sind bereits in deinem Vorrat",
   "noItems": "Keine Artikel",
-
   "plannerTitle": "Wochenplan",
   "plannerSubtitle": "Deine Woche auf einen Blick",
   "breakfast": "Frühstück",
@@ -189,7 +178,6 @@
   "generatePlan": "Plan generieren",
   "planGenerated": "Deine Woche ist geplant",
   "today": "Heute",
-
   "profileTitle": "Profil",
   "profileSubtitle": "Einstellungen und Konto",
   "languageLabel": "Sprache",
@@ -224,7 +212,6 @@
   "settingsSection": "Einstellungen",
   "accountSection": "Konto",
   "languageChanged": "Sprache aktualisiert",
-
   "pantryTitle": "Mein Vorrat",
   "pantrySubtitle": "{count, plural, =1{1 Artikel zu Hause} other{{count} Artikel zu Hause}}",
   "pantryEmpty": "Dein Vorrat ist leer",
@@ -235,7 +222,6 @@
   "addToPantry": "Zum Vorrat hinzufügen",
   "pantryUpdated": "Vorrat aktualisiert",
   "emptyPantryCta": "Produkte scannen",
-
   "chatTitle": "KI-Koch",
   "chatSubtitle": "Koche mit dem, was du hast",
   "chatGreeting": "Hallo! Sag mir, was in deinem Kühlschrank ist, oder frag nach einem Rezept. Ich verwende nur Zutaten, die du hast.",
@@ -250,10 +236,11 @@
   "chatFollowUp": "Wie koche ich {title}?",
   "@chatFollowUp": {
     "placeholders": {
-      "title": { "type": "String" }
+      "title": {
+        "type": "String"
+      }
     }
   },
-
   "navHome": "Start",
   "navPlanner": "Planer",
   "navScan": "Scannen",
@@ -266,5 +253,7 @@
   "authFailed": "Anmeldung fehlgeschlagen. Prüfe E-Mail und Passwort.",
   "emailTaken": "Diese E-Mail ist schon registriert – melde dich einfach an.",
   "authNetworkError": "Server nicht erreichbar. Läuft die API?",
-  "signedOutMessage": "Abgemeldet. Deine Daten bleiben auf diesem Gerät."
+  "signedOutMessage": "Abgemeldet. Deine Daten bleiben auf diesem Gerät.",
+  "editProduct": "Produkt bearbeiten",
+  "quantityLabel": "Menge"
 }

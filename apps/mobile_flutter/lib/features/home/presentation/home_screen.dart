@@ -107,6 +107,13 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                     style: Theme.of(context).textTheme.bodyLarge,
                   ),
                   const SizedBox(height: AppSpacing.xl),
+                  _AiChefCard(
+                    title: l10n.homeAiCardTitle,
+                    subtitle: l10n.homeAiCardSubtitle,
+                    cta: l10n.aiCardCta,
+                    onTap: () => context.push('/chat'),
+                  ),
+                  const SizedBox(height: AppSpacing.xl),
                   if (featured.isNotEmpty) ...[
                     SizedBox(
                       height: desktop ? 440 : 420,
@@ -251,6 +258,105 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                 ],
               ),
             ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Крупная заметная карта AI-шефа: люди ищут помощника первым делом.
+class _AiChefCard extends StatelessWidget {
+  final String title;
+  final String subtitle;
+  final String cta;
+  final VoidCallback onTap;
+
+  const _AiChefCard({
+    required this.title,
+    required this.subtitle,
+    required this.cta,
+    required this.onTap,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final desktop = context.isDesktopLayout;
+    return Material(
+      borderRadius: BorderRadius.circular(AppSpacing.radiusXl),
+      clipBehavior: Clip.antiAlias,
+      color: Colors.transparent,
+      child: InkWell(
+        onTap: onTap,
+        child: Container(
+          decoration: const BoxDecoration(gradient: AppColors.accentGradient),
+          padding: EdgeInsets.symmetric(
+            horizontal: desktop ? 28 : 20,
+            vertical: desktop ? 24 : 18,
+          ),
+          child: Row(
+            children: [
+              Container(
+                width: 54,
+                height: 54,
+                decoration: BoxDecoration(
+                  color: Colors.black.withValues(alpha: 0.15),
+                  borderRadius: BorderRadius.circular(16),
+                ),
+                alignment: Alignment.center,
+                child: const Icon(
+                  Icons.auto_awesome_rounded,
+                  size: 26,
+                  color: Colors.black,
+                ),
+              ),
+              const SizedBox(width: AppSpacing.lg),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      title,
+                      style: const TextStyle(
+                        fontFamily: AppTypography.serif,
+                        fontSize: 20,
+                        fontWeight: FontWeight.w700,
+                        color: Colors.black,
+                      ),
+                    ),
+                    const SizedBox(height: 3),
+                    Text(
+                      subtitle,
+                      style: TextStyle(
+                        fontFamily: AppTypography.sans,
+                        fontSize: 13,
+                        color: Colors.black.withValues(alpha: 0.75),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(width: AppSpacing.md),
+              Container(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 16,
+                  vertical: 10,
+                ),
+                decoration: BoxDecoration(
+                  color: Colors.black,
+                  borderRadius: BorderRadius.circular(AppSpacing.radiusMd),
+                ),
+                child: Text(
+                  cta,
+                  style: const TextStyle(
+                    fontFamily: AppTypography.sans,
+                    fontSize: 13,
+                    fontWeight: FontWeight.w700,
+                    color: AppColors.accent,
+                  ),
+                ),
+              ),
+            ],
           ),
         ),
       ),

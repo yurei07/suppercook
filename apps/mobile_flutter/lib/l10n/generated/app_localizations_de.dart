@@ -945,4 +945,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String cookingStepProgress(int current, int total) {
     return 'Step $current of $total';
   }
+
+  @override
+  String get editProduct => 'Produkt bearbeiten';
+
+  @override
+  String get quantityLabel => 'Menge';
 }

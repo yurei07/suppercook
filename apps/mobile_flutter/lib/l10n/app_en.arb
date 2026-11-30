@@ -1,6 +1,5 @@
 {
   "@@locale": "en",
-
   "appName": "Suppercook",
   "continueLabel": "Continue",
   "skip": "Skip",
@@ -24,43 +23,54 @@
   "minShort": "{minutes} min",
   "@minShort": {
     "placeholders": {
-      "minutes": { "type": "int" }
+      "minutes": {
+        "type": "int"
+      }
     }
   },
   "kcalShort": "{value} kcal",
   "@kcalShort": {
     "placeholders": {
-      "value": { "type": "int" }
+      "value": {
+        "type": "int"
+      }
     }
   },
   "servingsShort": "{count, plural, =1{1 serving} other{{count} servings}}",
   "@servingsShort": {
     "placeholders": {
-      "count": { "type": "int" }
+      "count": {
+        "type": "int"
+      }
     }
   },
   "matchPercent": "{percent}% match",
   "@matchPercent": {
     "placeholders": {
-      "percent": { "type": "int" }
+      "percent": {
+        "type": "int"
+      }
     }
   },
   "missingLabel": "{count, plural, =0{Nothing missing} =1{1 missing} other{{count} missing}}",
   "@missingLabel": {
     "placeholders": {
-      "count": { "type": "int" }
+      "count": {
+        "type": "int"
+      }
     }
   },
   "selectedCount": "{count, plural, =1{1 selected} other{{count} selected}}",
   "@selectedCount": {
     "placeholders": {
-      "count": { "type": "int" }
+      "count": {
+        "type": "int"
+      }
     }
   },
   "viewRecipe": "View recipe",
   "perServing": "per serving",
   "searchRecipes": "Search recipes",
-
   "languageTitle": "Choose your language",
   "languageSubtitle": "You can change it anytime in your profile.",
   "languagePreview": "Tonight we're cooking something amazing.",
@@ -78,7 +88,6 @@
   "onboardingBody3": "Balanced meals, calories and macros tailored to your goals.",
   "getStarted": "Get started",
   "onboardingSkip": "Skip intro",
-
   "authTitle": "Welcome to Suppercook",
   "authSubtitle": "Your kitchen, smarter.",
   "continueWithApple": "Continue with Apple",
@@ -89,7 +98,6 @@
   "emailLabel": "Email",
   "passwordLabel": "Password",
   "signIn": "Sign in",
-
   "setupTitle": "Let's personalize your kitchen",
   "setupSubtitle": "This helps us suggest meals that actually fit you.",
   "nameQuestion": "What should we call you?",
@@ -117,28 +125,35 @@
   "caloriesValue": "{value} kcal",
   "@caloriesValue": {
     "placeholders": {
-      "value": { "type": "int" }
+      "value": {
+        "type": "int"
+      }
     }
   },
   "finishSetup": "Start cooking",
   "setupHint": "You can change all of this later.",
-
   "greetingMorning": "Good morning, {name}",
   "@greetingMorning": {
     "placeholders": {
-      "name": { "type": "String" }
+      "name": {
+        "type": "String"
+      }
     }
   },
   "greetingAfternoon": "Good afternoon, {name}",
   "@greetingAfternoon": {
     "placeholders": {
-      "name": { "type": "String" }
+      "name": {
+        "type": "String"
+      }
     }
   },
   "greetingEvening": "Good evening, {name}",
   "@greetingEvening": {
     "placeholders": {
-      "name": { "type": "String" }
+      "name": {
+        "type": "String"
+      }
     }
   },
   "homeSubtitle": "What are we cooking today?",
@@ -152,7 +167,6 @@
   "noPantryYet": "Add ingredients to see personalized recipes",
   "addProducts": "Add products",
   "chefTip": "Chef's tip",
-
   "scanTitle": "Scan your ingredients",
   "scanSubtitle": "Point the camera at your fridge shelf or upload a photo.",
   "takePhoto": "Take a photo",
@@ -163,7 +177,9 @@
   "detectedTitle": "We found {count} ingredients",
   "@detectedTitle": {
     "placeholders": {
-      "count": { "type": "int" }
+      "count": {
+        "type": "int"
+      }
     }
   },
   "detectedSubtitle": "Check the list and edit anything that's wrong.",
@@ -172,12 +188,13 @@
   "findRecipes": "Find recipes",
   "scanError": "Couldn't analyze the photo. Try again or add ingredients manually.",
   "cameraUnavailable": "Camera is not available on this device. Upload a photo instead.",
-
   "suggestionsTitle": "Recipes for you",
   "suggestionsSubtitle": "{count} ideas from your ingredients",
   "@suggestionsSubtitle": {
     "placeholders": {
-      "count": { "type": "int" }
+      "count": {
+        "type": "int"
+      }
     }
   },
   "filterAll": "All",
@@ -192,7 +209,6 @@
   "noRecipesBody": "Add a few more ingredients and try again.",
   "matchLabel": "match",
   "noMissing": "You have everything",
-
   "ingredientsTitle": "Ingredients",
   "stepsTitle": "Steps",
   "youHave": "You have",
@@ -210,12 +226,15 @@
   "difficultyMedium": "Medium",
   "difficultyHard": "Hard",
   "recipeNotFound": "Recipe not found",
-
   "stepOf": "Step {current} of {total}",
   "@stepOf": {
     "placeholders": {
-      "current": { "type": "int" },
-      "total": { "type": "int" }
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
     }
   },
   "timerLabel": "Timer",
@@ -229,13 +248,16 @@
   "ratePrompt": "How did it turn out?",
   "backToHome": "Back to home",
   "timerDone": "Time's up!",
-
   "shoppingTitle": "Shopping list",
   "shoppingProgress": "{checked} of {total} bought",
   "@shoppingProgress": {
     "placeholders": {
-      "checked": { "type": "int" },
-      "total": { "type": "int" }
+      "checked": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
     }
   },
   "shoppingEmpty": "Your list is empty",
@@ -251,7 +273,6 @@
   "addToList": "Add to list",
   "shoppingAtHomeHint": "These items are already in your pantry",
   "noItems": "No items",
-
   "plannerTitle": "Meal planner",
   "plannerSubtitle": "Your week at a glance",
   "breakfast": "Breakfast",
@@ -261,7 +282,6 @@
   "generatePlan": "Generate plan",
   "planGenerated": "Your week is planned",
   "today": "Today",
-
   "profileTitle": "Profile",
   "profileSubtitle": "Preferences and account",
   "languageLabel": "Language",
@@ -290,7 +310,9 @@
   "version": "Version {version}",
   "@version": {
     "placeholders": {
-      "version": { "type": "String" }
+      "version": {
+        "type": "String"
+      }
     }
   },
   "recipesCooked": "Recipes cooked",
@@ -301,12 +323,13 @@
   "settingsSection": "Preferences",
   "accountSection": "Account",
   "languageChanged": "Language updated",
-
   "pantryTitle": "My pantry",
   "pantrySubtitle": "{count, plural, =1{1 item at home} other{{count} items at home}}",
   "@pantrySubtitle": {
     "placeholders": {
-      "count": { "type": "int" }
+      "count": {
+        "type": "int"
+      }
     }
   },
   "pantryEmpty": "Your pantry is empty",
@@ -317,7 +340,6 @@
   "addToPantry": "Add to pantry",
   "pantryUpdated": "Pantry updated",
   "emptyPantryCta": "Scan products",
-
   "chatTitle": "AI chef",
   "chatSubtitle": "Cook with what you have",
   "chatGreeting": "Hi! Tell me what's in your fridge, or ask for a recipe. I'll only use ingredients you have.",
@@ -329,9 +351,15 @@
   "chatMockReply": "Here's an idea: {title}. It takes about {minutes} minutes and uses {ingredients}. Want the full recipe?",
   "@chatMockReply": {
     "placeholders": {
-      "title": { "type": "String" },
-      "minutes": { "type": "int" },
-      "ingredients": { "type": "String" }
+      "title": {
+        "type": "String"
+      },
+      "minutes": {
+        "type": "int"
+      },
+      "ingredients": {
+        "type": "String"
+      }
     }
   },
   "chatSend": "Send",
@@ -339,10 +367,11 @@
   "chatFollowUp": "How do I cook {title}?",
   "@chatFollowUp": {
     "placeholders": {
-      "title": { "type": "String" }
+      "title": {
+        "type": "String"
+      }
     }
   },
-
   "navHome": "Home",
   "navPlanner": "Planner",
   "navScan": "Scan",
@@ -362,7 +391,9 @@
   "verifySubtitle": "We sent a 6-digit code to {email}",
   "@verifySubtitle": {
     "placeholders": {
-      "email": { "type": "String" }
+      "email": {
+        "type": "String"
+      }
     }
   },
   "verifyCodeHint": "Enter the code",
@@ -380,7 +411,9 @@
   "householdValue": "{count, plural, =1{1 person} other{{count} people}}",
   "@householdValue": {
     "placeholders": {
-      "count": { "type": "int" }
+      "count": {
+        "type": "int"
+      }
     }
   },
   "dislikesTitle": "Ingredients you dislike",
@@ -399,8 +432,14 @@
   "cookingStepProgress": "Step {current} of {total}",
   "@cookingStepProgress": {
     "placeholders": {
-      "current": { "type": "int" },
-      "total": { "type": "int" }
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
     }
-  }
+  },
+  "editProduct": "Edit product",
+  "quantityLabel": "Quantity"
 }
