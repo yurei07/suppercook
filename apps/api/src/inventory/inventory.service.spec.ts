@@ -74,7 +74,7 @@ describe('InventoryService', () => {
 
     await expect(
       service.update('other-user', item.id, { quantity: 5 }),
-    ).rejects.toThrow('не найден');
+    ).rejects.toThrow('not found');
   });
 
   it('removes a product', async () => {

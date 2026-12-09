@@ -72,7 +72,7 @@ export class RecipesService {
       ing.have = haveGrams >= needGrams;
       if (!ing.have) {
         const diff = Math.round(needGrams - haveGrams);
-        missing.push(`${ing.name} (не хватает ${diff} ${ing.unit})`);
+        missing.push(`${ing.name} (missing ${diff} ${ing.unit})`);
       }
     }
 

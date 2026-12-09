@@ -59,7 +59,7 @@ export class ReplaceWeekDto {
   @IsArray()
   @ArrayMaxSize(21)
   @ValidateNested({ each: true })
-  @Type(() => RecipeSnapshotDto)
+  @Type(() => UpsertMealDto)
   meals!: UpsertMealDto[];
 }
 

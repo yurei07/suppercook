@@ -64,7 +64,7 @@ describe('ShoppingService', () => {
       await inventory.add(userId, { name: 'сыр', quantity: 50, unit: 'g' });
 
       await service.addFromRecipe(userId, {
-        missingIngredients: ['сыр (не хватает 150 g)'],
+        missingIngredients: ['сыр (missing 150 g)'],
         recipeId: 'r1',
       });
 
@@ -73,9 +73,9 @@ describe('ShoppingService', () => {
       expect(items[0].quantity).toBe(150);
     });
 
-    it('parses the format "сыр (не хватает 80 g)"', async () => {
+    it('parses the format "cheese (missing 80 g)"', async () => {
       await service.addFromRecipe(userId, {
-        missingIngredients: ['сыр (не хватает 80 g)'],
+        missingIngredients: ['сыр (missing 80 g)'],
       });
 
       expect((await service.list(userId))[0]).toMatchObject({
@@ -145,6 +145,15 @@ describe('ShoppingService', () => {
 
       expect(rest).toHaveLength(1);
       expect(rest[0].id).toBe(second.id);
+    });
+
+    it('clears the whole shopping list', async () => {
+      await service.add(userId, { name: 'масло', quantity: 100, unit: 'g' });
+      await service.add(userId, { name: 'сахар', quantity: 200, unit: 'g' });
+
+      await service.clearAll(userId);
+
+      expect(await service.list(userId)).toHaveLength(0);
     });
   });
 });

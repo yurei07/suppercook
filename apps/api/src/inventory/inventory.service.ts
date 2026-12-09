@@ -63,7 +63,7 @@ export class InventoryService {
     const item = await this.prisma.inventoryItem.findFirst({
       where: { id, userId },
     });
-    if (!item) throw new NotFoundException(`Продукт ${id} не найден`);
+    if (!item) throw new NotFoundException(`Item ${id} not found`);
 
     const data: Prisma.InventoryItemUpdateInput = {};
     if (dto.name !== undefined) data.name = normalizeIngredientName(dto.name);

@@ -58,7 +58,7 @@ export class ShoppingService {
     return this.list(userId);
   }
 
-  /** Adds missing ingredients from a recipe; strings like "сыр (150 g)" / "сыр (не хватает 80 g)" are parsed here. */
+  /** Adds missing ingredients from a recipe; strings like "cheese (150 g)" / "cheese (missing 80 g)" are parsed here. */
   async addFromRecipe(
     userId: string,
     dto: AddFromRecipeDto,
@@ -121,7 +121,7 @@ export class ShoppingService {
     const item = await this.prisma.shoppingItem.findFirst({
       where: { id, userId },
     });
-    if (!item) throw new NotFoundException(`Позиция ${id} не найдена`);
+    if (!item) throw new NotFoundException(`Shopping item ${id} not found`);
 
     const updated = await this.prisma.shoppingItem.update({
       where: { id },
@@ -143,6 +143,11 @@ export class ShoppingService {
     return this.list(userId);
   }
 
+  /** Remove all items from the shopping list */
+  async clearAll(userId: string): Promise<void> {
+    await this.prisma.shoppingItem.deleteMany({ where: { userId } });
+  }
+
   /** Checks whether the inventory holds enough of the product; comparison in grams — "200 g" vs "1 шт" converts by average weight. */
   private async hasEnoughInInventory(
     userId: string,
@@ -159,12 +164,12 @@ export class ShoppingService {
     return have >= need;
   }
 
-  /** Parses strings like "сыр (не хватает 80 g)" or "сыр (150 g)" */
+  /** Parses strings like "cheese (missing 80 g)" or "cheese (150 g)". Accepts the legacy Russian "не хватает" prefix for compatibility. */
   private parseMissing(
     raw: string,
   ): { name: string; quantity: number; unit: 'g' | 'ml' } | null {
     const match = raw.match(
-      /^(.+?)\s*\((?:не хватает\s*)?([\d.,]+)\s*(g|ml)\)$/i,
+      /^(.+?)\s*\((?:(?:missing|не хватает)\s*)?([\d.,]+)\s*(g|ml)\)$/i,
     );
     if (match) {
       return {
