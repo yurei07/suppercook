@@ -65,7 +65,14 @@ export class ShoppingController {
 
   @Delete('checked')
   @HttpCode(204)
-  clearChecked(@CurrentUser() user: { userId: string }): void {
-    this.shopping.clearChecked(user.userId);
+  async clearChecked(@CurrentUser() user: { userId: string }): Promise<void> {
+    await this.shopping.clearChecked(user.userId);
+  }
+
+  /** Clear the whole shopping list. */
+  @Delete()
+  @HttpCode(204)
+  async clearAll(@CurrentUser() user: { userId: string }): Promise<void> {
+    await this.shopping.clearAll(user.userId);
   }
 }

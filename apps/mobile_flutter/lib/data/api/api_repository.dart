@@ -169,6 +169,8 @@ class ApiRepository {
 
   Future<void> clearCheckedShopping() => _api.clearCheckedShopping();
 
+  Future<void> clearAllShopping() => _api.clearAllShopping();
+
   // ---------------------------------------------------------------------------
   // Weekly planner — stores full recipe snapshots so plans restore after
   // a restart without the catalog.

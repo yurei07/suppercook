@@ -147,6 +147,10 @@ class SuppercookApi {
     await _dio.delete<dynamic>('/shopping/checked');
   }
 
+  Future<void> clearAllShopping() async {
+    await _dio.delete<dynamic>('/shopping');
+  }
+
   // ---------------------------------------------------------------------------
   // Weekly planner
   // ---------------------------------------------------------------------------

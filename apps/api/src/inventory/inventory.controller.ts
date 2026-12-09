@@ -61,6 +61,13 @@ export class InventoryController {
     return this.inventory.remove(user.userId, id);
   }
 
+  /** Clear the whole pantry. */
+  @Delete()
+  @HttpCode(204)
+  async clearAll(@CurrentUser() user: { userId: string }): Promise<void> {
+    await this.inventory.clear(user.userId);
+  }
+
   /** Photo recognition → list of suggestions; the client must show a confirmation screen — results are never saved automatically. */
   @Post('recognize')
   @HttpCode(200)
